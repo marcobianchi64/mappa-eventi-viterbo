@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-11-28T14:27:35.692Z",
+  "syncedAt": "2026-11-29T14:29:25.579Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -237,7 +237,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:45"
+              "16:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -269,7 +269,7 @@
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "17:00"
+              "15:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           },
@@ -291,7 +291,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "19:15"
+              "19:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -305,7 +305,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "17:15"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -321,7 +321,7 @@
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "17:00"
+              "15:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
@@ -335,7 +335,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "17:15"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -349,7 +349,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "21:45"
+              "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -358,6 +358,28 @@
             "town": "Tarquinia",
             "times": [
               "16:10"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "FJORD",
+        "url": "https://www.mymovies.it/film/2026/fjord/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           }
@@ -387,7 +409,7 @@
             "cinema": "Excelsior",
             "town": "Cura",
             "times": [
-              "21:30"
+              "19:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
           },
@@ -395,7 +417,7 @@
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "18:00"
+              "17:45"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           },
@@ -403,7 +425,7 @@
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "16:00"
+              "21:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           },
@@ -411,31 +433,9 @@
             "cinema": "Tevere",
             "town": "Castiglione in Teverina",
             "times": [
-              "21:15"
+              "18:10"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
-          }
-        ]
-      },
-      {
-        "title": "FJORD",
-        "url": "https://www.mymovies.it/film/2026/fjord/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:45"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "16:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           }
         ]
       },
@@ -447,7 +447,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "21:45"
+              "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -483,7 +483,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "17:15"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -491,7 +491,7 @@
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "17:00"
+              "15:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
@@ -505,7 +505,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:45"
+              "16:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -521,7 +521,7 @@
             "cinema": "Excelsior",
             "town": "Cura",
             "times": [
-              "19:30"
+              "17:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
           },
@@ -529,7 +529,7 @@
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "16:00"
+              "20:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           }
@@ -543,7 +543,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "21:45"
+              "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -559,7 +559,7 @@
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "21:00"
+              "16:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           }
@@ -573,7 +573,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "21:45"
+              "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -587,7 +587,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:45"
+              "16:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -618,28 +618,28 @@
             "title": "HEXE - IL REGNO DELLE STREGHE",
             "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
             "times": [
-              "17:00"
+              "15:30"
             ]
           },
           {
             "title": "LA NOTTE DELLE FRAGOLE",
             "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "17:00"
+              "15:30"
             ]
           },
           {
             "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
             "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
             "times": [
-              "16:00"
+              "21:00"
             ]
           },
           {
             "title": "IL FUOCO CHE TI PORTI DENTRO",
             "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
             "times": [
-              "17:00"
+              "15:30"
             ]
           }
         ]
@@ -660,7 +660,7 @@
             "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
             "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
             "times": [
-              "21:15"
+              "18:10"
             ]
           },
           {
@@ -688,14 +688,14 @@
             "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
             "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
             "times": [
-              "21:30"
+              "19:30"
             ]
           },
           {
             "title": "SCROOGE E GLI SPIRITI DEL NATALE",
             "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
             "times": [
-              "19:30"
+              "17:30"
             ]
           }
         ]
@@ -716,21 +716,21 @@
             "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
             "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
             "times": [
-              "18:00"
+              "17:45"
             ]
           },
           {
             "title": "SCROOGE E GLI SPIRITI DEL NATALE",
             "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
             "times": [
-              "16:00"
+              "20:30"
             ]
           },
           {
             "title": "UN WEEKEND ARTIFICIALE",
             "url": "https://www.mymovies.it/film/2026/un-weekend-artificiale/",
             "times": [
-              "21:00"
+              "16:00"
             ]
           }
         ]
@@ -762,17 +762,17 @@
             ]
           },
           {
-            "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
-            "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
-            "times": [
-              "21:00"
-            ]
-          },
-          {
             "title": "FJORD",
             "url": "https://www.mymovies.it/film/2026/fjord/",
             "times": [
               "16:00"
+            ]
+          },
+          {
+            "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
+            "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
+            "times": [
+              "21:00"
             ]
           },
           {
@@ -800,35 +800,42 @@
             "title": "HEXE - IL REGNO DELLE STREGHE",
             "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
             "times": [
-              "16:45"
+              "16:30"
             ]
           },
           {
             "title": "È ANDATA COSÌ",
             "url": "https://www.mymovies.it/film/2026/e-andata-cosi/",
             "times": [
-              "19:15"
+              "19:00"
             ]
           },
           {
             "title": "LA NOTTE DELLE FRAGOLE",
             "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "17:15"
+              "17:00"
             ]
           },
           {
             "title": "TI PRESENTO I FOTTER",
             "url": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
             "times": [
-              "17:15"
+              "17:00"
             ]
           },
           {
             "title": "STORIE PARALLELE",
             "url": "https://www.mymovies.it/film/2026/storie-parallele/",
             "times": [
-              "21:45"
+              "21:30"
+            ]
+          },
+          {
+            "title": "FJORD",
+            "url": "https://www.mymovies.it/film/2026/fjord/",
+            "times": [
+              "16:30"
             ]
           },
           {
@@ -839,17 +846,10 @@
             ]
           },
           {
-            "title": "FJORD",
-            "url": "https://www.mymovies.it/film/2026/fjord/",
-            "times": [
-              "16:45"
-            ]
-          },
-          {
             "title": "LORENZO - L'INCREDIBILE AVVENTURA DI JOVANOTTI",
             "url": "https://www.mymovies.it/film/2026/lorenzo-lincredibile-avventura-di-jovanotti/",
             "times": [
-              "21:45"
+              "21:30"
             ]
           },
           {
@@ -863,35 +863,35 @@
             "title": "IL FUOCO CHE TI PORTI DENTRO",
             "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
             "times": [
-              "17:15"
+              "17:00"
             ]
           },
           {
             "title": "SCROOGE E GLI SPIRITI DEL NATALE",
             "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
             "times": [
-              "16:45"
+              "16:30"
             ]
           },
           {
             "title": "UN WEEKEND ARTIFICIALE",
             "url": "https://www.mymovies.it/film/2026/un-weekend-artificiale/",
             "times": [
-              "21:45"
+              "21:30"
             ]
           },
           {
             "title": "IL RISVEGLIO DI BOIÚNA",
             "url": "https://www.mymovies.it/film/2026/il-risveglio-di-boiuna/",
             "times": [
-              "21:45"
+              "21:30"
             ]
           },
           {
             "title": "DIO RIDE",
             "url": "https://www.mymovies.it/film/2026/dio-ride/",
             "times": [
-              "16:45"
+              "16:30"
             ]
           },
           {
@@ -975,7 +975,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-11-28T14:27:35.692Z"
+      "checkedAt": "2026-11-29T14:29:25.579Z"
     }
   },
   "operationalAlerts": [
@@ -989,7 +989,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1002,7 +1002,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1015,7 +1015,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1028,7 +1028,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1041,7 +1041,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1054,7 +1054,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1067,7 +1067,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1080,7 +1080,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
@@ -1093,7 +1093,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-11-28T14:27:35.692Z"
+        "checkedAt": "2026-11-29T14:29:25.579Z"
       }
     },
     {
