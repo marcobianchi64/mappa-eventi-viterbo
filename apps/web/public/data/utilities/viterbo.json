@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-09T19:18:51.120Z",
+  "syncedAt": "2026-12-10T21:14:16.498Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -230,14 +230,14 @@
     "sourceLabel": "MYmovies",
     "items": [
       {
-        "title": "SUCCEDERÀ QUESTA NOTTE",
-        "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+        "title": "I SWEAR - È PIÙ FORTE DI ME",
+        "url": "https://www.mymovies.it/film/2025/i-swear/",
         "showings": [
           {
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "17:00"
+              "19:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -245,7 +245,43 @@
             "cinema": "Etrusco",
             "town": "Tarquinia",
             "times": [
-              "16:15"
+              "18:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "IL CASO MARIE-CLAIRE",
+        "url": "https://www.mymovies.it/film/2026/il-caso-marieclaire/",
+        "showings": [
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:10"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "SUCCEDERÀ QUESTA NOTTE",
+        "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:15"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "18:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
@@ -260,8 +296,74 @@
         ]
       },
       {
-        "title": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA",
-        "url": "https://www.mymovies.it/film/2026/unaltra-notte-violenta-e-silenziosa/",
+        "title": "LA NOTTE DELLE FRAGOLE",
+        "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:15"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          }
+        ]
+      },
+      {
+        "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
+        "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "21:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "EXIT 8",
+        "url": "https://www.mymovies.it/film/2025/exit-8/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          }
+        ]
+      },
+      {
+        "title": "IL MIO NEMICO IMMAGINARIO",
+        "url": "https://www.mymovies.it/film/2026/il-mio-nemico-immaginario/",
         "showings": [
           {
             "cinema": "Cine Tuscia Village",
@@ -284,72 +386,6 @@
               "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "17:45"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          }
-        ]
-      },
-      {
-        "title": "BEHEMOTH! UNA VITA. DA RICOMPORRE.",
-        "url": "https://www.mymovies.it/film/2026/behemoth/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "21:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "21:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          }
-        ]
-      },
-      {
-        "title": "NOVEMBRE 1963 - L'ASSASSINIO DI J. F. KENNEDY",
-        "url": "https://www.mymovies.it/film/2026/novembre-1963/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
-        "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
-        "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "18:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "21:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           }
         ]
       },
@@ -361,7 +397,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:30"
+              "19:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -372,58 +408,6 @@
               "18:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          }
-        ]
-      },
-      {
-        "title": "LA NOTTE DELLE FRAGOLE",
-        "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "17:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "18:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          },
-          {
-            "cinema": "Excelsior",
-            "town": "Cura",
-            "times": [
-              "19:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
-          },
-          {
-            "cinema": "Gallery",
-            "town": "Montefiascone",
-            "times": [
-              "21:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
-          }
-        ]
-      },
-      {
-        "title": "TI PRESENTO I FOTTER",
-        "url": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "21:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
         ]
       },
@@ -435,7 +419,49 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:30"
+              "18:45"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          }
+        ]
+      },
+      {
+        "title": "FJORD",
+        "url": "https://www.mymovies.it/film/2026/fjord/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          }
+        ]
+      },
+      {
+        "title": "IL FUOCO CHE TI PORTI DENTRO",
+        "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
+        "showings": [
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "19:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "STORIE PARALLELE",
+        "url": "https://www.mymovies.it/film/2026/storie-parallele/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -456,62 +482,6 @@
         ]
       },
       {
-        "title": "DIO RIDE",
-        "url": "https://www.mymovies.it/film/2026/dio-ride/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
-        "title": "FJORD",
-        "url": "https://www.mymovies.it/film/2026/fjord/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
-        "title": "IL FUOCO CHE TI PORTI DENTRO",
-        "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
-        "showings": [
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "16:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          }
-        ]
-      },
-      {
-        "title": "STORIE PARALLELE",
-        "url": "https://www.mymovies.it/film/2026/storie-parallele/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
         "title": "HEXE - IL REGNO DELLE STREGHE",
         "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
         "showings": [
@@ -519,7 +489,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "16:30"
+              "19:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
@@ -530,48 +500,33 @@
               "16:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "ROCKY",
+        "url": "https://www.mymovies.it/film/1976/rocky/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           },
           {
-            "cinema": "Excelsior",
-            "town": "Cura",
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
             "times": [
-              "17:30"
+              "21:30"
             ],
-            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
-          },
-          {
-            "cinema": "Gallery",
-            "town": "Montefiascone",
-            "times": [
-              "18:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           }
         ]
       }
     ],
     "venues": [
-      {
-        "cinema": "Excelsior",
-        "town": "Cura",
-        "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/",
-        "films": [
-          {
-            "title": "LA NOTTE DELLE FRAGOLE",
-            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-            "times": [
-              "19:30"
-            ]
-          },
-          {
-            "title": "HEXE - IL REGNO DELLE STREGHE",
-            "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
-            "times": [
-              "17:30"
-            ]
-          }
-        ]
-      },
       {
         "cinema": "Gallery",
         "town": "Montefiascone",
@@ -588,14 +543,7 @@
             "title": "LA NOTTE DELLE FRAGOLE",
             "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "21:00"
-            ]
-          },
-          {
-            "title": "HEXE - IL REGNO DELLE STREGHE",
-            "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
-            "times": [
-              "18:00"
+              "16:30"
             ]
           }
         ]
@@ -606,24 +554,31 @@
         "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/",
         "films": [
           {
+            "title": "I SWEAR - È PIÙ FORTE DI ME",
+            "url": "https://www.mymovies.it/film/2025/i-swear/",
+            "times": [
+              "18:00"
+            ]
+          },
+          {
+            "title": "IL CASO MARIE-CLAIRE",
+            "url": "https://www.mymovies.it/film/2026/il-caso-marieclaire/",
+            "times": [
+              "16:10"
+            ]
+          },
+          {
             "title": "SUCCEDERÀ QUESTA NOTTE",
             "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
             "times": [
-              "16:15"
+              "18:30"
             ]
           },
           {
-            "title": "BUDDY",
-            "url": "https://www.mymovies.it/film/2026/buddy/",
+            "title": "LA NOTTE DELLE FRAGOLE",
+            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "17:45"
-            ]
-          },
-          {
-            "title": "BEHEMOTH! UNA VITA. DA RICOMPORRE.",
-            "url": "https://www.mymovies.it/film/2026/behemoth/",
-            "times": [
-              "21:30"
+              "16:00"
             ]
           },
           {
@@ -641,10 +596,10 @@
             ]
           },
           {
-            "title": "LA NOTTE DELLE FRAGOLE",
-            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
+            "title": "IL FUOCO CHE TI PORTI DENTRO",
+            "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
             "times": [
-              "18:30"
+              "19:30"
             ]
           },
           {
@@ -655,17 +610,17 @@
             ]
           },
           {
-            "title": "IL FUOCO CHE TI PORTI DENTRO",
-            "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
-            "times": [
-              "16:00"
-            ]
-          },
-          {
             "title": "HEXE - IL REGNO DELLE STREGHE",
             "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
             "times": [
               "16:30"
+            ]
+          },
+          {
+            "title": "ROCKY",
+            "url": "https://www.mymovies.it/film/1976/rocky/",
+            "times": [
+              "21:30"
             ]
           }
         ]
@@ -676,15 +631,43 @@
         "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/",
         "films": [
           {
-            "title": "SUCCEDERÀ QUESTA NOTTE",
-            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "title": "I SWEAR - È PIÙ FORTE DI ME",
+            "url": "https://www.mymovies.it/film/2025/i-swear/",
             "times": [
-              "17:00"
+              "19:00"
             ]
           },
           {
-            "title": "UN'ALTRA NOTTE VIOLENTA E SILENZIOSA",
-            "url": "https://www.mymovies.it/film/2026/unaltra-notte-violenta-e-silenziosa/",
+            "title": "SUCCEDERÀ QUESTA NOTTE",
+            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "times": [
+              "19:15"
+            ]
+          },
+          {
+            "title": "LA NOTTE DELLE FRAGOLE",
+            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
+            "times": [
+              "19:15"
+            ]
+          },
+          {
+            "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
+            "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "EXIT 8",
+            "url": "https://www.mymovies.it/film/2025/exit-8/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "IL MIO NEMICO IMMAGINARIO",
+            "url": "https://www.mymovies.it/film/2026/il-mio-nemico-immaginario/",
             "times": [
               "21:30"
             ]
@@ -697,80 +680,45 @@
             ]
           },
           {
-            "title": "BEHEMOTH! UNA VITA. DA RICOMPORRE.",
-            "url": "https://www.mymovies.it/film/2026/behemoth/",
-            "times": [
-              "21:30"
-            ]
-          },
-          {
-            "title": "NOVEMBRE 1963 - L'ASSASSINIO DI J. F. KENNEDY",
-            "url": "https://www.mymovies.it/film/2026/novembre-1963/",
-            "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "HUNGER GAMES - L'ALBA SULLA MIETITURA",
-            "url": "https://www.mymovies.it/film/2026/hunger-games-lalba-sulla-mietitura/",
-            "times": [
-              "18:30"
-            ]
-          },
-          {
             "title": "SCROOGE E GLI SPIRITI DEL NATALE",
             "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
             "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "LA NOTTE DELLE FRAGOLE",
-            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-            "times": [
-              "17:00"
-            ]
-          },
-          {
-            "title": "TI PRESENTO I FOTTER",
-            "url": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
-            "times": [
-              "21:30"
+              "19:00"
             ]
           },
           {
             "title": "KIKI - CONSEGNE A DOMICILIO",
             "url": "https://www.mymovies.it/film/1989/kiki-consegne-a-domicilio/",
             "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "DIO RIDE",
-            "url": "https://www.mymovies.it/film/2026/dio-ride/",
-            "times": [
-              "16:30"
+              "18:45"
             ]
           },
           {
             "title": "FJORD",
             "url": "https://www.mymovies.it/film/2026/fjord/",
             "times": [
-              "16:30"
+              "19:00"
             ]
           },
           {
             "title": "STORIE PARALLELE",
             "url": "https://www.mymovies.it/film/2026/storie-parallele/",
             "times": [
-              "16:30"
+              "19:00"
             ]
           },
           {
             "title": "HEXE - IL REGNO DELLE STREGHE",
             "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
             "times": [
-              "16:30"
+              "19:00"
+            ]
+          },
+          {
+            "title": "ROCKY",
+            "url": "https://www.mymovies.it/film/1976/rocky/",
+            "times": [
+              "19:00"
             ]
           }
         ]
@@ -781,7 +729,7 @@
     "cinema": {
       "domain": "cinema",
       "expected": 16,
-      "found": 5,
+      "found": 4,
       "missing": [
         {
           "placeId": "place-cinema-olimpya-acquapendente",
@@ -815,6 +763,13 @@
           "placeId": "place-cinema-florida-civita-castellana",
           "placeName": "Florida",
           "municipality": "Civita Castellana",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
+        },
+        {
+          "placeId": "place-cinema-excelsior-vetralla",
+          "placeName": "Excelsior",
+          "municipality": "Cura di Vetralla",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
         },
@@ -861,7 +816,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-09T19:18:51.119Z"
+      "checkedAt": "2026-12-10T21:14:16.497Z"
     }
   },
   "operationalAlerts": [
@@ -875,7 +830,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -888,7 +843,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -901,7 +856,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -914,7 +869,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Castiglione in Teverina",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -927,7 +882,20 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-excelsior-vetralla",
+      "title": "Cinema senza dati: Excelsior",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Cura di Vetralla",
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -940,7 +908,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -953,7 +921,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -966,7 +934,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -979,7 +947,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -992,7 +960,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
@@ -1005,7 +973,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-09T19:18:51.119Z"
+        "checkedAt": "2026-12-10T21:14:16.497Z"
       }
     },
     {
