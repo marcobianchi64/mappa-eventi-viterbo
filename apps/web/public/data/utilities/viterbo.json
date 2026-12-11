@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-10T21:14:16.498Z",
+  "syncedAt": "2026-12-11T22:17:51.978Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -286,12 +286,36 @@
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
           {
+            "cinema": "Excelsior",
+            "town": "Cura",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
+          },
+          {
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "16:30"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "21:40"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
           }
         ]
       },
@@ -319,7 +343,7 @@
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "16:30"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           }
@@ -390,6 +414,20 @@
         ]
       },
       {
+        "title": "È ANDATA COSÌ",
+        "url": "https://www.mymovies.it/film/2026/e-andata-cosi/",
+        "showings": [
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          }
+        ]
+      },
+      {
         "title": "SCROOGE E GLI SPIRITI DEL NATALE",
         "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
         "showings": [
@@ -408,6 +446,20 @@
               "18:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          }
+        ]
+      },
+      {
+        "title": "TI PRESENTO I FOTTER",
+        "url": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
+        "showings": [
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       },
@@ -450,6 +502,14 @@
               "19:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
           }
         ]
       },
@@ -522,11 +582,89 @@
               "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       }
     ],
     "venues": [
+      {
+        "cinema": "Multisala Moderno",
+        "town": "Bolsena",
+        "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/",
+        "films": [
+          {
+            "title": "SUCCEDERÀ QUESTA NOTTE",
+            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "È ANDATA COSÌ",
+            "url": "https://www.mymovies.it/film/2026/e-andata-cosi/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "TI PRESENTO I FOTTER",
+            "url": "https://www.mymovies.it/film/2026/ti-presento-i-fotter/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "ROCKY",
+            "url": "https://www.mymovies.it/film/1976/rocky/",
+            "times": [
+              "17:30"
+            ]
+          }
+        ]
+      },
+      {
+        "cinema": "Tevere",
+        "town": "Castiglione in Teverina",
+        "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/",
+        "films": [
+          {
+            "title": "SUCCEDERÀ QUESTA NOTTE",
+            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "times": [
+              "21:40"
+            ]
+          },
+          {
+            "title": "IL FUOCO CHE TI PORTI DENTRO",
+            "url": "https://www.mymovies.it/film/2026/il-fuoco-che-ti-porti-dentro/",
+            "times": [
+              "21:30"
+            ]
+          }
+        ]
+      },
+      {
+        "cinema": "Excelsior",
+        "town": "Cura",
+        "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/",
+        "films": [
+          {
+            "title": "SUCCEDERÀ QUESTA NOTTE",
+            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "times": [
+              "21:30"
+            ]
+          }
+        ]
+      },
       {
         "cinema": "Gallery",
         "town": "Montefiascone",
@@ -536,14 +674,14 @@
             "title": "SUCCEDERÀ QUESTA NOTTE",
             "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
             "times": [
-              "16:30"
+              "17:00"
             ]
           },
           {
             "title": "LA NOTTE DELLE FRAGOLE",
             "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "16:30"
+              "17:00"
             ]
           }
         ]
@@ -729,19 +867,12 @@
     "cinema": {
       "domain": "cinema",
       "expected": 16,
-      "found": 4,
+      "found": 7,
       "missing": [
         {
           "placeId": "place-cinema-olimpya-acquapendente",
           "placeName": "Olimpya",
           "municipality": "Acquapendente",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-moderno-bolsena",
-          "placeName": "Moderna",
-          "municipality": "Bolsena",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
         },
@@ -753,23 +884,9 @@
           "severity": "info"
         },
         {
-          "placeId": "place-cinema-tevere-castiglione",
-          "placeName": "Tevere",
-          "municipality": "Castiglione in Teverina",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
           "placeId": "place-cinema-florida-civita-castellana",
           "placeName": "Florida",
           "municipality": "Civita Castellana",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-excelsior-vetralla",
-          "placeName": "Excelsior",
-          "municipality": "Cura di Vetralla",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
         },
@@ -816,7 +933,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-10T21:14:16.497Z"
+      "checkedAt": "2026-12-11T22:17:51.977Z"
     }
   },
   "operationalAlerts": [
@@ -830,20 +947,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-moderno-bolsena",
-      "title": "Cinema senza dati: Moderna",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Bolsena",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -856,20 +960,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-tevere-castiglione",
-      "title": "Cinema senza dati: Tevere",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Castiglione in Teverina",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -882,20 +973,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-excelsior-vetralla",
-      "title": "Cinema senza dati: Excelsior",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -908,7 +986,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -921,7 +999,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -934,7 +1012,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -947,7 +1025,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -960,7 +1038,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
@@ -973,7 +1051,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-10T21:14:16.497Z"
+        "checkedAt": "2026-12-11T22:17:51.977Z"
       }
     },
     {
