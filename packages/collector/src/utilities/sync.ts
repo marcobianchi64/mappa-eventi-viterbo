@@ -95,13 +95,23 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     const dutyDate = getUtilityDutyDate();
     const pharmacies = attachPharmacyPlaceIds(parsePharmaciesFromPagineGialle(pharmacyHtml, dutyDate));
     console.log(`  ${pharmacies.length} farmacie di turno per il ${dutyDate}`);
-    pharmaciesBlock = {
-      sourceUrl: pharmacyUrl,
-      sourceLabel: "Pagine Gialle",
-      dutyDate,
-      consult: existing?.pharmacies?.consult,
-      items: pharmacies,
-    };
+    if (pharmacies.length === 0) {
+      if (existing?.pharmacies?.items?.length) {
+        pharmacyStale = (existing.pharmacies.dutyDate ?? "") !== todayDuty;
+        pharmaciesBlock = existing.pharmacies;
+        console.warn("  ⚠ Farmacie: parse vuoto; conservo ultimo snapshot su disco.");
+      } else {
+        throw new Error(`Parse farmacie vuoto per il ${dutyDate}`);
+      }
+    } else {
+      pharmaciesBlock = {
+        sourceUrl: pharmacyUrl,
+        sourceLabel: "Pagine Gialle",
+        dutyDate,
+        consult: existing?.pharmacies?.consult,
+        items: pharmacies,
+      };
+    }
   } catch (error) {
     if (existing?.pharmacies?.items?.length) {
       pharmacyStale = (existing.pharmacies.dutyDate ?? "") !== todayDuty;
@@ -208,9 +218,15 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
       url: options.persistence.supabaseUrl,
       serviceRoleKey: options.persistence.serviceRoleKey,
     };
-    await new UtilitySyncWriter(writerConfig).persist(snapshot);
-    await publishPublicUtilitySnapshot(snapshot, writerConfig);
-    console.log("✓ Osservazioni, alert e snapshot pubblico utility su Supabase");
+    try {
+      await new UtilitySyncWriter(writerConfig).persist(snapshot);
+      await publishPublicUtilitySnapshot(snapshot, writerConfig);
+      console.log("✓ Osservazioni, alert e snapshot pubblico utility su Supabase");
+    } catch (error) {
+      console.warn(
+        `⚠ Supabase utility non aggiornato (${(error as Error).message}); snapshot locale comunque salvato.`,
+      );
+    }
   }
 
   return snapshot;

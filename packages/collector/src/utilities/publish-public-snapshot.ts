@@ -1,21 +1,33 @@
 import { createClient } from "@supabase/supabase-js";
-import type { UtilitySyncSnapshot } from "@atlas/core";
+import { mergeUtilitySnapshots, type UtilitySyncSnapshot } from "@atlas/core";
 
 export async function publishPublicUtilitySnapshot(
   snapshot: UtilitySyncSnapshot,
   config: { url: string; serviceRoleKey: string },
 ): Promise<void> {
   const client = createClient(config.url, config.serviceRoleKey);
+
+  const { data: existingRow, error: loadError } = await client
+    .from("utility_edition_snapshots")
+    .select("snapshot")
+    .eq("edition_id", snapshot.editionId)
+    .maybeSingle();
+
+  if (loadError) throw new Error(`utility_edition_snapshots read: ${loadError.message}`);
+
+  const remoteSnap = (existingRow?.snapshot as UtilitySyncSnapshot | null | undefined) ?? null;
+  const merged = mergeUtilitySnapshots(snapshot, remoteSnap) ?? snapshot;
+
   const { error } = await client.from("utility_edition_snapshots").upsert(
     {
-      edition_id: snapshot.editionId,
-      territory_id: snapshot.territoryId,
-      snapshot,
-      pharmacy_duty_date: snapshot.pharmacies.dutyDate ?? null,
-      synced_at: snapshot.syncedAt,
+      edition_id: merged.editionId,
+      territory_id: merged.territoryId,
+      snapshot: merged,
+      pharmacy_duty_date: merged.pharmacies.dutyDate ?? null,
+      synced_at: merged.syncedAt,
     },
     { onConflict: "edition_id" },
   );
   if (error) throw new Error(`utility_edition_snapshots: ${error.message}`);
-  console.log(`✓ Snapshot pubblico su Supabase (${snapshot.editionId}, turno ${snapshot.pharmacies.dutyDate ?? "?"})`);
+  console.log(`✓ Snapshot pubblico su Supabase (${merged.editionId}, turno ${merged.pharmacies.dutyDate ?? "?"})`);
 }

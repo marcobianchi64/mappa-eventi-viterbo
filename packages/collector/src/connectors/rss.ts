@@ -29,7 +29,13 @@ export function buildFeedPageUrl(feedUrl: string, page: number): string {
 async function fetchAllRssItems(feedUrl: string, maxPages = 4): Promise<RssItem[]> {
   const merged: RssItem[] = [];
   for (let page = 1; page <= maxPages; page++) {
-    const xml = await fetchText(buildFeedPageUrl(feedUrl, page));
+    let xml: string;
+    try {
+      xml = await fetchText(buildFeedPageUrl(feedUrl, page));
+    } catch (error) {
+      if (page === 1) throw error;
+      break;
+    }
     const items = parseRssItems(xml);
     if (!items.length) break;
     merged.push(...items);
