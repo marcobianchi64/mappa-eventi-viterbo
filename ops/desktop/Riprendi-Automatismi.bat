@@ -7,7 +7,7 @@ if exist "%~dp0atlas-progetto.txt" (
 cd /d "%ATLAS_PROJECT%"
 if not exist package.json (
   echo Errore: cartella progetto non trovata.
-  pause
+  if not "%ATLAS_NO_PAUSE%"=="1" pause
   exit /b 1
 )
 if not exist packages\collector\.env (
@@ -16,7 +16,7 @@ if not exist packages\collector\.env (
   echo Copia packages\collector\.env.example in packages\collector\.env
   echo e inserisci SUPABASE_SERVICE_ROLE_KEY da Supabase - Settings - API.
   echo.
-  pause
+  if not "%ATLAS_NO_PAUSE%"=="1" pause
   exit /b 1
 )
 
@@ -24,7 +24,7 @@ echo === 1/2 Farmacie e cinema ===
 call npm run sync:utilities
 if errorlevel 1 (
   echo Errore sync utilita.
-  pause
+  if not "%ATLAS_NO_PAUSE%"=="1" pause
   exit /b 1
 )
 
@@ -33,10 +33,11 @@ echo === 2/2 Raccolta eventi automatica ===
 call npm run collect
 if errorlevel 1 (
   echo Errore collect. Controlla la chiave service_role nel file .env del collector.
-  pause
+  if not "%ATLAS_NO_PAUSE%"=="1" pause
   exit /b 1
 )
 
+call "%~dp0segna-aggiornamento-locale.bat" full
 echo.
 echo Completato. Apri la mappa e il Control Center, poi Ctrl+F5 nel browser.
-pause
+if not "%ATLAS_NO_PAUSE%"=="1" pause
