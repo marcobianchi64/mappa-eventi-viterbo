@@ -130,11 +130,13 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
   let cinema = existing?.cinema.items ?? [];
   let venues = existing?.cinema.venues ?? buildCinemaVenues(cinema);
   let cinemaStale = false;
+  let cinemaLiveFetch = false;
   try {
     const cinemaHtml = await fetchHtml(cinemaUrl, { retries: 2 });
     cinema = parseCinemaFromMyMovies(cinemaHtml);
     console.log(`  ${cinema.length} film in programmazione`);
     venues = buildCinemaVenues(cinema);
+    cinemaLiveFetch = cinema.length > 0;
   } catch (error) {
     if (allowCinemaStale && existing?.cinema?.items?.length) {
       cinemaStale = true;
@@ -191,7 +193,10 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
   const snapshot: UtilitySyncSnapshot = {
     editionId: edition.id,
     territoryId: edition.territoryId,
-    syncedAt: new Date().toISOString(),
+    syncedAt:
+      pharmacyLiveFetch || cinemaLiveFetch
+        ? new Date().toISOString()
+        : (existing?.syncedAt ?? new Date().toISOString()),
     pharmacies: {
       ...pharmaciesBlock,
       sourceUrl: pharmacyUrl,
@@ -222,7 +227,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     };
     try {
       await new UtilitySyncWriter(writerConfig).persist(snapshot);
-      await publishPublicUtilitySnapshot(snapshot, writerConfig, { pharmacyLiveFetch });
+      await publishPublicUtilitySnapshot(snapshot, writerConfig, { pharmacyLiveFetch, cinemaLiveFetch });
       console.log("✓ Osservazioni, alert e snapshot pubblico utility su Supabase");
     } catch (error) {
       console.warn(

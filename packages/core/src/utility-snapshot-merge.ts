@@ -62,6 +62,8 @@ function pickCinemaSection(
 export interface UtilitySnapshotPublishMergeOptions {
   /** Farmacie lette con successo da Pagine Gialle in questo sync (non snapshot stale). */
   pharmacyLiveFetch: boolean;
+  /** Cinema letto con successo da MYmovies in questo sync (non snapshot stale). */
+  cinemaLiveFetch: boolean;
 }
 
 /** Merge per scrittura su Supabase: non sovrascrive turni freschi con dati stale né congela alert/coverage. */
@@ -86,15 +88,24 @@ export function mergeUtilitySnapshotsForPublish(
     pharmacies = pickPharmacySection(local, remote, today);
   }
 
+  const localHasFreshSection = options.pharmacyLiveFetch || options.cinemaLiveFetch;
+  let cinema: UtilitySyncSnapshot["cinema"];
+  if (options.cinemaLiveFetch && local.cinema.items.length > 0) {
+    cinema = local.cinema;
+  } else {
+    cinema = pickCinemaSection(remote, local);
+  }
+
   return {
     editionId: local.editionId || remote.editionId,
     territoryId: local.territoryId || remote.territoryId,
-    syncedAt:
-      new Date(local.syncedAt).getTime() >= new Date(remote.syncedAt).getTime()
+    syncedAt: localHasFreshSection
+      ? new Date(local.syncedAt).getTime() >= new Date(remote.syncedAt).getTime()
         ? local.syncedAt
-        : remote.syncedAt,
+        : remote.syncedAt
+      : remote.syncedAt,
     pharmacies,
-    cinema: pickCinemaSection(local, remote),
+    cinema,
     coverage: local.coverage,
     operationalAlerts: local.operationalAlerts,
   };
