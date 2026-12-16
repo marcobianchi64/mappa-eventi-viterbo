@@ -5,7 +5,7 @@ if exist "%~dp0atlas-progetto.txt" (
   for %%I in ("%~dp0..\..") do set ATLAS_PROJECT=%%~fI
 )
 cd /d "%ATLAS_PROJECT%"
-npm run collect
+call npm run collect
 if errorlevel 1 (
   echo Errore collect.
   pause

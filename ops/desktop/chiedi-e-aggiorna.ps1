@@ -41,14 +41,25 @@ if (-not $needsRun) {
 }
 
 if (-not $needsRun) {
+  $utilitiesAt = Get-ComponentSync $stampUtilities
+  $collectAt = Get-ComponentSync $stampCollect
+  $staleUtilities = -not (Test-SyncFresh $utilitiesAt)
+  $staleCollect = -not (Test-SyncFresh $collectAt)
+  $cosa = if ($staleUtilities -and $staleCollect) {
+    "farmacie, cinema ed eventi"
+  } elseif ($staleUtilities) {
+    "farmacie e cinema"
+  } else {
+    "eventi dalle fonti automatiche"
+  }
+
   Add-Type -AssemblyName System.Windows.Forms
   $msg = @"
-Sono passati almeno $GiorniMinimi giorni dall'ultimo aggiornamento locale di Atlas
-(farmacie, cinema ed eventi).
+Da almeno $GiorniMinimi giorni non aggiorni dal PC: $cosa.
 
 GitHub aggiorna da solo ogni notte, ma alcuni siti funzionano meglio dal tuo PC.
 
-Eseguo ora? (circa 2-5 minuti, serve internet)
+Eseguo ora l'aggiornamento completo? (circa 2-5 minuti, serve internet)
 "@
   $ans = [System.Windows.Forms.MessageBox]::Show(
     $msg,
