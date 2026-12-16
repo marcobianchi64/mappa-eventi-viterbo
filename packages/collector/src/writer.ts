@@ -69,7 +69,8 @@ export class SupabaseEventWriter {
         }
       }
 
-      const autoPublish = shouldAutoPublish(source.reliability, quality, true);
+      const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
+      const autoPublish = shouldAutoPublish(source.reliability, quality, hasCoords);
 
       let imageUrl = item.image_url ?? null;
       if (!isHttpUrl(imageUrl) && isHttpUrl(item.event_url)) {
