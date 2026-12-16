@@ -89,6 +89,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
   console.log(`→ Farmacie (${edition.id}): ${pharmacyUrl}`);
   let pharmaciesBlock = existing?.pharmacies;
   let pharmacyStale = false;
+  let pharmacyLiveFetch = false;
   const todayDuty = getUtilityDutyDate();
   try {
     const pharmacyHtml = await fetchHtml(pharmacyUrl, { retries: 2 });
@@ -104,6 +105,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
         throw new Error(`Parse farmacie vuoto per il ${dutyDate}`);
       }
     } else {
+      pharmacyLiveFetch = true;
       pharmaciesBlock = {
         sourceUrl: pharmacyUrl,
         sourceLabel: "Pagine Gialle",
@@ -220,7 +222,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     };
     try {
       await new UtilitySyncWriter(writerConfig).persist(snapshot);
-      await publishPublicUtilitySnapshot(snapshot, writerConfig);
+      await publishPublicUtilitySnapshot(snapshot, writerConfig, { pharmacyLiveFetch });
       console.log("✓ Osservazioni, alert e snapshot pubblico utility su Supabase");
     } catch (error) {
       console.warn(

@@ -58,3 +58,44 @@ function pickCinemaSection(
   if (newerFilms > 0) return newer.cinema;
   return older.cinema.items.length > 0 ? older.cinema : newer.cinema;
 }
+
+export interface UtilitySnapshotPublishMergeOptions {
+  /** Farmacie lette con successo da Pagine Gialle in questo sync (non snapshot stale). */
+  pharmacyLiveFetch: boolean;
+}
+
+/** Merge per scrittura su Supabase: non sovrascrive turni freschi con dati stale né congela alert/coverage. */
+export function mergeUtilitySnapshotsForPublish(
+  local: UtilitySyncSnapshot,
+  remote: UtilitySyncSnapshot | null,
+  options: UtilitySnapshotPublishMergeOptions,
+): UtilitySyncSnapshot {
+  if (!remote) return local;
+
+  const today = utilityTodayRome();
+  let pharmacies: UtilitySyncSnapshot["pharmacies"];
+  if (options.pharmacyLiveFetch && local.pharmacies.items.length > 0) {
+    const localDuty = local.pharmacies.dutyDate ?? "";
+    const remoteDuty = remote.pharmacies.dutyDate ?? "";
+    if (localDuty >= remoteDuty) {
+      pharmacies = local.pharmacies;
+    } else {
+      pharmacies = remote.pharmacies;
+    }
+  } else {
+    pharmacies = pickPharmacySection(local, remote, today);
+  }
+
+  return {
+    editionId: local.editionId || remote.editionId,
+    territoryId: local.territoryId || remote.territoryId,
+    syncedAt:
+      new Date(local.syncedAt).getTime() >= new Date(remote.syncedAt).getTime()
+        ? local.syncedAt
+        : remote.syncedAt,
+    pharmacies,
+    cinema: pickCinemaSection(local, remote),
+    coverage: local.coverage,
+    operationalAlerts: local.operationalAlerts,
+  };
+}

@@ -1,9 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
-import { mergeUtilitySnapshots, type UtilitySyncSnapshot } from "@atlas/core";
+import {
+  mergeUtilitySnapshotsForPublish,
+  type UtilitySnapshotPublishMergeOptions,
+  type UtilitySyncSnapshot,
+} from "@atlas/core";
 
 export async function publishPublicUtilitySnapshot(
   snapshot: UtilitySyncSnapshot,
   config: { url: string; serviceRoleKey: string },
+  publishOptions: UtilitySnapshotPublishMergeOptions,
 ): Promise<void> {
   const client = createClient(config.url, config.serviceRoleKey);
 
@@ -16,7 +21,7 @@ export async function publishPublicUtilitySnapshot(
   if (loadError) throw new Error(`utility_edition_snapshots read: ${loadError.message}`);
 
   const remoteSnap = (existingRow?.snapshot as UtilitySyncSnapshot | null | undefined) ?? null;
-  const merged = mergeUtilitySnapshots(snapshot, remoteSnap) ?? snapshot;
+  const merged = mergeUtilitySnapshotsForPublish(snapshot, remoteSnap, publishOptions);
 
   const { error } = await client.from("utility_edition_snapshots").upsert(
     {

@@ -76,7 +76,12 @@ export {
   type UtilitySyncSnapshot,
 } from "./atlas-utility-sync.js";
 
-export { mergeUtilitySnapshots, utilityTodayRome } from "./utility-snapshot-merge.js";
+export {
+  mergeUtilitySnapshots,
+  mergeUtilitySnapshotsForPublish,
+  utilityTodayRome,
+  type UtilitySnapshotPublishMergeOptions,
+} from "./utility-snapshot-merge.js";
 
 export {
   buildCinemaVenues,
