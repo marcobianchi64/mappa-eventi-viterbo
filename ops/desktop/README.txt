@@ -4,6 +4,9 @@ ATLAS OPERAZIONI — Guida rapida
 1. Esegui UNA VOLTA: installa-sul-desktop.bat
    (copia questa cartella sul Desktop)
 
+1b. Esegui UNA VOLTA: Registra-Promemoria-Windows.bat
+    (promemoria automatico con domanda Sì/No; non serve ricordarsi il collect)
+
 2. Ogni giorno apri: APRI-QUESTO.html
 
 3. Dopo una pausa lunga:

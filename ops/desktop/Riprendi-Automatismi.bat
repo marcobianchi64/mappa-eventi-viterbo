@@ -39,4 +39,4 @@ if errorlevel 1 (
 
 echo.
 echo Completato. Apri la mappa e il Control Center, poi Ctrl+F5 nel browser.
-pause
+if not "%ATLAS_NO_PAUSE%"=="1" pause

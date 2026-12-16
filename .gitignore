@@ -11,3 +11,4 @@ apps/admin/.env
 .vite/
 *.tsbuildinfo
 apps/web/.verify-fixtures/
+ops/desktop/.last-atlas-local-sync
