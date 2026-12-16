@@ -12,3 +12,4 @@ apps/admin/.env
 *.tsbuildinfo
 apps/web/.verify-fixtures/
 ops/desktop/.last-atlas-local-sync
+ops/desktop/.atlas-reminder.lock

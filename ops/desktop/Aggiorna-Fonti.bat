@@ -6,4 +6,10 @@ if exist "%~dp0atlas-progetto.txt" (
 )
 cd /d "%ATLAS_PROJECT%"
 npm run collect
+if errorlevel 1 (
+  echo Errore collect.
+  pause
+  exit /b 1
+)
+call "%~dp0segna-aggiornamento-locale.bat"
 pause

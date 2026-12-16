@@ -7,6 +7,7 @@ param(
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $stampFile = Join-Path $here ".last-atlas-local-sync"
+$lockFile = Join-Path $here ".atlas-reminder.lock"
 $bat = Join-Path $here "Riprendi-Automatismi.bat"
 
 function Read-LastSync {
@@ -14,10 +15,6 @@ function Read-LastSync {
   $raw = Get-Content -Raw $stampFile -ErrorAction SilentlyContinue
   if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
   try { return [datetime]::Parse($raw.Trim()) } catch { return $null }
-}
-
-function Write-LastSync {
-  (Get-Date).ToUniversalTime().ToString("o") | Set-Content -Path $stampFile -Encoding UTF8
 }
 
 $last = Read-LastSync
@@ -52,10 +49,19 @@ Eseguo ora? (circa 2-5 minuti, serve internet)
   }
 }
 
-$env:ATLAS_NO_PAUSE = "1"
-& cmd.exe /c "`"$bat`""
-$code = $LASTEXITCODE
-if ($code -eq 0) {
-  Write-LastSync
+if (Test-Path $lockFile) {
+  $lockAge = (Get-Date) - (Get-Item $lockFile).LastWriteTime
+  if ($lockAge.TotalHours -lt 2) {
+    exit 0
+  }
+  Remove-Item $lockFile -Force -ErrorAction SilentlyContinue
 }
-exit $code
+New-Item -ItemType File -Path $lockFile -Force | Out-Null
+
+try {
+  $env:ATLAS_NO_PAUSE = "1"
+  & cmd.exe /c "`"$bat`""
+  exit $LASTEXITCODE
+} finally {
+  Remove-Item $lockFile -Force -ErrorAction SilentlyContinue
+}

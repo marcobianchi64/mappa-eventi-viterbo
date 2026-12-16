@@ -13,6 +13,12 @@ if not exist package.json (
 echo Aggiornamento farmacie e cinema (Pagine Gialle + MYmovies)...
 echo Se hai packages\collector\.env con SUPABASE_SERVICE_ROLE_KEY, il turno va anche su Supabase (mappa aggiornata subito).
 npm run sync:utilities
+if errorlevel 1 (
+  echo Errore sync utilita.
+  pause
+  exit /b 1
+)
+call "%~dp0segna-aggiornamento-locale.bat"
 echo.
 echo Fatto. Ricarica la mappa con Ctrl+F5 (non serve riavviare il dev server).
 pause
