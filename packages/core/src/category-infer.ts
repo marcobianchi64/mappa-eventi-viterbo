@@ -76,6 +76,14 @@ const CULTURE_TITLE_KEYWORDS = [
   "concerto",
   "musica",
   "estate a",
+  "presepe",
+  "presepi",
+  "vivente",
+  "nativita",
+  "epifania",
+  "befana",
+  "natale",
+  "avvento",
 ] as const;
 
 const SPORT_TITLE_KEYWORDS = ["maratona", "corsa", "calcio", "torneo", "podistic", "ciclismo"] as const;

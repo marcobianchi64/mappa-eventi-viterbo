@@ -18,9 +18,28 @@ interface RssItem {
   category?: string | string[];
 }
 
+/** URL feed WordPress con pagina aggiuntiva (?paged=N). */
+export function buildFeedPageUrl(feedUrl: string, page: number): string {
+  if (page <= 1) return feedUrl;
+  const url = new URL(feedUrl);
+  url.searchParams.set("paged", String(page));
+  return url.toString();
+}
+
+async function fetchAllRssItems(feedUrl: string, maxPages = 4): Promise<RssItem[]> {
+  const merged: RssItem[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const xml = await fetchText(buildFeedPageUrl(feedUrl, page));
+    const items = parseRssItems(xml);
+    if (!items.length) break;
+    merged.push(...items);
+    if (items.length < 15) break;
+  }
+  return merged;
+}
+
 export async function collectTusciaEventiRss(feedUrl: string): Promise<CollectedEvent[]> {
-  const xml = await fetchText(feedUrl);
-  const items = parseRssItems(xml);
+  const items = await fetchAllRssItems(feedUrl);
   const out: CollectedEvent[] = [];
 
   for (const item of items) {
@@ -52,8 +71,7 @@ export async function collectTusciaEventiRss(feedUrl: string): Promise<Collected
 }
 
 export async function collectEventiTusciaRss(feedUrl: string): Promise<CollectedEvent[]> {
-  const xml = await fetchText(feedUrl);
-  const items = parseRssItems(xml);
+  const items = await fetchAllRssItems(feedUrl);
   const out: CollectedEvent[] = [];
 
   for (const item of items) {
