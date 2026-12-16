@@ -91,7 +91,7 @@ export function mergeUtilitySnapshotsForPublish(
   const localHasFreshSection = options.pharmacyLiveFetch || options.cinemaLiveFetch;
   let cinema: UtilitySyncSnapshot["cinema"];
   if (options.cinemaLiveFetch && local.cinema.items.length > 0) {
-    cinema = local.cinema;
+    cinema = pickCinemaSection(local, remote);
   } else {
     cinema = pickCinemaSection(remote, local);
   }
