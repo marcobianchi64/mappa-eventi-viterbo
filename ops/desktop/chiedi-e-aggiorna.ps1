@@ -6,24 +6,36 @@ param(
 
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$stampFile = Join-Path $here ".last-atlas-local-sync"
+$stampUtilities = Join-Path $here ".last-atlas-sync-utilities"
+$stampCollect = Join-Path $here ".last-atlas-sync-collect"
+$stampLegacy = Join-Path $here ".last-atlas-local-sync"
 $lockFile = Join-Path $here ".atlas-reminder.lock"
 $bat = Join-Path $here "Riprendi-Automatismi.bat"
 
-function Read-LastSync {
-  if (-not (Test-Path $stampFile)) { return $null }
-  $raw = Get-Content -Raw $stampFile -ErrorAction SilentlyContinue
+function Read-StampFile([string]$path) {
+  if (-not (Test-Path $path)) { return $null }
+  $raw = Get-Content -Raw $path -ErrorAction SilentlyContinue
   if ([string]::IsNullOrWhiteSpace($raw)) { return $null }
   try { return [datetime]::Parse($raw.Trim()) } catch { return $null }
 }
 
-$last = Read-LastSync
-$now = Get-Date
+function Get-ComponentSync([string]$componentPath) {
+  $dt = Read-StampFile $componentPath
+  if ($null -ne $dt) { return $dt }
+  return Read-StampFile $stampLegacy
+}
+
+function Test-SyncFresh([datetime]$dt) {
+  if ($null -eq $dt) { return $false }
+  return ((Get-Date) - $dt).TotalDays -lt $GiorniMinimi
+}
+
 $needsRun = $Forza.IsPresent
 
-if (-not $needsRun -and $null -ne $last) {
-  $age = $now - $last
-  if ($age.TotalDays -lt $GiorniMinimi) {
+if (-not $needsRun) {
+  $utilitiesAt = Get-ComponentSync $stampUtilities
+  $collectAt = Get-ComponentSync $stampCollect
+  if ((Test-SyncFresh $utilitiesAt) -and (Test-SyncFresh $collectAt)) {
     exit 0
   }
 }

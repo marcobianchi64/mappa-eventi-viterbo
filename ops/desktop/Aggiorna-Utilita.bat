@@ -18,6 +18,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+call "%~dp0segna-aggiornamento-locale.bat" utilities
 echo.
 echo Fatto. Ricarica la mappa con Ctrl+F5 (non serve riavviare il dev server).
 pause

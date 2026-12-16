@@ -11,4 +11,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+call "%~dp0segna-aggiornamento-locale.bat" collect
 pause
