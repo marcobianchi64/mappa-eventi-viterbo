@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-14T23:12:19.915Z",
+  "syncedAt": "2026-12-16T01:28:18.393Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -350,7 +350,7 @@
           "severity": "info"
         }
       ],
-      "checkedAt": "2026-12-14T23:12:19.914Z"
+      "checkedAt": "2026-12-16T01:28:18.392Z"
     }
   },
   "operationalAlerts": [
@@ -364,7 +364,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -377,7 +377,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -390,7 +390,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -403,7 +403,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Castiglione in Teverina",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -416,7 +416,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -429,7 +429,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -442,7 +442,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -455,7 +455,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -468,7 +468,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -481,7 +481,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Tarquinia",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -494,7 +494,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -507,7 +507,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -520,7 +520,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -533,7 +533,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -546,7 +546,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vitorchiano",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
@@ -559,7 +559,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Tarquinia",
-        "checkedAt": "2026-12-14T23:12:19.914Z"
+        "checkedAt": "2026-12-16T01:28:18.392Z"
       }
     },
     {
