@@ -1,5 +1,5 @@
 @echo off
-setlocal EnableExtensions
+setlocal EnableExtensions EnableDelayedExpansion
 set "DESKTOP=%USERPROFILE%\Desktop"
 set "TARGET=%DESKTOP%\Atlas Operazioni"
 
@@ -7,9 +7,9 @@ REM Se lanciato dalla copia sul Desktop, riesegue lo script nel progetto (evita 
 if /I "%~dp0"=="%TARGET%\" (
   if exist "%~dp0atlas-progetto.txt" (
     set /p ATLAS_PROJECT=<"%~dp0atlas-progetto.txt"
-    if exist "%ATLAS_PROJECT%\ops\desktop\installa-sul-desktop.bat" (
-      call "%ATLAS_PROJECT%\ops\desktop\installa-sul-desktop.bat"
-      exit /b %ERRORLEVEL%
+    if exist "!ATLAS_PROJECT!\ops\desktop\installa-sul-desktop.bat" (
+      call "!ATLAS_PROJECT!\ops\desktop\installa-sul-desktop.bat"
+      exit /b !ERRORLEVEL!
     )
   )
   echo.
