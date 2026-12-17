@@ -1,14 +1,49 @@
 @echo off
-set DESKTOP=%USERPROFILE%\Desktop
-set TARGET=%DESKTOP%\Atlas Operazioni
+setlocal EnableExtensions
+set "DESKTOP=%USERPROFILE%\Desktop"
+set "TARGET=%DESKTOP%\Atlas Operazioni"
 
-for %%I in ("%~dp0..\..") do set ATLAS_PROJECT=%%~fI
+set "ATLAS_PROJECT="
+if exist "%~dp0..\..\package.json" (
+  for %%I in ("%~dp0..\..") do set "ATLAS_PROJECT=%%~fI"
+)
+if not defined ATLAS_PROJECT if exist "%~dp0atlas-progetto.txt" (
+  set /p ATLAS_PROJECT=<"%~dp0atlas-progetto.txt"
+)
+
+if not defined ATLAS_PROJECT (
+  echo.
+  echo Non trovo il progetto Atlas.
+  echo Apri il Prompt dei comandi nella cartella mappa-eventi-viterbo e lancia:
+  echo   ops\desktop\installa-sul-desktop.bat
+  echo.
+  pause
+  exit /b 1
+)
+
+set "SOURCE=%ATLAS_PROJECT%\ops\desktop\"
+if not exist "%SOURCE%APRI-QUESTO.html" (
+  echo.
+  echo Cartella sorgente non valida:
+  echo %SOURCE%
+  echo Esegui git pull nel progetto e riprova.
+  echo.
+  pause
+  exit /b 1
+)
 
 echo Creazione cartella: %TARGET%
 if not exist "%TARGET%" mkdir "%TARGET%"
 
-echo Copia strumenti...
-xcopy /Y /E /I "%~dp0*" "%TARGET%\"
+echo Copia strumenti da:
+echo %SOURCE%
+xcopy /Y /I "%SOURCE%*" "%TARGET%\"
+if errorlevel 1 (
+  echo.
+  echo Errore durante la copia.
+  pause
+  exit /b 1
+)
 
 echo %ATLAS_PROJECT%> "%TARGET%\atlas-progetto.txt"
 
