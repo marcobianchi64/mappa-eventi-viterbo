@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-17T11:52:29.277Z",
+  "syncedAt": "2026-12-18T11:33:08.870Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -253,23 +253,15 @@
             "cinema": "Excelsior",
             "town": "Cura",
             "times": [
-              "21:15"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
-          },
-          {
-            "cinema": "Gallery",
-            "town": "Montefiascone",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           },
           {
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "21:30"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           },
@@ -277,7 +269,7 @@
             "cinema": "Tevere",
             "town": "Castiglione in Teverina",
             "times": [
-              "16:30"
+              "21:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
           }
@@ -326,10 +318,18 @@
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
           {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
             "cinema": "Tevere",
             "town": "Castiglione in Teverina",
             "times": [
-              "16:15"
+              "21:40"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
           }
@@ -368,6 +368,14 @@
               "19:15"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       },
@@ -400,6 +408,20 @@
         ]
       },
       {
+        "title": "HEXE - IL REGNO DELLE STREGHE",
+        "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
+        "showings": [
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "18:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          }
+        ]
+      },
+      {
         "title": "UNA STORIA",
         "url": "https://www.mymovies.it/film/2026/una-storia/",
         "showings": [
@@ -407,7 +429,7 @@
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "21:00"
+              "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
@@ -424,6 +446,20 @@
             "title": "AVENGERS - DOOMSDAY",
             "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
             "times": [
+              "17:00"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "17:00"
+            ]
+          },
+          {
+            "title": "SUCCEDERÀ QUESTA NOTTE",
+            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
+            "times": [
               "21:30"
             ]
           },
@@ -431,7 +467,7 @@
             "title": "UNA STORIA",
             "url": "https://www.mymovies.it/film/2026/una-storia/",
             "times": [
-              "21:00"
+              "17:00"
             ]
           }
         ]
@@ -445,14 +481,14 @@
             "title": "AVENGERS - DOOMSDAY",
             "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
             "times": [
-              "16:30"
+              "21:30"
             ]
           },
           {
             "title": "NELLA GIOIA E NEL DOLORE",
             "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
             "times": [
-              "16:15"
+              "21:40"
             ]
           }
         ]
@@ -466,7 +502,7 @@
             "title": "AVENGERS - DOOMSDAY",
             "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
             "times": [
-              "21:15"
+              "17:00"
             ]
           }
         ]
@@ -477,10 +513,10 @@
         "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
         "films": [
           {
-            "title": "AVENGERS - DOOMSDAY",
-            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "title": "HEXE - IL REGNO DELLE STREGHE",
+            "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
             "times": [
-              "16:30"
+              "18:30"
             ]
           }
         ]
@@ -648,7 +684,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-17T11:52:29.276Z"
+      "checkedAt": "2026-12-18T11:33:08.869Z"
     }
   },
   "operationalAlerts": [
@@ -662,7 +698,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -675,7 +711,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -688,7 +724,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -701,7 +737,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -714,7 +750,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -727,7 +763,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -740,7 +776,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -753,7 +789,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
@@ -766,7 +802,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-17T11:52:29.276Z"
+        "checkedAt": "2026-12-18T11:33:08.869Z"
       }
     },
     {
