@@ -9,14 +9,12 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 
 ## Da fare ora
 
-_Nessuna azione obbligatoria mentre è in corso Radar A+B._
+1. **Supabase** — apri [Supabase SQL Editor](https://supabase.com/dashboard) del progetto Atlas, apri il file `supabase/migrations/015_radar_v2_territory.sql` da GitHub (o dal PC dopo `git pull`), incolla **tutto** il contenuto ed esegui (una volta). Se compare un errore, copia il messaggio e scrivilo in chat.
+2. **PC** — `git pull` su `main` (opzionale ma consigliato).
 
-Quando l’agente te lo chiederà:
+✅ **GitHub PR #25** (Radar v2) — già unita il 19/12/2026.
 
-1. **Supabase** — incollare ed eseguire la migration `015_radar_v2_territory.sql` nel SQL Editor (una volta).
-2. **GitHub** — unire la PR che introduce Radar v2 + metriche (link nel messaggio dell’agente).
-
-## Dopo il merge Radar v2
+## Dopo Supabase + pull
 
 - [ ] Control Center → Dashboard: controllare i numeri **Motore raccolta** (fonti auto, pin mappa 60g).
 - [ ] Opzionale da terminale progetto: `npm run report:funnel` (stesso report in testo).
