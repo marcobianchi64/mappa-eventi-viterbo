@@ -167,3 +167,13 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Consolidare in documentazione ciò che guida roadmap e priorità di sviluppo, allineato al pilota Viterbo e all’espansione multi-provincia.
 
 **Conseguenze:** Documento `docs/strategia/POSIZIONAMENTO_E_AUTOMAZIONE.md`; aggiornamento `ROADMAP.md`, `RACCOLTA.md`, `ARCHITECTURE.md`.
+
+---
+
+## 2026-12-19 — Motore ricerca ibrido (vs AI diffusa)
+
+**Decisione:** Per competere con una ricerca AI diffusa sul territorio, il motore Atlas adotta **ricerca web API → URL → probe/collect** (`radar:search` + Radar v2 + collect). **Non** si automatizza l’import massivo di tabelle LLM senza verifica su pagina reale.
+
+**Motivazione:** Le risposte LLM non sono affidabili abbastanza per pubblicazione automatica; la copertura di ChatGPT si replica meglio con **search** sullo stesso web, mantenendo qualità Atlas su fetch e geocoding.
+
+**Conseguenze:** `docs/strategia/MOTORE_RICERCA_IBRIDO.md`; comando `npm run radar:search`; secret opzionale `PERPLEXITY_API_KEY` in GitHub Actions; benchmark recall/precision su gold set VT prima di scala.

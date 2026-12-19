@@ -15,6 +15,7 @@
     "build:admin": "npm run build -w @atlas/admin",
     "collect": "npm run build -w @atlas/collector && npm run collect -w @atlas/collector",
     "radar:discover": "npm run build -w @atlas/collector && npm run radar:discover -w @atlas/collector",
+    "radar:search": "npm run build -w @atlas/collector && npm run radar:search -w @atlas/collector",
     "radar:activate": "npm run build -w @atlas/collector && npm run radar:activate -w @atlas/collector",
     "report:funnel": "npm run build -w @atlas/collector && npm run report:funnel -w @atlas/collector",
     "import:events": "npm run build -w @atlas/collector && npm run import:events -w @atlas/collector",

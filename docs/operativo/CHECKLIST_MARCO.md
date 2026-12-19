@@ -9,14 +9,14 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 
 ## Da fare ora
 
-_Nessuna azione obbligatoria mentre è in corso Radar A+B._
+1. **GitHub Secrets** (una volta, quando l’agente apre la PR «ricerca ibrida»):  
+   Repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**  
+   Nome: `PERPLEXITY_API_KEY` — valore: chiave da [Perplexity API](https://www.perplexity.ai/account/api) (piano a consumo, pochi €/mese sul pilota).
 
-Quando l’agente te lo chiederà:
+✅ Migration `015_radar_v2_territory.sql` su Supabase — fatto se hai eseguito lo SQL.  
+✅ PR #25 Radar v2 — unita.
 
-1. **Supabase** — incollare ed eseguire la migration `015_radar_v2_territory.sql` nel SQL Editor (una volta).
-2. **GitHub** — unire la PR che introduce Radar v2 + metriche (link nel messaggio dell’agente).
-
-## Dopo il merge Radar v2
+## Dopo la chiave Perplexity
 
 - [ ] Control Center → Dashboard: controllare i numeri **Motore raccolta** (fonti auto, pin mappa 60g).
 - [ ] Opzionale da terminale progetto: `npm run report:funnel` (stesso report in testo).
