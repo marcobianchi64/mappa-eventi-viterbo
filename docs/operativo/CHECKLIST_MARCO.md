@@ -9,14 +9,18 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 
 ## Da fare ora
 
-1. **GitHub Secrets** (una volta, quando l’agente apre la PR «ricerca ibrida»):  
+1. **GitHub Secrets** (una volta):  
    Repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**  
    Nome: `PERPLEXITY_API_KEY` — valore: chiave da [Perplexity API](https://www.perplexity.ai/account/api) (piano a consumo, pochi €/mese sul pilota).
 
-✅ Migration `015_radar_v2_territory.sql` su Supabase — fatto se hai eseguito lo SQL.  
-✅ PR #25 Radar v2 — unita.
+2. **Actions** → **Atlas Radar Discovery** → **Run workflow** (una volta dopo la chiave).
 
-## Dopo la chiave Perplexity
+3. **PC** — `git pull` su `main` (consigliato).
+
+✅ Migration `015_radar_v2_territory.sql` su Supabase — fatto se hai eseguito lo SQL.  
+✅ PR #25 Radar v2 e PR #27 ricerca ibrida — unite.
+
+## Dopo chiave + workflow
 
 - [ ] Control Center → Dashboard: controllare i numeri **Motore raccolta** (fonti auto, pin mappa 60g).
 - [ ] Opzionale da terminale progetto: `npm run report:funnel` (stesso report in testo).
