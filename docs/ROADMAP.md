@@ -35,8 +35,13 @@
 - [ ] Dashboard analytics per organizzatori
 - [ ] API pubblica read-only per partner
 
-## Fase 5 — Accesso e monetizzazione (opzionale)
+## Fase 5 — Organizzatori, vetrina e monetizzazione
 
-- [ ] Modulo biglietti / prenotazioni
-- [ ] Profili organizzatori verificati
-- [ ] Eventi in evidenza sponsorizzati
+Vedi [POSIZIONAMENTO_E_AUTOMAZIONE.md](./strategia/POSIZIONAMENTO_E_AUTOMAZIONE.md) §8 (costi e fasi A–D).
+
+- [ ] **A** — Profilo organizzatore + elenco eventi passati/futuri dello stesso inserzionista (solo dati già in Atlas)
+- [ ] **B** — Upload foto edizioni precedenti (limiti N + peso; moderazione)
+- [ ] **C** — Video brevi opzionali (cap rigido clip/durata/peso; valutare storage solo se traffico VT ok)
+- [ ] Outreach strutturato (liste Pro Loco / associazioni / attività) verso modulo pubblico esistente
+- [ ] **D** — Eventi in evidenza / banner a contributo (dopo diffusione app)
+- [ ] Modulo biglietti / prenotazioni (opzionale, più tardi)
