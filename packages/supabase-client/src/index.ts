@@ -320,6 +320,32 @@ export interface AtlasFunnelSummary {
   last_radar_at: string | null;
 }
 
+async function fetchTerritoryEventsForFunnel(
+  supabase: SupabaseClient,
+  territoryId: string,
+): Promise<AtlasEvent[]> {
+  const pageSize = 1000;
+  const maxRows = 15_000;
+  const all: AtlasEvent[] = [];
+  let offset = 0;
+
+  while (all.length < maxRows) {
+    const take = Math.min(pageSize, maxRows - all.length);
+    const { data, error } = await supabase
+      .from("events")
+      .select("review_status,verified,archived,lat,lng,start_date,end_date")
+      .eq("territory_id", territoryId)
+      .order("start_date", { ascending: false })
+      .range(offset, offset + take - 1);
+    if (error) throw new Error(error.message);
+    const batch = (data ?? []) as AtlasEvent[];
+    all.push(...batch);
+    if (batch.length < take) break;
+    offset += batch.length;
+  }
+  return all;
+}
+
 /** Metriche binario automatico + Radar per Dashboard admin (pilota / multiprovincia). */
 export async function fetchAtlasFunnelSummary(
   territoryId = "IT-VT",
@@ -332,10 +358,7 @@ export async function fetchAtlasFunnelSummary(
       .select("id,status,acquisition_mode,connector")
       .eq("territory_id", territoryId),
     supabase.from("source_candidates").select("status,promoted_source_id").eq("territory_id", territoryId),
-    supabase
-      .from("events")
-      .select("review_status,verified,archived,lat,lng,start_date,end_date")
-      .eq("territory_id", territoryId),
+    fetchTerritoryEventsForFunnel(supabase, territoryId),
     supabase
       .from("radar_runs")
       .select("started_at")
@@ -347,7 +370,6 @@ export async function fetchAtlasFunnelSummary(
 
   if (sourcesRes.error) throw new Error(sourcesRes.error.message);
   if (candRes.error) throw new Error(candRes.error.message);
-  if (eventsRes.error) throw new Error(eventsRes.error.message);
 
   const sources = sourcesRes.data ?? [];
   const autoActive = sources.filter((s) => s.status === "active" && s.acquisition_mode === "automatic");
@@ -363,7 +385,7 @@ export async function fetchAtlasFunnelSummary(
     if (c.promoted_source_id) candidates_promoted += 1;
   }
 
-  const events = (eventsRes.data ?? []).filter((e) => !e.archived) as AtlasEvent[];
+  const events = eventsRes.filter((e) => !e.archived) as AtlasEvent[];
   const events_pending_review = events.filter((e) => e.review_status === "pending").length;
   const events_on_map_60d = events.filter(
     (e) =>

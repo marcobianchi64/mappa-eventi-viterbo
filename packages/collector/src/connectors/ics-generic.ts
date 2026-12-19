@@ -1,6 +1,12 @@
 import { inferComuneFromText } from "@atlas/core";
 import type { CollectedEvent } from "../types.js";
 import { cleanTitle, inferCategory, stripHtml } from "../normalize.js";
+import {
+  normalizeInclusiveEndDate,
+  parseIcsDateValue,
+  readIcsField,
+  unfoldIcs,
+} from "./ics-parse.js";
 
 /** Parser minimale iCalendar per feed pubblici (Pro Loco, comuni). */
 export async function collectIcsGeneric(feedUrl: string): Promise<CollectedEvent[]> {
@@ -17,34 +23,39 @@ export async function collectIcsGeneric(feedUrl: string): Promise<CollectedEvent
 }
 
 export function parseIcsEvents(ics: string, fallbackUrl: string): CollectedEvent[] {
-  const blocks = ics.split(/BEGIN:VEVENT/i).slice(1);
+  const unfolded = unfoldIcs(ics);
+  const blocks = unfolded.split(/BEGIN:VEVENT/i).slice(1);
   const out: CollectedEvent[] = [];
 
   for (const block of blocks) {
     const chunk = block.split(/END:VEVENT/i)[0] ?? block;
-    const summary = readField(chunk, "SUMMARY");
-    const description = readField(chunk, "DESCRIPTION");
-    const location = readField(chunk, "LOCATION");
-    const uid = readField(chunk, "UID");
-    const dtStart = readField(chunk, "DTSTART");
-    if (!summary || !dtStart) continue;
+    const summaryF = readIcsField(chunk, "SUMMARY");
+    const descriptionF = readIcsField(chunk, "DESCRIPTION");
+    const locationF = readIcsField(chunk, "LOCATION");
+    const uidF = readIcsField(chunk, "UID");
+    const dtStartF = readIcsField(chunk, "DTSTART");
+    if (!summaryF || !dtStartF) continue;
 
-    const start = parseIcsDateValue(dtStart);
+    const start = parseIcsDateValue(dtStartF.value, dtStartF.params);
     if (!start) continue;
-    const dtEnd = readField(chunk, "DTEND");
-    const end = dtEnd ? parseIcsDateValue(dtEnd) : null;
+    const dtEndF = readIcsField(chunk, "DTEND");
+    const endRaw = dtEndF?.value ?? "";
+    const endParsed = dtEndF ? parseIcsDateValue(dtEndF.value, dtEndF.params) : null;
+    const end = normalizeInclusiveEndDate(start, endParsed, endRaw);
 
-    const title = cleanTitle(stripHtml(summary.replace(/\\n/g, " ").replace(/\\,/g, ",")));
-    const locText = location?.replace(/\\n/g, " ").replace(/\\,/g, ",") ?? "";
-    const comuneKey = inferComuneFromText(`${title} ${locText} ${description ?? ""}`);
-    const category = inferCategory(title, [locText, description ?? ""]);
+    const summary = summaryF.value.replace(/\\n/g, " ").replace(/\\,/g, ",");
+    const title = cleanTitle(stripHtml(summary));
+    const locText = locationF?.value.replace(/\\n/g, " ").replace(/\\,/g, ",") ?? "";
+    const description = descriptionF?.value.replace(/\\n/g, " ").replace(/\\,/g, ",") ?? "";
+    const comuneKey = inferComuneFromText(`${title} ${locText} ${description}`);
+    const category = inferCategory(title, [locText, description]);
 
-    const external_id = uid?.trim() || `${fallbackUrl}#${title}-${start.toISOString()}`;
+    const external_id = uidF?.value.trim() || `${fallbackUrl}#${title}-${start.toISOString()}`;
 
     out.push({
       external_id,
       title,
-      description: description?.slice(0, 500) ?? undefined,
+      description: description.slice(0, 500) || undefined,
       start_date: start.toISOString(),
       end_date: end?.toISOString() ?? null,
       venue: locText || null,
@@ -55,29 +66,6 @@ export function parseIcsEvents(ics: string, fallbackUrl: string): CollectedEvent
   }
 
   return dedupeByExternalId(out);
-}
-
-function readField(block: string, name: string): string | null {
-  const re = new RegExp(`^${name}(?:;[^:]*)?:(.+)$`, "im");
-  const match = block.match(re);
-  return match ? match[1].trim() : null;
-}
-
-function parseIcsDateValue(raw: string): Date | null {
-  const v = raw.trim();
-  if (/^\d{8}$/.test(v)) {
-    const y = Number(v.slice(0, 4));
-    const m = Number(v.slice(4, 6)) - 1;
-    const d = Number(v.slice(6, 8));
-    return new Date(Date.UTC(y, m, d, 12, 0, 0));
-  }
-  if (/^\d{8}T\d{6}Z?$/.test(v)) {
-    const iso = `${v.slice(0, 4)}-${v.slice(4, 6)}-${v.slice(6, 8)}T${v.slice(9, 11)}:${v.slice(11, 13)}:${v.slice(13, 15)}Z`;
-    const t = new Date(iso);
-    return Number.isNaN(t.getTime()) ? null : t;
-  }
-  const t = new Date(v);
-  return Number.isNaN(t.getTime()) ? null : t;
 }
 
 function dedupeByExternalId(events: CollectedEvent[]): CollectedEvent[] {

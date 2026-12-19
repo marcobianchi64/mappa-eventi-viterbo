@@ -1,10 +1,15 @@
 import { fetchHtml } from "../connectors/fetch-html.js";
+import {
+  countFutureEventsFromFeedTitles,
+  parseFeedFormat,
+  parseFeedItemSnippets,
+} from "../connectors/feed-parse.js";
+import { parseIcsDateValue, readIcsField, unfoldIcs } from "../connectors/ics-parse.js";
 
 export type ProbeKind = "rss" | "ics" | "html" | "unknown";
 
 export interface ProbeResult {
   kind: ProbeKind;
-  /** URL effettiva per il connettore (feed o ics), se diversa dal candidato */
   acquisition_url: string | null;
   connector: "rss-generic" | "ics-generic" | null;
   score: number;
@@ -13,8 +18,8 @@ export interface ProbeResult {
   details: Record<string, unknown>;
 }
 
-const RSS_CONTENT_RE = /<(rss|feed|rdf:RDF)[\s>]/i;
 const ICS_MARKERS = /BEGIN:VCALENDAR/i;
+const EVENT_PATH_HINT = /(eventi|calendario|agenda|manifestazioni|sagre)/i;
 
 export async function probeCandidateUrl(
   pageUrl: string,
@@ -31,11 +36,11 @@ export async function probeCandidateUrl(
   };
 
   const lower = pageUrl.toLowerCase();
-  if (lower.endsWith(".xml") || lower.includes("/feed") || lower.endsWith(".rss")) {
-    return probeFeedUrl(pageUrl, horizonDays, "rss");
-  }
   if (lower.endsWith(".ics")) {
     return probeFeedUrl(pageUrl, horizonDays, "ics");
+  }
+  if (lower.endsWith(".xml") || lower.includes("/feed") || lower.endsWith(".rss")) {
+    return probeFeedUrl(pageUrl, horizonDays, "rss");
   }
 
   let html: string;
@@ -46,23 +51,26 @@ export async function probeCandidateUrl(
     return base;
   }
 
-  const rssUrl = discoverRssLink(html, pageUrl);
-  if (rssUrl) {
+  const candidates: ProbeResult[] = [];
+
+  for (const rssUrl of discoverRssLinks(html, pageUrl)) {
     const rssProbe = await probeFeedUrl(rssUrl, horizonDays, "rss");
     rssProbe.details.discovered_from = pageUrl;
-    return rssProbe;
+    candidates.push(rssProbe);
   }
 
-  const icsUrl = discoverIcsLink(html, pageUrl);
-  if (icsUrl) {
+  for (const icsUrl of discoverIcsLinks(html, pageUrl)) {
     const icsProbe = await probeFeedUrl(icsUrl, horizonDays, "ics");
     icsProbe.details.discovered_from = pageUrl;
-    return icsProbe;
+    candidates.push(icsProbe);
   }
 
   if (ICS_MARKERS.test(html)) {
-    return probeFeedUrl(pageUrl, horizonDays, "ics");
+    candidates.push(await probeFeedUrl(pageUrl, horizonDays, "ics"));
   }
+
+  const best = pickBestProbe(candidates);
+  if (best && best.score > 0) return best;
 
   if (countJsonLdEvents(html) >= 1) {
     base.kind = "html";
@@ -72,13 +80,18 @@ export async function probeCandidateUrl(
     return base;
   }
 
-  if (EVENT_PAGE_HINT.test(html) && EVENT_PAGE_HINT.test(pageUrl)) {
+  if (EVENT_PATH_HINT.test(html) && EVENT_PATH_HINT.test(pageUrl)) {
     base.kind = "html";
     base.score = 1;
-    base.details.note = "Pagina eventi HTML: serve connettore specifico o parser generico";
+    base.details.note = "Pagina eventi HTML: serve connettore specifico";
   }
 
   return base;
+}
+
+function pickBestProbe(candidates: ProbeResult[]): ProbeResult | null {
+  if (!candidates.length) return null;
+  return [...candidates].sort((a, b) => b.score - a.score || b.future_items - a.future_items)[0];
 }
 
 async function probeFeedUrl(
@@ -101,48 +114,63 @@ async function probeFeedUrl(
     body = await fetchText(feedUrl);
   } catch (error) {
     result.details.error = (error as Error).message;
-    return result;
-  }
-
-  if (force === "rss" && !RSS_CONTENT_RE.test(body)) {
     result.kind = "unknown";
     result.connector = null;
-    result.details.error = "Contenuto non RSS/Atom";
     return result;
   }
 
-  if (force === "ics" && !ICS_MARKERS.test(body)) {
+  if (force === "rss") {
+    const format = parseFeedFormat(body);
+    result.details.feed_format = format;
+    if (format !== "rss2") {
+      result.kind = "unknown";
+      result.connector = null;
+      result.details.error =
+        format === "atom"
+          ? "Feed Atom: raccolta non ancora supportata per auto-attivazione"
+          : "Formato feed non RSS 2.0";
+      return result;
+    }
+    const items = parseFeedItemSnippets(body);
+    const counts = countFutureEventsFromFeedTitles(items, horizonDays);
+    result.sample_items = counts.sample;
+    result.future_items = counts.future;
+    result.details.scoring = "date nei titoli (non pubDate)";
+    scoreProbeCounts(result);
+    return result;
+  }
+
+  if (!ICS_MARKERS.test(body)) {
     result.kind = "unknown";
     result.connector = null;
     result.details.error = "Contenuto non iCalendar";
     return result;
   }
 
+  const dates = extractIcsEventDates(unfoldIcs(body));
   const now = Date.now();
   const horizonMs = horizonDays * 24 * 60 * 60 * 1000;
-  const dates =
-    force === "rss" ? extractRssItemDates(body) : extractIcsEventDates(body);
-
   result.sample_items = dates.length;
   result.future_items = dates.filter((t) => t >= now - 24 * 60 * 60 * 1000 && t <= now + horizonMs).length;
+  scoreProbeCounts(result);
+  return result;
+}
 
+function scoreProbeCounts(result: ProbeResult): void {
   if (result.future_items >= 3) result.score = 5;
   else if (result.future_items >= 1) result.score = 4;
   else if (result.sample_items >= 5) result.score = 2;
   else if (result.sample_items >= 1) result.score = 1;
-
-  return result;
 }
 
-const EVENT_PAGE_HINT = /(eventi|calendario|agenda|manifestazioni)/i;
-
-function discoverRssLink(html: string, pageUrl: string): string | null {
+function discoverRssLinks(html: string, pageUrl: string): string[] {
+  const urls: string[] = [];
   const linkRe =
     /<link[^>]+rel=["']alternate["'][^>]*type=["']application\/(?:rss\+xml|atom\+xml)["'][^>]*href=["']([^"']+)["']/gi;
   let match: RegExpExecArray | null;
   while ((match = linkRe.exec(html))) {
     try {
-      return new URL(match[1], pageUrl).toString();
+      urls.push(new URL(match[1], pageUrl).toString());
     } catch {
       continue;
     }
@@ -151,25 +179,30 @@ function discoverRssLink(html: string, pageUrl: string): string | null {
     /<link[^>]+href=["']([^"']+)["'][^>]*rel=["']alternate["'][^>]*type=["']application\/(?:rss\+xml|atom\+xml)["']/gi;
   while ((match = altRe.exec(html))) {
     try {
-      return new URL(match[1], pageUrl).toString();
+      urls.push(new URL(match[1], pageUrl).toString());
     } catch {
       continue;
     }
   }
-  return null;
+  return dedupeUrls(urls);
 }
 
-function discoverIcsLink(html: string, pageUrl: string): string | null {
+function discoverIcsLinks(html: string, pageUrl: string): string[] {
+  const urls: string[] = [];
   const re = /href=["']([^"']+\.ics[^"']*)["']/gi;
   let match: RegExpExecArray | null;
   while ((match = re.exec(html))) {
     try {
-      return new URL(match[1], pageUrl).toString();
+      urls.push(new URL(match[1], pageUrl).toString());
     } catch {
       continue;
     }
   }
-  return null;
+  return dedupeUrls(urls);
+}
+
+function dedupeUrls(urls: string[]): string[] {
+  return [...new Set(urls)];
 }
 
 function countJsonLdEvents(html: string): number {
@@ -198,47 +231,17 @@ function countEventsInJsonLd(node: unknown): number {
   return n;
 }
 
-function extractRssItemDates(xml: string): number[] {
-  const dates: number[] = [];
-  const pubRe = /<pubDate>([^<]+)<\/pubDate>/gi;
-  let m: RegExpExecArray | null;
-  while ((m = pubRe.exec(xml))) {
-    const t = Date.parse(m[1]);
-    if (!Number.isNaN(t)) dates.push(t);
-  }
-  const updatedRe = /<updated>([^<]+)<\/updated>/gi;
-  while ((m = updatedRe.exec(xml))) {
-    const t = Date.parse(m[1]);
-    if (!Number.isNaN(t)) dates.push(t);
-  }
-  return dates;
-}
-
 function extractIcsEventDates(ics: string): number[] {
   const dates: number[] = [];
-  const dtRe = /^DTSTART(?:;[^:]*)?:(.+)$/gim;
-  let m: RegExpExecArray | null;
-  while ((m = dtRe.exec(ics))) {
-    const parsed = parseIcsDate(m[1].trim());
-    if (parsed !== null) dates.push(parsed);
+  const blocks = ics.split(/BEGIN:VEVENT/i).slice(1);
+  for (const block of blocks) {
+    const chunk = block.split(/END:VEVENT/i)[0] ?? block;
+    const dt = readIcsField(chunk, "DTSTART");
+    if (!dt) continue;
+    const parsed = parseIcsDateValue(dt.value, dt.params);
+    if (parsed) dates.push(parsed.getTime());
   }
   return dates;
-}
-
-function parseIcsDate(raw: string): number | null {
-  if (/^\d{8}$/.test(raw)) {
-    const y = Number(raw.slice(0, 4));
-    const mo = Number(raw.slice(4, 6)) - 1;
-    const d = Number(raw.slice(6, 8));
-    return Date.UTC(y, mo, d);
-  }
-  if (/^\d{8}T\d{6}Z?$/.test(raw)) {
-    const iso = `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6, 8)}T${raw.slice(9, 11)}:${raw.slice(11, 13)}:${raw.slice(13, 15)}Z`;
-    const t = Date.parse(iso);
-    return Number.isNaN(t) ? null : t;
-  }
-  const t = Date.parse(raw);
-  return Number.isNaN(t) ? null : t;
 }
 
 async function fetchText(url: string): Promise<string> {

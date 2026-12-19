@@ -7,7 +7,7 @@ import { createClient } from "@supabase/supabase-js";
 import { isEventVisibleInRange } from "@atlas/core";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-config({ path: resolve(__dirname, "../../.env") });
+config({ path: resolve(__dirname, "../.env") });
 
 const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -20,6 +20,39 @@ if (!url || !serviceRoleKey) {
 
 const client = createClient(url, serviceRoleKey);
 
+type EventRow = {
+  review_status?: string | null;
+  verified?: boolean | null;
+  archived?: boolean | null;
+  lat?: number | null;
+  lng?: number | null;
+  start_date?: string;
+  end_date?: string | null;
+};
+
+async function fetchTerritoryEvents(supabase: typeof client, territory: string): Promise<EventRow[]> {
+  const pageSize = 1000;
+  const maxRows = 15_000;
+  const all: EventRow[] = [];
+  let offset = 0;
+
+  while (all.length < maxRows) {
+    const take = Math.min(pageSize, maxRows - all.length);
+    const { data, error } = await supabase
+      .from("events")
+      .select("review_status,verified,archived,lat,lng,start_date,end_date")
+      .eq("territory_id", territory)
+      .order("start_date", { ascending: false })
+      .range(offset, offset + take - 1);
+    if (error) throw new Error(error.message);
+    const batch = (data ?? []) as EventRow[];
+    all.push(...batch);
+    if (batch.length < take) break;
+    offset += batch.length;
+  }
+  return all;
+}
+
 async function main(): Promise<void> {
   const [
     sourcesRes,
@@ -31,7 +64,7 @@ async function main(): Promise<void> {
   ] = await Promise.all([
     client.from("sources").select("id,status,acquisition_mode,connector").eq("territory_id", territoryId),
     client.from("source_candidates").select("status,probe_kind,promoted_source_id").eq("territory_id", territoryId),
-    client.from("events").select("review_status,verified,archived,lat,lng,start_date").eq("territory_id", territoryId),
+    fetchTerritoryEvents(client, territoryId),
     client
       .from("radar_runs")
       .select("started_at,status,candidates_upserted")
@@ -48,7 +81,7 @@ async function main(): Promise<void> {
 
   const sources = sourcesRes.data ?? [];
   const candidates = candidatesRes.data ?? [];
-  const events = (eventsRes.data ?? []).filter((e) => !e.archived);
+  const events = eventsRes.filter((e) => !e.archived);
 
   const autoActive = sources.filter((s) => s.status === "active" && s.acquisition_mode === "automatic");
   const radarConnectors = autoActive.filter((s) => String(s.connector ?? "").startsWith("rss-generic") || s.connector === "ics-generic");
