@@ -66,6 +66,24 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 
 ---
 
+## 2026-12-19 — Piccoli eventi, volume e ricerca manuale residua
+
+**Decisione:** Il cuore del prodotto sono gli **eventi piccoli** difficili da trovare oggi; l’obiettivo di copertura è dell’ordine di **~10.000 eventi/anno per grande territorio** con stesso motore **multiprovinciale**. La **Scoperta manuale / AI** resta solo **residua**; priorità alla automazione a costo operativo nullo. Promozioni organizzatori (anche **micro-budget**, es. ~10 €/evento) sono coerenti con «Evento in evidenza», senza abbassare la barriera della mappa verificata.
+
+**Motivazione:** Modello sostenibile senza spesa ricorrente su API social fino a revenue; allineamento con ricognizione Viterbo e specifica motore automatico.
+
+**Conseguenze:** Roadmap: Radar auto-attivazione, metriche funnel, Ad Library come segnale; linee guida in `POSIZIONAMENTO_E_AUTOMAZIONE.md` §0 e §4.
+
+---
+
+## 2026-12-19 — Finestra 60 giorni eventi, scoperta fonti continua
+
+**Decisione:** Collect e pubblicazione in evidenza: **60 giorni** da oggi; scoperta nuove fonti **senza** limite ai 60 giorni.
+
+**Conseguenze:** Config territorio unica; eventi passati archiviati, non cancellati.
+
+---
+
 ## 2026-07-13 — Lancio e forma giuridica
 
 **Decisione:** Lancio indipendente (no partnership istituzionali obbligatorie). Gestione con **P.IVA personale**; società solo se fatturato sufficiente. Nome **Atlas provvisorio**.
