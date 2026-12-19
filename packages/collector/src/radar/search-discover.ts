@@ -33,18 +33,28 @@ export async function runRadarSearchDiscover(
   options: RadarSearchDiscoverOptions,
 ): Promise<RadarSearchDiscoverResult> {
   const client = createClient(options.supabaseUrl, options.serviceRoleKey);
-  const queries = buildTerritorySearchQueries(options.territoryId, options.horizonDays ?? 60);
+  const { data: terr } = await client
+    .from("territories")
+    .select("name")
+    .eq("id", options.territoryId)
+    .maybeSingle();
+
+  const placeLabel = typeof terr?.name === "string" ? terr.name.trim() : "";
+  const queries = buildTerritorySearchQueries(
+    options.territoryId,
+    options.horizonDays ?? 60,
+    placeLabel || undefined,
+  );
   const maxResults = options.maxResultsPerQuery ?? 12;
   const errors: string[] = [];
   const hits: SearchHit[] = [];
 
-  for (let i = 0; i < queries.length; i += 5) {
-    const batch = queries.slice(i, i + 5);
+  for (const query of queries) {
     try {
-      const batchHits = await perplexitySearch(batch, options.perplexityApiKey, maxResults);
+      const batchHits = await perplexitySearch([query], options.perplexityApiKey, maxResults);
       hits.push(...batchHits);
     } catch (error) {
-      errors.push(`search batch: ${(error as Error).message}`);
+      errors.push(`search "${query.slice(0, 40)}…": ${(error as Error).message}`);
     }
   }
 
