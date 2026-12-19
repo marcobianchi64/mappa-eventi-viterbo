@@ -71,7 +71,31 @@ export function inferEventStartFromTitle(title: string): Date | null {
   const fromRange = parseItalianDateRange(title);
   if (fromRange.start) return fromRange.start;
 
-  const words = title.match(new RegExp(`(\\d{1,2})\\s+(${MONTH_NAMES.source})\\s+(\\d{4})`, "i"));
+  const monthWord = MONTH_NAMES.source;
+  const commaDays = title.match(
+    new RegExp(`(\\d{1,2}(?:,\\s*\\d{1,2})+)\\s+(${monthWord})\\s+(\\d{4})`, "i"),
+  );
+  if (commaDays) {
+    const firstDay = Number(commaDays[1].split(",")[0].trim());
+    const months: Record<string, number> = {
+      gennaio: 0,
+      febbraio: 1,
+      marzo: 2,
+      aprile: 3,
+      maggio: 4,
+      giugno: 5,
+      luglio: 6,
+      agosto: 7,
+      settembre: 8,
+      ottobre: 9,
+      novembre: 10,
+      dicembre: 11,
+    };
+    const m = months[commaDays[2].toLowerCase()];
+    if (m !== undefined) return calendarDate(Number(commaDays[3]), m, firstDay);
+  }
+
+  const words = title.match(new RegExp(`(\\d{1,2})\\s+(${monthWord})\\s+(\\d{4})`, "i"));
   if (words) {
     const months: Record<string, number> = {
       gennaio: 0,
