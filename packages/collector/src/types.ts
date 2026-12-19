@@ -24,6 +24,8 @@ export interface SourceConnectorConfig {
     | "rss-tuscia-eventi"
     | "rss-eventi-tuscia"
     | "rss-tusciaweb-eventi"
+    | "rss-generic"
+    | "ics-generic"
     | "html-comune-viterbo"
     | "html-viterbotoday"
     | "html-tusciaup";

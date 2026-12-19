@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { fetchHtml } from "../connectors/fetch-html.js";
 import { AUTO_SOURCES } from "../types.js";
+import { loadTerritoryRadarConfig } from "./territory-config.js";
 
 export interface RadarDiscoverOptions {
   supabaseUrl: string;
@@ -28,7 +29,12 @@ export async function runRadarDiscover(options: RadarDiscoverOptions): Promise<R
   const client = createClient(options.supabaseUrl, options.serviceRoleKey);
   const maxPages = options.maxPages ?? 8;
   const maxLinks = options.maxLinksPerPage ?? 40;
-  const seeds = options.seedUrls ?? defaultSeeds();
+  const territoryConfig = await loadTerritoryRadarConfig(client, options.territoryId);
+  const seeds =
+    options.seedUrls ??
+    (territoryConfig.radar_seeds.length
+      ? territoryConfig.radar_seeds.map((s) => s.url)
+      : defaultSeeds());
 
   const { data: runRow, error: runErr } = await client
     .from("radar_runs")

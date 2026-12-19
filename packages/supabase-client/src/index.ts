@@ -1,14 +1,15 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type {
-  AtlasEvent,
-  AtlasExperience,
-  AtlasPlaceStatus,
-  AtlasSource,
-  EventSubmissionInput,
-  EventSubmissionRecord,
-  ReviewStatus,
-  SourceInput,
-  UtilitySyncSnapshot,
+import {
+  isEventVisibleInRange,
+  type AtlasEvent,
+  type AtlasExperience,
+  type AtlasPlaceStatus,
+  type AtlasSource,
+  type EventSubmissionInput,
+  type EventSubmissionRecord,
+  type ReviewStatus,
+  type SourceInput,
+  type UtilitySyncSnapshot,
 } from "@atlas/core";
 
 export interface SupabaseConfig {
@@ -305,6 +306,91 @@ export async function updateSource(id: string, patch: Partial<SourceInput>): Pro
   const supabase = getSupabaseClient();
   const { error } = await supabase.from("sources").update(patch).eq("id", id);
   if (error) throw new Error(error.message);
+}
+
+export interface AtlasFunnelSummary {
+  territory_id: string;
+  collect_horizon_days: number;
+  sources_automatic_active: number;
+  sources_radar_generic: number;
+  candidates_by_status: Record<string, number>;
+  candidates_promoted: number;
+  events_on_map_60d: number;
+  events_pending_review: number;
+  last_radar_at: string | null;
+}
+
+/** Metriche binario automatico + Radar per Dashboard admin (pilota / multiprovincia). */
+export async function fetchAtlasFunnelSummary(
+  territoryId = "IT-VT",
+): Promise<AtlasFunnelSummary> {
+  const supabase = getSupabaseClient();
+
+  const [sourcesRes, candRes, eventsRes, radarRes, terrRes] = await Promise.all([
+    supabase
+      .from("sources")
+      .select("id,status,acquisition_mode,connector")
+      .eq("territory_id", territoryId),
+    supabase.from("source_candidates").select("status,promoted_source_id").eq("territory_id", territoryId),
+    supabase
+      .from("events")
+      .select("review_status,verified,archived,lat,lng,start_date,end_date")
+      .eq("territory_id", territoryId),
+    supabase
+      .from("radar_runs")
+      .select("started_at")
+      .eq("territory_id", territoryId)
+      .order("started_at", { ascending: false })
+      .limit(1),
+    supabase.from("territories").select("config").eq("id", territoryId).maybeSingle(),
+  ]);
+
+  if (sourcesRes.error) throw new Error(sourcesRes.error.message);
+  if (candRes.error) throw new Error(candRes.error.message);
+  if (eventsRes.error) throw new Error(eventsRes.error.message);
+
+  const sources = sourcesRes.data ?? [];
+  const autoActive = sources.filter((s) => s.status === "active" && s.acquisition_mode === "automatic");
+  const radarGeneric = autoActive.filter(
+    (s) => s.connector === "rss-generic" || s.connector === "ics-generic",
+  );
+
+  const candidates_by_status: Record<string, number> = {};
+  let candidates_promoted = 0;
+  for (const c of candRes.data ?? []) {
+    const st = String(c.status ?? "unknown");
+    candidates_by_status[st] = (candidates_by_status[st] ?? 0) + 1;
+    if (c.promoted_source_id) candidates_promoted += 1;
+  }
+
+  const events = (eventsRes.data ?? []).filter((e) => !e.archived) as AtlasEvent[];
+  const events_pending_review = events.filter((e) => e.review_status === "pending").length;
+  const events_on_map_60d = events.filter(
+    (e) =>
+      e.review_status === "approved" &&
+      e.verified &&
+      Number.isFinite(e.lat) &&
+      Number.isFinite(e.lng) &&
+      isEventVisibleInRange(e, "60"),
+  ).length;
+
+  const cfg = terrRes.data?.config as { collect_horizon_days?: number } | undefined;
+  const collect_horizon_days =
+    cfg?.collect_horizon_days && Number.isFinite(cfg.collect_horizon_days)
+      ? cfg.collect_horizon_days
+      : 60;
+
+  return {
+    territory_id: territoryId,
+    collect_horizon_days,
+    sources_automatic_active: autoActive.length,
+    sources_radar_generic: radarGeneric.length,
+    candidates_by_status,
+    candidates_promoted,
+    events_on_map_60d,
+    events_pending_review,
+    last_radar_at: radarRes.data?.[0]?.started_at ?? null,
+  };
 }
 
 // ---------------------------------------------------------------------------
