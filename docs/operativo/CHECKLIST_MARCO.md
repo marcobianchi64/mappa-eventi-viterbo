@@ -9,12 +9,18 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 
 ## Da fare ora
 
-1. **Supabase** — apri [Supabase SQL Editor](https://supabase.com/dashboard) del progetto Atlas, apri il file `supabase/migrations/015_radar_v2_territory.sql` da GitHub (o dal PC dopo `git pull`), incolla **tutto** il contenuto ed esegui (una volta). Se compare un errore, copia il messaggio e scrivilo in chat.
-2. **PC** — `git pull` su `main` (opzionale ma consigliato).
+1. **GitHub Secrets** (una volta):  
+   Repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**  
+   Nome: `PERPLEXITY_API_KEY` — valore: chiave da [Perplexity API](https://www.perplexity.ai/account/api) (piano a consumo, pochi €/mese sul pilota).
 
-✅ **GitHub PR #25** (Radar v2) — già unita il 19/12/2026.
+2. **Actions** → **Atlas Radar Discovery** → **Run workflow** (una volta dopo la chiave).
 
-## Dopo Supabase + pull
+3. **PC** — `git pull` su `main` (consigliato).
+
+✅ Migration `015_radar_v2_territory.sql` su Supabase — fatto se hai eseguito lo SQL.  
+✅ PR #25 Radar v2 e PR #27 ricerca ibrida — unite.
+
+## Dopo chiave + workflow
 
 - [ ] Control Center → Dashboard: controllare i numeri **Motore raccolta** (fonti auto, pin mappa 60g).
 - [ ] Opzionale da terminale progetto: `npm run report:funnel` (stesso report in testo).

@@ -54,12 +54,18 @@ Dettaglio strategico e limiti (browser vs server): [POSIZIONAMENTO_E_AUTOMAZIONE
 Seed e finestra **60 giorni** per territorio: colonna `territories.config` (migration `015_radar_v2_territory.sql`).
 
 ```bash
-npm run radar:discover    # trova URL candidati
+npm run radar:search      # ricerca web (4 temi) → URL in candidati (PERPLEXITY_API_KEY)
+npm run radar:discover    # crawl seed territorio → URL candidati
 npm run radar:activate    # probe RSS/ICS e promuove fonti compatibili in `sources`
+npm run collect           # import eventi dalle fonti attive
 npm run report:funnel     # metriche testo (fonti, candidati, pin mappa)
 ```
 
-Workflow settimanale: `.github/workflows/radar-discover.yml` (discover + activate).
+Strategia vs ricerca AI diffusa: [MOTORE_RICERCA_IBRIDO.md](../strategia/MOTORE_RICERCA_IBRIDO.md).
+
+Workflow settimanale: `.github/workflows/radar-discover.yml` (search se configurata, discover, activate).
+
+Secret GitHub opzionale: `PERPLEXITY_API_KEY` ([Perplexity API](https://docs.perplexity.ai/docs/getting-started/pricing)).
 
 ## Migrazione DB
 

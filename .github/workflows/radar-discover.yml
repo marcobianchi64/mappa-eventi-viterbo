@@ -33,6 +33,15 @@ jobs:
             exit 1
           fi
 
+      - name: Radar ricerca web (se configurata)
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          ATLAS_TERRITORY_ID: ${{ github.event.inputs.territory_id || 'IT-VT' }}
+          ATLAS_COLLECT_HORIZON_DAYS: "60"
+        run: npm run radar:search
+
       - name: Radar discovery + attivazione fonti
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
