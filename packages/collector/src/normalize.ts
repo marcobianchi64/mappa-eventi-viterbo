@@ -107,7 +107,7 @@ export function parseItalianDateRange(text: string, fallbackYear = new Date().ge
   }
 
   const commaDaysYear = normalized.match(
-    /(\d{1,2}(?:,\s*\d{1,2})+)\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+(\d{4})/,
+    /(?<![0-9])(\d{1,2}(?:,\s*\d{1,2})+)\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+(\d{4})/,
   );
   if (commaDaysYear) {
     const days = commaDaysYear[1].split(",").map((d) => Number(d.trim()));

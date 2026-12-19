@@ -73,7 +73,7 @@ export function inferEventStartFromTitle(title: string): Date | null {
 
   const monthWord = MONTH_NAMES.source;
   const commaDays = title.match(
-    new RegExp(`(\\d{1,2}(?:,\\s*\\d{1,2})+)\\s+(${monthWord})\\s+(\\d{4})`, "i"),
+    new RegExp(`(?<![0-9])(\\d{1,2}(?:,\\s*\\d{1,2})+)\\s+(${monthWord})\\s+(\\d{4})`, "i"),
   );
   if (commaDays) {
     const firstDay = Number(commaDays[1].split(",")[0].trim());
