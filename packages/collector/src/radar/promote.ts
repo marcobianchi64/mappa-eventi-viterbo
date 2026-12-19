@@ -27,9 +27,8 @@ export async function probeAndPromoteCandidates(options: {
     .eq("territory_id", options.territoryId)
     .in("status", ["new", "validated"])
     .is("promoted_source_id", null)
-    .order("last_probed_at", { ascending: true, nullsFirst: true })
     .order("probe_score", { ascending: false })
-    .limit(limit * 2);
+    .limit(limit * 3);
 
   if (error) {
     result.errors.push(error.message);
