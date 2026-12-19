@@ -8,6 +8,7 @@ import {
   parseTusciaEventiDescription,
   stripHtml,
 } from "../normalize.js";
+import { inferEventStartFromTitle } from "./feed-parse.js";
 
 interface RssItem {
   title?: string;
@@ -88,8 +89,9 @@ export async function collectEventiTusciaRss(feedUrl: string): Promise<Collected
 
     const categories = normalizeCategories(item.category);
     const { start, end } = parseItalianDateRange(rawTitle);
+    const fromTitle = inferEventStartFromTitle(rawTitle);
     const fallbackStart = item.pubDate ? new Date(item.pubDate) : null;
-    const startDate = start ?? fallbackStart;
+    const startDate = start ?? fromTitle ?? fallbackStart;
     if (!startDate || Number.isNaN(startDate.getTime())) continue;
 
     const city = extractCityFromPipeTitle(rawTitle);

@@ -4,6 +4,7 @@ import { collectComuneViterboHtml } from "./connectors/comune-viterbo.js";
 import { collectViterboTodayHtml } from "./connectors/viterbotoday.js";
 import { collectTusciaUpHtml } from "./connectors/tusciaup.js";
 import { collectTusciawebEventiRss } from "./connectors/tusciaweb-rss.js";
+import { collectIcsGeneric } from "./connectors/ics-generic.js";
 
 export async function collectFromSource(source: SourceConnectorConfig): Promise<CollectResult> {
   const errors: string[] = [];
@@ -22,6 +23,10 @@ export async function collectFromSource(source: SourceConnectorConfig): Promise<
       events = await collectTusciaUpHtml(source.page_url);
     } else if (source.connector === "rss-tusciaweb-eventi" && source.feed_url) {
       events = await collectTusciawebEventiRss(source.feed_url);
+    } else if (source.connector === "rss-generic" && source.feed_url) {
+      events = await collectEventiTusciaRss(source.feed_url);
+    } else if (source.connector === "ics-generic" && source.feed_url) {
+      events = await collectIcsGeneric(source.feed_url);
     } else {
       errors.push(`Connettore non configurato per ${source.id}`);
     }

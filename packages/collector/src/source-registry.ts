@@ -5,6 +5,8 @@ const CONNECTOR_URL_KEYS: Record<string, { feed?: string; page?: string }> = {
   "rss-tuscia-eventi": { feed: "feed_url" },
   "rss-eventi-tuscia": { feed: "feed_url" },
   "rss-tusciaweb-eventi": { feed: "feed_url" },
+  "rss-generic": { feed: "feed_url" },
+  "ics-generic": { feed: "feed_url" },
   "html-comune-viterbo": { page: "page_url" },
   "html-viterbotoday": { page: "page_url" },
   "html-tusciaup": { page: "page_url" },

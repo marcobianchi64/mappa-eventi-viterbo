@@ -49,8 +49,22 @@ npm run fix:images
 
 Dettaglio strategico e limiti (browser vs server): [POSIZIONAMENTO_E_AUTOMAZIONE.md](../strategia/POSIZIONAMENTO_E_AUTOMAZIONE.md) §6.
 
+## Radar v2 (scoperta fonti + auto-attivazione)
+
+Seed e finestra **60 giorni** per territorio: colonna `territories.config` (migration `015_radar_v2_territory.sql`).
+
+```bash
+npm run radar:discover    # trova URL candidati
+npm run radar:activate    # probe RSS/ICS e promuove fonti compatibili in `sources`
+npm run report:funnel     # metriche testo (fonti, candidati, pin mappa)
+```
+
+Workflow settimanale: `.github/workflows/radar-discover.yml` (discover + activate).
+
 ## Migrazione DB
 
 Eseguire anche `supabase/migrations/002_collector.sql` per `external_id` e log sync.
+
+Per Radar multiprovinciale: `015_radar_v2_territory.sql`.
 
 Per import manuale eventi: `004_manual_discovery.sql` + `npm run import:events` (vedi `IMPORT_EVENTI.md`).

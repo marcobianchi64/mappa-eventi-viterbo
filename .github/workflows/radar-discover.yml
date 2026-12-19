@@ -33,10 +33,13 @@ jobs:
             exit 1
           fi
 
-      - name: Radar discovery v1
+      - name: Radar discovery + attivazione fonti
         env:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ATLAS_TERRITORY_ID: ${{ github.event.inputs.territory_id || 'IT-VT' }}
           ATLAS_RADAR_MAX_PAGES: "10"
-        run: npm run radar:discover
+          ATLAS_RADAR_PROMOTE_LIMIT: "30"
+        run: |
+          npm run radar:discover
+          npm run radar:activate

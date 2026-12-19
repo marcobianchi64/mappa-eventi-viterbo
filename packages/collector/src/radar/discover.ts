@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { fetchHtml } from "../connectors/fetch-html.js";
 import { AUTO_SOURCES } from "../types.js";
+import { loadTerritoryRadarConfig } from "./territory-config.js";
 
 export interface RadarDiscoverOptions {
   supabaseUrl: string;
@@ -28,7 +29,12 @@ export async function runRadarDiscover(options: RadarDiscoverOptions): Promise<R
   const client = createClient(options.supabaseUrl, options.serviceRoleKey);
   const maxPages = options.maxPages ?? 8;
   const maxLinks = options.maxLinksPerPage ?? 40;
-  const seeds = options.seedUrls ?? defaultSeeds();
+  const territoryConfig = await loadTerritoryRadarConfig(client, options.territoryId);
+  const seeds =
+    options.seedUrls ??
+    (territoryConfig.radar_seeds.length
+      ? territoryConfig.radar_seeds.map((s) => s.url)
+      : defaultSeeds());
 
   const { data: runRow, error: runErr } = await client
     .from("radar_runs")
@@ -63,18 +69,34 @@ export async function runRadarDiscover(options: RadarDiscoverOptions): Promise<R
         const host = new URL(link.url).hostname;
         if (seenHosts.has(host) && score < 4) continue;
 
-        const { error } = await client.from("source_candidates").upsert(
-          {
-            url: link.url,
-            name: link.label?.slice(0, 200) ?? null,
-            territory_id: options.territoryId,
-            status: "new",
-            discovered_from_url: seed,
-            probe_score: score,
-            metadata: { anchor_text: link.label, host },
-          },
-          { onConflict: "url" },
-        );
+        const { data: prior } = await client
+          .from("source_candidates")
+          .select("status,promoted_source_id,last_probed_at")
+          .eq("url", link.url)
+          .maybeSingle();
+
+        const locked =
+          prior?.status === "promoted" ||
+          prior?.status === "rejected" ||
+          Boolean(prior?.promoted_source_id);
+
+        const row: Record<string, unknown> = {
+          url: link.url,
+          name: link.label?.slice(0, 200) ?? null,
+          territory_id: options.territoryId,
+          discovered_from_url: seed,
+          metadata: { anchor_text: link.label, host },
+        };
+
+        if (locked) {
+          row.status = prior!.status;
+          if (prior?.promoted_source_id) row.promoted_source_id = prior.promoted_source_id;
+        } else {
+          row.status = "new";
+          if (!prior?.last_probed_at) row.probe_score = score;
+        }
+
+        const { error } = await client.from("source_candidates").upsert(row, { onConflict: "url" });
 
         if (error) {
           errors.push(`${link.url}: ${error.message}`);

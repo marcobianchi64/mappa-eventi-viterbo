@@ -26,6 +26,7 @@ import {
   fetchPendingEvents,
   fetchPendingSubmissions,
   fetchSources,
+  fetchAtlasFunnelSummary,
   fetchVerifiedEvents,
   fetchVerifiedEventsAdmin,
   getSession,
@@ -209,6 +210,7 @@ export class AdminApp {
       fetchPendingEvents(),
       fetchPendingSubmissions(),
       fetchOperationalAlerts(),
+      fetchAtlasFunnelSummary("IT-VT"),
     ]);
 
     if (results[0].status === "fulfilled") sources = results[0].value;
@@ -227,6 +229,17 @@ export class AdminApp {
         msg.includes("operational_alerts")
           ? "Alert dati: tabella mancante — esegui migration 007_aim_registry.sql su Supabase"
           : `Alert dati: ${msg}`,
+      );
+    }
+
+    let funnel: Awaited<ReturnType<typeof fetchAtlasFunnelSummary>> | null = null;
+    if (results[4].status === "fulfilled") funnel = results[4].value;
+    else {
+      const msg = results[4].reason?.message ?? "errore";
+      loadErrors.push(
+        msg.includes("source_candidates") || msg.includes("radar_runs") || msg.includes("config")
+          ? "Funnel Radar: esegui migration 015_radar_v2_territory.sql su Supabase"
+          : `Funnel Radar: ${msg}`,
       );
     }
 
@@ -251,6 +264,20 @@ export class AdminApp {
         <div class="stat"><strong>${errorSources}</strong><span>Fonti in errore</span></div>
         <div class="stat"><strong>${operationalAlerts.length}</strong><span>Alert dati aperti</span></div>
       </div>
+      ${
+        funnel
+          ? `<section class="funnel-stats" style="margin:1rem 0">
+        <h3>Motore raccolta (finestra ${funnel.collect_horizon_days} giorni)</h3>
+        <div class="stats">
+          <div class="stat"><strong>${funnel.sources_automatic_active}</strong><span>Fonti auto attive</span></div>
+          <div class="stat"><strong>${funnel.sources_radar_generic}</strong><span>Auto-attivate da Radar</span></div>
+          <div class="stat"><strong>${funnel.candidates_by_status.new ?? 0}</strong><span>Candidati nuovi</span></div>
+          <div class="stat"><strong>${funnel.events_on_map_60d}</strong><span>Pin mappa (60g)</span></div>
+        </div>
+        <p class="small">Ultimo Radar: ${funnel.last_radar_at ? escapeHtml(formatDate(funnel.last_radar_at)) : "—"} · Candidati già promossi: ${funnel.candidates_promoted}</p>
+      </section>`
+          : ""
+      }
       <div class="quick-actions">
         <button type="button" class="primary" data-goto="discovery">Vai a Scoperta</button>
         <button type="button" class="primary" data-goto="map">Apri mappa gestore</button>

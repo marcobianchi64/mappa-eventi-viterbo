@@ -106,6 +106,30 @@ export function parseItalianDateRange(text: string, fallbackYear = new Date().ge
     }
   }
 
+  const commaDaysYear = normalized.match(
+    /(?<![0-9])(\d{1,2}(?:,\s*\d{1,2})+)\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+(\d{4})/,
+  );
+  if (commaDaysYear) {
+    const days = commaDaysYear[1].split(",").map((d) => Number(d.trim()));
+    const year = Number(commaDaysYear[3]);
+    const month = commaDaysYear[2];
+    return {
+      start: italianDate(days[0], month, year),
+      end: italianDate(days[days.length - 1], month, year),
+    };
+  }
+
+  const dalCrossMonthYear = normalized.match(
+    /dal\s+(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+al\s+(\d{1,2})\s+(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\s+(\d{4})/,
+  );
+  if (dalCrossMonthYear) {
+    const year = Number(dalCrossMonthYear[5]);
+    return {
+      start: italianDate(Number(dalCrossMonthYear[1]), dalCrossMonthYear[2], year),
+      end: italianDate(Number(dalCrossMonthYear[3]), dalCrossMonthYear[4], year),
+    };
+  }
+
   return { start: null, end: null };
 }
 
