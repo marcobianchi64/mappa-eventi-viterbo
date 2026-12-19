@@ -64,6 +64,7 @@ export function normalizeInclusiveEndDate(start: Date, end: Date | null, endRaw:
     const em = Number(raw.slice(4, 6)) - 1;
     const ed = Number(raw.slice(6, 8));
     const exclusiveStart = parseRomeLocalDateTime(ey, em, ed, 0, 0, 0);
+    if (!exclusiveStart) return end;
     const last = new Date(exclusiveStart.getTime() - 1000);
     if (last.getTime() < start.getTime()) {
       const parts = new Intl.DateTimeFormat("en-GB", {
@@ -74,7 +75,9 @@ export function normalizeInclusiveEndDate(start: Date, end: Date | null, endRaw:
         hour12: false,
       }).formatToParts(start);
       const pick = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? "0");
-      return parseRomeLocalDateTime(pick("year"), pick("month") - 1, pick("day"), 23, 59, 59);
+      return (
+        parseRomeLocalDateTime(pick("year"), pick("month") - 1, pick("day"), 23, 59, 59) ?? start
+      );
     }
     return last;
   }
@@ -89,7 +92,7 @@ export function parseRomeLocalDateTime(
   hour: number,
   minute: number,
   second: number,
-): Date {
+): Date | null {
   const utcMs = Date.UTC(year, monthIndex, day, hour, minute, second);
   for (const offsetHours of [1, 2]) {
     const candidate = new Date(utcMs - offsetHours * 60 * 60 * 1000);
@@ -115,7 +118,7 @@ export function parseRomeLocalDateTime(
       return candidate;
     }
   }
-  return new Date(utcMs - 60 * 60 * 1000);
+  return null;
 }
 
 export function normalizeFeedUrl(url: string): string {

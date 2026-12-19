@@ -60,17 +60,16 @@ export function countFutureEventsFromFeedTitles(
   return { sample: items.length, future };
 }
 
+function calendarDate(y: number, monthIndex: number, day: number, hour = 12): Date | null {
+  if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > 31) return null;
+  const d = new Date(y, monthIndex, day, hour, 0, 0);
+  if (d.getFullYear() !== y || d.getMonth() !== monthIndex || d.getDate() !== day) return null;
+  return d;
+}
+
 export function inferEventStartFromTitle(title: string): Date | null {
   const fromRange = parseItalianDateRange(title);
   if (fromRange.start) return fromRange.start;
-
-  const slash = title.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
-  if (slash) {
-    let y = Number(slash[3]);
-    if (y < 100) y += 2000;
-    const d = new Date(y, Number(slash[2]) - 1, Number(slash[1]), 12, 0, 0);
-    return Number.isNaN(d.getTime()) ? null : d;
-  }
 
   const words = title.match(new RegExp(`(\\d{1,2})\\s+(${MONTH_NAMES.source})\\s+(\\d{4})`, "i"));
   if (words) {
@@ -90,9 +89,16 @@ export function inferEventStartFromTitle(title: string): Date | null {
     };
     const m = months[words[2].toLowerCase()];
     if (m !== undefined) {
-      const d = new Date(Number(words[3]), m, Number(words[1]), 12, 0, 0);
-      return Number.isNaN(d.getTime()) ? null : d;
+      return calendarDate(Number(words[3]), m, Number(words[1]));
     }
+  }
+
+  const slash = title.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
+  if (slash) {
+    const day = Number(slash[1]);
+    const month = Number(slash[2]);
+    const y = Number(slash[3]);
+    return calendarDate(y, month - 1, day);
   }
 
   return null;
