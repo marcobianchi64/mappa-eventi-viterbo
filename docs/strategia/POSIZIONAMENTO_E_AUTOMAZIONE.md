@@ -7,6 +7,20 @@ Vedi anche: [ROADMAP.md](../ROADMAP.md), [RACCOLTA.md](../operativo/RACCOLTA.md)
 
 ---
 
+## 0. Missione, modello economico e scala nazionale
+
+**Missione:** dare **visibilità** agli eventi piccoli e di comunità che oggi faticano a essere trovati dagli utenti e a essere promossi — sagre di paese, Pro Loco, biblioteche, locali, associazioni, parrocchie — non solo i grandi calendari istituzionali.
+
+**Obiettivo di volume (ordine di grandezza):** in un territorio tipo provincia, l’ordine di **~10.000 eventi/anno** è plausibile; a scala nazionale il motore deve restare **multiprovinciale** (stessa pipeline, `territory_id` e config in DB), con **Viterbo pilota**.
+
+**Monetizzazione (quando contenuto e fiducia lo consentono):** micro-investimenti degli organizzatori (es. **~10 € per evento** per visibilità aggiuntiva), oltre a prodotti già in registro decisioni («Evento in evidenza», etichetta **Promosso**). Atlas deve **aiutare** chi investe poco a essere trovato; non sostituisce la verifica qualità sulla mappa pubblica.
+
+**Automazione vs manuale:** quasi tutto deve essere **raccolta e scoperta fonti automatiche** (costo operativo aggiuntivo ~0). Ricerche assistite (Scoperta / AI) e partnership restano **residue** — per buchi, nuove province in bootstrap, o fonti non machine-readable — non il binario principale.
+
+**Finestra eventi:** **60 giorni** per collect e pubblicazione in evidenza; **scoperta fonti continua** anche se il prossimo evento della fonte è oltre 60 giorni (cfr. specifica Atlas 2026).
+
+---
+
 ## 1. Cosa ci distingue oggi (da difendere)
 
 La “ricchezza” percepita dagli utenti non è solo il numero di righe in database, ma:
@@ -54,16 +68,27 @@ I portali locali spesso vincono sul **brand**; Atlas può vincere su **completez
 
 ---
 
-## 4. Piccoli eventi “solo social”
+## 4. Piccoli eventi, social e promozioni a pagamento
 
-| Approccio | Costo | Quando |
-|-----------|--------|--------|
-| **Scoperta + segnalazioni utenti** | Basso (tempo operatore) | Pilota e prime 4 province |
-| **Partnership Pro Loco / Comuni** (email, CSV, link calendario) | Relazioni, non SaaS | Medio termine |
-| **Monitoraggio social** (API o servizi terzi) | Abbonamento | Solo se il volume giustifica il costo |
-| **Scraping Facebook/Instagram** senza API | Fragile / ToS | **Non** in Fase 1 automazione (cfr. registro decisioni 2026-07-13) |
+**Principio:** i piccoli organizzatori spesso promuovono su **social** e con **budget micro** (sponsorizzate, ticketing, locandine). Atlas intercetta ciò che è **legittimo e sostenibile** a costo zero, poi verifica.
 
-**Obiettivo realistico:** battere i portali su **eventi di comunità** grazie a Scoperta e segnalazioni, non replicare subito l’intero feed social.
+| Canale | Costo Atlas | Cosa si può automatizzare (realistico) | Limite |
+|--------|-------------|----------------------------------------|--------|
+| **Siti, RSS, ICS, sitemap, JSON-LD Event** | 0 | Alta — motore principale multiprovincia | Dipende da chi pubblica dati strutturati |
+| **Calendari provinciali / E015 / feed Pro Loco** (dove esistono, es. Lombardia UNPLI, ICS provinciali) | 0 | Alta per territori con API/ICS pubblici | Copertura nazionale **non uniforme** |
+| **Fuoriporta e analoghi** (feed `.ics`/JSON per comune) | 0 | Media — un connettore per pattern URL | Solo comuni che usano il servizio |
+| **Meta Ad Library API** (UE/UK, inserzioni commerciali ~1 anno) | 0* | Media — keyword territorio + **watchlist page_id** locali | *Token personale, verifica identità, rate limit non pubblicati; **segnale**, non prova evento |
+| **Link da pagine pubbliche indicizzate** (sito ufficiale dall’annuncio social) | 0 | Alta se il post punta a HTML con date | Non vede post chiusi / non indicizzati |
+| **Instagram API — Business Discovery** | 0* | Bassa–media — solo account **professional**, con app Meta | *Serve account professional collegato; non tutte le Pro Loco; no scraping |
+| **Facebook eventi (Graph API / scraping)** | — | **Non** in produzione | Eventi pagina riservati ai Marketing Partner; scraping viola ToS Meta |
+| **Eventbrite search pubblico** | — | **Chiuso** dal 2019 | Solo eventi di org note |
+| **Google Ads Transparency** | 0 (EEA via BigQuery) o a pagamento (terze parti) | Bassa sperimentale EEA | Nessuna API globale ufficiale; keyword search assente |
+| **Scoperta assistita + segnalazioni + OCR locandine** | tempo umano | Alta qualità, volume limitato | **Residuo** fino a revenue |
+| **API/scraper social commerciali** | € | Alta copertura | Solo dopo fatturato (registro decisioni) |
+
+**Obiettivo realistico:** superare i portali su **piccoli eventi verificati** combinando **fonti strutturate + Radar + ads come segnale + segnalazioni**; non promettere il feed completo Facebook/Instagram gratis.
+
+Vedi anche: piano tecnico «Ad & Promotion Discovery» (incremento dedicato, dopo Radar 2.0).
 
 ---
 
@@ -122,4 +147,4 @@ Stesso schema:
 
 ---
 
-*Ultimo aggiornamento strategico: luglio 2026 — allineato a pilota Viterbo e release app v1.4.x.*
+*Ultimo aggiornamento strategico: dicembre 2026 — pilota Viterbo, finestra 60 giorni, missione piccoli eventi e scala nazionale.*

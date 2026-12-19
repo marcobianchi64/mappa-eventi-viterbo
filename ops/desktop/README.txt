@@ -8,6 +8,7 @@ ATLAS OPERAZIONI — Guida rapida
     (promemoria automatico con domanda Sì/No; non serve ricordarsi il collect)
 
 2. Ogni giorno apri: APRI-QUESTO.html
+   Se hai dubbi: RICORDA-QUESTO.txt (o Apri-Ricorda.bat)
 
 3. Dopo una pausa lunga:
    - Riprendi-Automatismi.bat (farmacie + cinema + collect eventi)
