@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-21T13:27:08.233Z",
+  "syncedAt": "2026-12-22T12:55:10.852Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -250,6 +250,14 @@
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
           {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "17:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
+          {
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
@@ -321,7 +329,7 @@
             "cinema": "Tevere",
             "town": "Castiglione in Teverina",
             "times": [
-              "16:15"
+              "21:40"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
           }
@@ -387,7 +395,7 @@
             "cinema": "Gallery",
             "town": "Montefiascone",
             "times": [
-              "21:00"
+              "17:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           }
@@ -453,7 +461,7 @@
             "title": "NELLA GIOIA E NEL DOLORE",
             "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
             "times": [
-              "16:15"
+              "21:40"
             ]
           }
         ]
@@ -464,10 +472,17 @@
         "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
         "films": [
           {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "17:30"
+            ]
+          },
+          {
             "title": "LA NOTTE DELLE FRAGOLE",
             "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
             "times": [
-              "21:00"
+              "17:30"
             ]
           }
         ]
@@ -642,7 +657,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-21T13:27:08.232Z"
+      "checkedAt": "2026-12-22T12:55:10.851Z"
     }
   },
   "operationalAlerts": [
@@ -656,7 +671,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -669,7 +684,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -682,7 +697,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -695,7 +710,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -708,7 +723,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -721,7 +736,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -734,7 +749,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -747,7 +762,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -760,7 +775,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
@@ -773,7 +788,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-21T13:27:08.232Z"
+        "checkedAt": "2026-12-22T12:55:10.851Z"
       }
     },
     {
