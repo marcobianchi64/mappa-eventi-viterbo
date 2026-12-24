@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-23T12:36:25.376Z",
+  "syncedAt": "2026-12-24T12:44:06.856Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -234,58 +234,12 @@
         "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
         "showings": [
           {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "15:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "17:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          },
-          {
-            "cinema": "Gallery",
-            "town": "Montefiascone",
-            "times": [
-              "17:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
-          },
-          {
-            "cinema": "Tevere",
-            "town": "Castiglione in Teverina",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
-          }
-        ]
-      },
-      {
-        "title": "DUNE - PARTE TRE",
-        "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "15:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
             "times": [
               "16:00"
             ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       },
@@ -294,176 +248,25 @@
         "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
         "showings": [
           {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
             "times": [
               "16:00"
             ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          },
-          {
-            "cinema": "Tevere",
-            "town": "Castiglione in Teverina",
-            "times": [
-              "21:40"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
-          }
-        ]
-      },
-      {
-        "title": "UN TALENTO PER IL CRIMINE",
-        "url": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "17:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Etrusco",
-            "town": "Tarquinia",
-            "times": [
-              "16:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
-          }
-        ]
-      },
-      {
-        "title": "SUCCEDERÀ QUESTA NOTTE",
-        "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "17:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
-        "title": "LA NOTTE DELLE FRAGOLE",
-        "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "19:15"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          },
-          {
-            "cinema": "Gallery",
-            "town": "Montefiascone",
-            "times": [
-              "17:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
-          }
-        ]
-      },
-      {
-        "title": "SCROOGE E GLI SPIRITI DEL NATALE",
-        "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
-          }
-        ]
-      },
-      {
-        "title": "HEXE - IL REGNO DELLE STREGHE",
-        "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
-        "showings": [
-          {
-            "cinema": "Cine Tuscia Village",
-            "town": "Vitorchiano",
-            "times": [
-              "16:30"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       }
     ],
     "venues": [
       {
-        "cinema": "Tevere",
-        "town": "Castiglione in Teverina",
-        "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/",
+        "cinema": "Multisala Moderno",
+        "town": "Bolsena",
+        "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/",
         "films": [
           {
             "title": "AVENGERS - DOOMSDAY",
             "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
-            "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "NELLA GIOIA E NEL DOLORE",
-            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
-            "times": [
-              "21:40"
-            ]
-          }
-        ]
-      },
-      {
-        "cinema": "Gallery",
-        "town": "Montefiascone",
-        "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
-        "films": [
-          {
-            "title": "AVENGERS - DOOMSDAY",
-            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
-            "times": [
-              "17:30"
-            ]
-          },
-          {
-            "title": "LA NOTTE DELLE FRAGOLE",
-            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-            "times": [
-              "17:30"
-            ]
-          }
-        ]
-      },
-      {
-        "cinema": "Etrusco",
-        "town": "Tarquinia",
-        "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/",
-        "films": [
-          {
-            "title": "AVENGERS - DOOMSDAY",
-            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
-            "times": [
-              "17:00"
-            ]
-          },
-          {
-            "title": "DUNE - PARTE TRE",
-            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
             "times": [
               "16:00"
             ]
@@ -473,76 +276,6 @@
             "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
             "times": [
               "16:00"
-            ]
-          },
-          {
-            "title": "UN TALENTO PER IL CRIMINE",
-            "url": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
-            "times": [
-              "16:00"
-            ]
-          }
-        ]
-      },
-      {
-        "cinema": "Cine Tuscia Village",
-        "town": "Vitorchiano",
-        "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/",
-        "films": [
-          {
-            "title": "AVENGERS - DOOMSDAY",
-            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
-            "times": [
-              "15:30"
-            ]
-          },
-          {
-            "title": "DUNE - PARTE TRE",
-            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
-            "times": [
-              "15:30"
-            ]
-          },
-          {
-            "title": "NELLA GIOIA E NEL DOLORE",
-            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
-            "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "UN TALENTO PER IL CRIMINE",
-            "url": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
-            "times": [
-              "17:00"
-            ]
-          },
-          {
-            "title": "SUCCEDERÀ QUESTA NOTTE",
-            "url": "https://www.mymovies.it/film/2026/succedera-questa-notte/",
-            "times": [
-              "17:00"
-            ]
-          },
-          {
-            "title": "LA NOTTE DELLE FRAGOLE",
-            "url": "https://www.mymovies.it/film/2026/la-notte-delle-fragole/",
-            "times": [
-              "19:15"
-            ]
-          },
-          {
-            "title": "SCROOGE E GLI SPIRITI DEL NATALE",
-            "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
-            "times": [
-              "16:30"
-            ]
-          },
-          {
-            "title": "HEXE - IL REGNO DELLE STREGHE",
-            "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
-            "times": [
-              "16:30"
             ]
           }
         ]
@@ -553,7 +286,7 @@
     "cinema": {
       "domain": "cinema",
       "expected": 16,
-      "found": 5,
+      "found": 1,
       "missing": [
         {
           "placeId": "place-cinema-olimpya-acquapendente",
@@ -563,18 +296,18 @@
           "severity": "warning"
         },
         {
-          "placeId": "place-cinema-moderno-bolsena",
-          "placeName": "Moderna",
-          "municipality": "Bolsena",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
           "placeId": "place-cinema-arena-marconi-bolsena",
           "placeName": "Arena Marconi",
           "municipality": "Bolsena",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "info"
+        },
+        {
+          "placeId": "place-cinema-tevere-castiglione",
+          "placeName": "Tevere",
+          "municipality": "Castiglione in Teverina",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
         },
         {
           "placeId": "place-cinema-florida-civita-castellana",
@@ -598,9 +331,23 @@
           "severity": "warning"
         },
         {
+          "placeId": "place-cinema-gallery-montefiascone",
+          "placeName": "Cinema Multisala Gallery",
+          "municipality": "Montefiascone",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
+        },
+        {
           "placeId": "place-cinema-florida-soriano-cimino",
           "placeName": "Florida",
           "municipality": "Soriano nel Cimino",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
+        },
+        {
+          "placeId": "place-cinema-etrusco-tarquinia",
+          "placeName": "Etrusco",
+          "municipality": "Tarquinia",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
         },
@@ -631,9 +378,23 @@
           "municipality": "Viterbo",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
+        },
+        {
+          "placeId": "place-cinema-tuscia-village-vitorchiano",
+          "placeName": "Cine Tuscia Village",
+          "municipality": "Vitorchiano",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
+        },
+        {
+          "placeId": "place-cinema-arena-etrusco-tarquinia",
+          "placeName": "Arena Etrusco Lido",
+          "municipality": "Tarquinia",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "info"
         }
       ],
-      "checkedAt": "2026-12-23T12:36:25.375Z"
+      "checkedAt": "2026-12-24T12:44:06.856Z"
     }
   },
   "operationalAlerts": [
@@ -647,20 +408,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-moderno-bolsena",
-      "title": "Cinema senza dati: Moderna",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Bolsena",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -673,7 +421,20 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-tevere-castiglione",
+      "title": "Cinema senza dati: Tevere",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Castiglione in Teverina",
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -686,7 +447,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -699,7 +460,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -712,7 +473,20 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-gallery-montefiascone",
+      "title": "Cinema senza dati: Cinema Multisala Gallery",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Montefiascone",
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -725,7 +499,20 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-etrusco-tarquinia",
+      "title": "Cinema senza dati: Etrusco",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Tarquinia",
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -738,7 +525,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -751,7 +538,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -764,7 +551,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
@@ -777,7 +564,33 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-23T12:36:25.375Z"
+        "checkedAt": "2026-12-24T12:44:06.856Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-tuscia-village-vitorchiano",
+      "title": "Cinema senza dati: Cine Tuscia Village",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Vitorchiano",
+        "checkedAt": "2026-12-24T12:44:06.856Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "info",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-arena-etrusco-tarquinia",
+      "title": "Cinema senza dati: Arena Etrusco Lido",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Tarquinia",
+        "checkedAt": "2026-12-24T12:44:06.856Z"
       }
     },
     {
