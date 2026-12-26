@@ -28,9 +28,13 @@ CREATE INDEX IF NOT EXISTS idx_organizers_territory ON public.organizers (territ
 CREATE INDEX IF NOT EXISTS idx_organizers_province ON public.organizers (province_code, municipality);
 CREATE INDEX IF NOT EXISTS idx_organizers_kind ON public.organizers (kind);
 CREATE INDEX IF NOT EXISTS idx_organizers_outreach ON public.organizers (outreach_status);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_organizers_source_row
-  ON public.organizers (source_key, source_row_number)
-  WHERE source_row_number IS NOT NULL;
+DO $$
+BEGIN
+  ALTER TABLE public.organizers
+    ADD CONSTRAINT organizers_source_row_unique UNIQUE (source_key, source_row_number);
+EXCEPTION
+  WHEN duplicate_object THEN NULL;
+END $$;
 
 COMMENT ON TABLE public.organizers IS
   'Anagrafica inserzionisti/lead (Pro Loco, associazioni). Uso interno outreach e match eventi; scheda pubblica in Fase 5.';

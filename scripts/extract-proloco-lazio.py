@@ -21,6 +21,31 @@ TERRITORY_BY_PROVINCE = {"VT": "IT-VT"}
 
 PROVINCES = ("FR", "RM", "LT", "RI", "VT", "AQ")
 
+STREET_PREFIX = (
+    r"(?:Via|Viale|Vicolo|Vicoletto|Piazza|P\.?\s*za\.?|Piazzale|Corso|Largo|Loc\.?|"
+    r"Borgo|Contrada|Strada|Lungomare|Salita|Rione)"
+)
+
+
+def normalize_email(email: str) -> str:
+    if not email:
+        return ""
+    email = unicodedata.normalize("NFKC", email).lower().strip()
+    email = email.replace("ɵ", "i").replace("Ɵ", "i").replace("ŋ", "n")
+    email = "".join(c for c in email if ord(c) < 128)
+    if not re.match(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$", email):
+        return ""
+    return email
+
+
+def extract_email_before(before_provvedimento: str) -> str:
+    ascii_tail = re.sub(r"[^\x20-\x7E]", "", before_provvedimento)
+    matches = re.findall(
+        r"[a-z0-9][a-z0-9._%+-]*@(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it)",
+        ascii_tail.lower(),
+    )
+    return normalize_email(matches[-1]) if matches else ""
+
 
 def slugify(text: str, max_len: int = 48) -> str:
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
@@ -36,7 +61,8 @@ def parse_pdf(path: Path) -> list[dict]:
     raw = re.sub(r"\n+", "\n", raw)
 
     end_re = re.compile(
-        r"(?P<email>[\w.+-]+@(?:[\w.-]+\.)*(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it|[\w.-]+))?"
+        r"(?P<email>[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9.-]+\.)*"
+        r"(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it|[a-zA-Z0-9.-]+))?"
         r"\s*(?P<provvedimento>G\d{5,6})\s+(?P<anno>20\d{2})",
         re.I,
     )
@@ -45,7 +71,9 @@ def parse_pdf(path: Path) -> list[dict]:
     for m_end in end_re.finditer(raw):
         provvedimento = m_end.group("provvedimento")
         anno = int(m_end.group("anno"))
-        email = (m_end.group("email") or "").lower().strip()
+        before_g = raw[max(0, m_end.start() - 200) : m_end.start()]
+        # L'email può essere spezzata dal PDF tra before_g e il gruppo regex
+        email = extract_email_before(before_g + (m_end.group("email") or ""))
 
         # Blocco record: da ultimo newline prima di almeno 40 char indietro
         start = raw.rfind("\n", max(0, m_end.start() - 1200), m_end.start())
@@ -83,12 +111,9 @@ def parse_pdf(path: Path) -> list[dict]:
 
         addr = rest
         if email:
-            idx = denom.lower().find(email.lower())
-            if idx < 0:
-                # email solo nel tail dopo denominazione
-                tail = raw[m_end.start() - 200 : m_end.start()]
-                pass
             addr = re.sub(re.escape(email), "", addr, flags=re.I).strip()
+            denom = re.sub(re.escape(email), "", denom, flags=re.I).strip()
+            denom = re.sub(r"prolocosan\w*$", "", denom, flags=re.I).strip()
 
         web_m = re.search(r"(https?://\S+|www\.\S+)", denom)
         website_url = ""
@@ -97,7 +122,7 @@ def parse_pdf(path: Path) -> list[dict]:
             denom = denom.replace(web_m.group(0), "").strip()
 
         # Indirizzo: parte di denom dopo nome ente (euristica "Via ")
-        addr_m = re.search(r"\b(Via|Viale|Piazza|Corso|Largo|Loc\.)\b", denom, re.I)
+        addr_m = re.search(rf"\b{STREET_PREFIX}\b", denom, re.I)
         if addr_m:
             name_part = denom[: addr_m.start()].strip()
             addr = denom[addr_m.start() :].strip()
@@ -106,7 +131,7 @@ def parse_pdf(path: Path) -> list[dict]:
             addr = ""
 
         territory_id = TERRITORY_BY_PROVINCE.get(province_code, "")
-        org_id = f"org-proloco-{province_code.lower()}-{slugify(comune)}-{source_row_number}"
+        org_id = f"org-proloco-lazio-{source_row_number:04d}"
 
         rows.append(
             {
@@ -163,7 +188,7 @@ def write_seed_sql(rows: list[dict], path: Path) -> None:
         "-- Seed Pro Loco — Albo regionale Lazio (associazioni attive)",
         "-- Fonte: https://www.regione.lazio.it/sites/default/files/2026-10/Albo-regionale-pro-loco-lazio-Allegato1.pdf",
         "-- Rigenerare: python3 scripts/extract-proloco-lazio.py <pdf>",
-        "-- Idempotente: ON CONFLICT (id) DO UPDATE",
+        "-- Idempotente: ON CONFLICT (source_key, source_row_number) DO UPDATE",
         "",
         "INSERT INTO public.organizers (",
         "  id, kind, name, municipality, province_code, territory_id,",
@@ -189,7 +214,8 @@ def write_seed_sql(rows: list[dict], path: Path) -> None:
         )
     lines.append(",\n".join(value_lines))
     lines.append(
-        "ON CONFLICT (id) DO UPDATE SET\n"
+        "ON CONFLICT (source_key, source_row_number) DO UPDATE SET\n"
+        "  id = EXCLUDED.id,\n"
         "  name = EXCLUDED.name,\n"
         "  municipality = EXCLUDED.municipality,\n"
         "  province_code = EXCLUDED.province_code,\n"
