@@ -1,0 +1,61 @@
+ATLAS — COSE IMPORTANTI DA RICORDARE
+====================================
+(Apri questo file quando hai dubbi. Doppio clic su Apri-Ricorda.bat)
+
+--- UNA SOLA VOLTA (se non l'hai già fatto) ---
+
+[ ] Registra-Promemoria-Windows.bat
+    Tasto destro -> Esegui come amministratore
+    (Windows ti chiederà ogni ~4 giorni se aggiornare dal PC)
+
+[ ] Dopo ogni "git pull" sul ramo main:
+    Dal progetto: ops\desktop\installa-sul-desktop.bat
+    (oppure copia a mano tutto da ops\desktop in Desktop\Atlas Operazioni)
+
+
+--- OGNI GIORNO CHE LAVORI SULLA MAPPA ---
+
+1) Due finestre nere (Prompt dei comandi):
+   - Finestra A: npm run dev  (resta aperta)
+   - Finestra B: comandi git, collect, script .bat
+
+2) Apri APRI-QUESTO.html (menu con i pulsanti)
+
+3) Nel browser: Ctrl+F5 dopo un aggiornamento dati
+
+
+--- QUANDO VUOI AGGIORNARE DATI DAL PC ---
+
+Un solo file: Riprendi-Automatismi.bat
+(farmacie + cinema + eventi, circa 2-5 minuti)
+
+Oppure in due passi: Aggiorna-Utilita.bat poi Aggiorna-Fonti.bat
+
+In alternativa: rispondi Sì alla finestra Windows (se compare)
+
+
+--- OGNI 2-3 GIORNI (più eventi sulla mappa) ---
+
+Control Center -> Scoperta -> incolla risultato AI -> Pubblica
+(poi opzionale: Aggiorna-Fonti.bat)
+
+
+--- DOVE SONO LE CARTELLE ---
+
+Menu quotidiano:     Desktop\Atlas Operazioni
+Codice e git pull:   ...\Projects\mappa-eventi-viterbo
+Usa sempre il ramo:  main  (prima di pull: git checkout main)
+
+
+--- PROBLEMI FREQUENTI ---
+
+"Manca Registra sul Desktop"
+  -> git checkout main
+  -> git pull origin main
+  -> reinstalla da ops\desktop nel progetto
+
+"git pull non scarica nulla"
+  -> forse sei su un ramo cursor/... : passa a main
+
+
+Per modifiche al codice: chat Cloud Agent (non questa cartella).

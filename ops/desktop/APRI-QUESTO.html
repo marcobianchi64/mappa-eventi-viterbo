@@ -46,6 +46,18 @@
     a.btn.secondary, button.btn.secondary { background: #334155; }
     a.btn.warn { background: #ea580c; }
     .note { font-size: 0.85rem; margin-top: 32px; }
+    .guide {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .guide h2 { font-size: 1rem; margin: 0 0 10px; color: #38bdf8; }
+    .guide ol { margin: 0; padding-left: 1.2rem; color: #cbd5e1; }
+    .guide li { margin: 6px 0; }
     code { background: #1e293b; padding: 2px 6px; border-radius: 4px; }
   </style>
 </head>
@@ -57,6 +69,19 @@
   <main>
     <h1>Atlas Operazioni</h1>
     <p>Strumenti quotidiani per gestire la mappa eventi Viterbo. Per modifiche al codice usa la chat di sviluppo.</p>
+
+    <div class="guide">
+      <h2>Oggi — cosa fare (checklist)</h2>
+      <ol>
+        <li><strong>Due finestre cmd:</strong> una con <code>npm run dev</code> (sempre aperta), una per il resto.</li>
+        <li>Usa i pulsanti qui sotto (mappa / Control Center).</li>
+        <li>Dopo aggiornamenti: <strong>Ctrl+F5</strong> nel browser.</li>
+        <li>Per aggiornare farmacie ed eventi dal PC: <code>Riprendi-Automatismi.bat</code> (oppure rispondi Sì al promemoria Windows).</li>
+      </ol>
+      <p style="margin:10px 0 0;color:#94a3b8;font-size:0.85rem">
+        Promemoria completo: apri <code>RICORDA-QUESTO.txt</code> o <code>Apri-Ricorda.bat</code> in questa cartella.
+      </p>
+    </div>
 
     <div class="grid">
       <a class="btn" id="openAdmin" href="#">Control Center (gestore)</a>
