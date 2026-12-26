@@ -40,6 +40,19 @@ EMAIL_IN_RECORD_RE = re.compile(
 )
 
 
+def clean_local_part(local: str) -> str:
+    local = transliterate_ascii(local).lower().strip()
+    local = re.sub(r"^\d{5}", "", local)
+    local = re.sub(r"^[\d\s]+", "", local)
+    m = re.search(
+        r"((?:proloco|info|posta|mail|segreteria|direzione|postmaster|pl)[a-z0-9._%+-]*)$",
+        local,
+    )
+    if m:
+        return m.group(1)
+    return local
+
+
 def normalize_email(email: str) -> str:
     if not email:
         return ""
@@ -47,8 +60,7 @@ def normalize_email(email: str) -> str:
     if "@" not in email:
         return ""
     local, _, domain = email.partition("@")
-    # CAP o cifre incollate dal PDF prima della local-part (es. 03032info@...)
-    local = re.sub(r"^\d{5}", "", local)
+    local = clean_local_part(local)
     email = f"{local}@{domain}"
     if not re.match(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$", email):
         return ""
@@ -57,8 +69,7 @@ def normalize_email(email: str) -> str:
 
 def extract_email_from_record(record_text: str) -> str:
     """Estrae l'ultima email nel blocco testo di *questo* record (non record vicini)."""
-    combined = record_text
-    ascii_text = transliterate_ascii(combined)
+    ascii_text = transliterate_ascii(record_text)
     matches = EMAIL_IN_RECORD_RE.findall(ascii_text)
     if not matches:
         matches = re.findall(
@@ -66,7 +77,13 @@ def extract_email_from_record(record_text: str) -> str:
             ascii_text,
             re.I,
         )
-    return normalize_email(matches[-1]) if matches else ""
+    if not matches:
+        return ""
+    for cand in reversed(matches):
+        normalized = normalize_email(cand)
+        if normalized:
+            return normalized
+    return ""
 
 
 def slugify(text: str, max_len: int = 48) -> str:
@@ -122,7 +139,11 @@ def parse_pdf(path: Path) -> list[dict]:
             continue
 
         # Email solo nel testo di questo record (evita contatti del record precedente)
-        email = extract_email_from_record(rest + (m_end.group("email") or ""))
+        email_frag = (m_end.group("email") or "").strip()
+        record_tail = rest
+        if email_frag and email_frag.lower() not in record_tail.lower():
+            record_tail = f"{record_tail} {email_frag}" if record_tail else email_frag
+        email = extract_email_from_record(record_tail)
 
         province_code = pm.group(1).upper()
         comune = rest[: pm.start()].strip()
