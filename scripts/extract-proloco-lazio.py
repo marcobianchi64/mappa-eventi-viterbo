@@ -27,23 +27,45 @@ STREET_PREFIX = (
 )
 
 
+def transliterate_ascii(text: str) -> str:
+    text = unicodedata.normalize("NFKD", text)
+    text = text.replace("ɵ", "i").replace("Ɵ", "i").replace("ŋ", "n")
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+EMAIL_IN_RECORD_RE = re.compile(
+    r"[a-zA-Z0-9][a-zA-Z0-9._%+-]*@"
+    r"(?:[a-zA-Z0-9-]+\.)*(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it)",
+    re.I,
+)
+
+
 def normalize_email(email: str) -> str:
     if not email:
         return ""
-    email = unicodedata.normalize("NFKC", email).lower().strip()
-    email = email.replace("ɵ", "i").replace("Ɵ", "i").replace("ŋ", "n")
-    email = "".join(c for c in email if ord(c) < 128)
+    email = transliterate_ascii(email).lower().strip()
+    if "@" not in email:
+        return ""
+    local, _, domain = email.partition("@")
+    # CAP o cifre incollate dal PDF prima della local-part (es. 03032info@...)
+    local = re.sub(r"^\d{5}", "", local)
+    email = f"{local}@{domain}"
     if not re.match(r"^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$", email):
         return ""
     return email
 
 
-def extract_email_before(before_provvedimento: str) -> str:
-    ascii_tail = re.sub(r"[^\x20-\x7E]", "", before_provvedimento)
-    matches = re.findall(
-        r"[a-z0-9][a-z0-9._%+-]*@(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it)",
-        ascii_tail.lower(),
-    )
+def extract_email_from_record(record_text: str) -> str:
+    """Estrae l'ultima email nel blocco testo di *questo* record (non record vicini)."""
+    combined = record_text
+    ascii_text = transliterate_ascii(combined)
+    matches = EMAIL_IN_RECORD_RE.findall(ascii_text)
+    if not matches:
+        matches = re.findall(
+            r"[a-zA-Z0-9][a-zA-Z0-9._%+-]*@[a-zA-Z0-9.-]+\.it",
+            ascii_text,
+            re.I,
+        )
     return normalize_email(matches[-1]) if matches else ""
 
 
@@ -71,9 +93,6 @@ def parse_pdf(path: Path) -> list[dict]:
     for m_end in end_re.finditer(raw):
         provvedimento = m_end.group("provvedimento")
         anno = int(m_end.group("anno"))
-        before_g = raw[max(0, m_end.start() - 200) : m_end.start()]
-        # L'email può essere spezzata dal PDF tra before_g e il gruppo regex
-        email = extract_email_before(before_g + (m_end.group("email") or ""))
 
         # Blocco record: da ultimo newline prima di almeno 40 char indietro
         start = raw.rfind("\n", max(0, m_end.start() - 1200), m_end.start())
@@ -99,6 +118,11 @@ def parse_pdf(path: Path) -> list[dict]:
             pm = re.search(rf"\b({'|'.join(PROVINCES)})\s+", rest)
         if not pm:
             continue
+        if not re.search(r"Pro\s*Loco|Proloco", rest, re.I):
+            continue
+
+        # Email solo nel testo di questo record (evita contatti del record precedente)
+        email = extract_email_from_record(rest + (m_end.group("email") or ""))
 
         province_code = pm.group(1).upper()
         comune = rest[: pm.start()].strip()
@@ -109,11 +133,16 @@ def parse_pdf(path: Path) -> list[dict]:
         denom = rest[pm.start() :].strip()
         denom = re.sub(rf"^{province_code}\s+", "", denom).strip()
 
-        addr = rest
         if email:
-            addr = re.sub(re.escape(email), "", addr, flags=re.I).strip()
-            denom = re.sub(re.escape(email), "", denom, flags=re.I).strip()
-            denom = re.sub(r"prolocosan\w*$", "", denom, flags=re.I).strip()
+            email_pat = re.compile(re.escape(email), re.I)
+            denom = email_pat.sub("", denom).strip()
+            rest = email_pat.sub("", rest).strip()
+        # Rimuovi anche eventuale email accentata originale nel testo
+        for em in EMAIL_IN_RECORD_RE.findall(transliterate_ascii(denom)):
+            denom = re.sub(re.escape(em), "", denom, flags=re.I).strip()
+        denom = re.sub(r"proloco\w*$", "", denom, flags=re.I).strip(" -")
+
+        addr = rest
 
         web_m = re.search(r"(https?://\S+|www\.\S+)", denom)
         website_url = ""
