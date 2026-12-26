@@ -1,0 +1,344 @@
+id,kind,name,municipality,province_code,territory_id,address,email,website_url,source_key,source_row_number,registry_provvedimento,registry_year
+org-proloco-fr-acuto-2,pro_loco,Pro Loco di Acuto,Acuto,FR,,"Via G. Germini, 1 - 03010",prolocoacuto@pec.it,,albo-regione-lazio-2026-10,2,G07063,2016
+org-proloco-fr-alatri-3,pro_loco,Pro Loco di Alatri,Alatri,FR,,"Via Cesare Battisti, 7 - 03011",prolocoalatri@pec.it,,albo-regione-lazio-2026-10,3,G07063,2016
+org-proloco-fr-alvito-5,pro_loco,Pro Loco di Alvito - APS,Alvito,FR,,"Piazza G. Marconi, 1 - Palazzo Ducale - 03041 -",prolocoalvito@legalmail.it,,albo-regione-lazio-2026-10,5,G07063,2016
+org-proloco-fr-amaseno-388,pro_loco,Pro Loco San Lorenzo Amaseno - APS,Amaseno,FR,,"Piazza della Vittoria, 1 - 03021",prolocoamaseno@pec.it,,albo-regione-lazio-2026-10,388,G12265,2023
+org-proloco-fr-anagni-6,pro_loco,Pro Loco di Anagni,Anagni,FR,,Piazza Innocenzo III - 03012,p.proloco@pec.it,,albo-regione-lazio-2026-10,6,G07063,2016
+org-proloco-fr-aquino-7,pro_loco,Pro Loco di Aquino APS,Aquino,FR,,"Via San Costanzo, 19 - 03031",prolocoaquino@pec.it,,albo-regione-lazio-2026-10,7,G07063,2016
+org-proloco-fr-arce-375,pro_loco,Pro Loco di Arce,Arce,FR,,Via Borgo Murata 141/a 03032,info@pec.prolocoarce.it,,albo-regione-lazio-2026-10,375,G12397,2019
+org-proloco-fr-arce-404,pro_loco,Ente Proloco 1975 - APS,Arce,FR,,"Via Stazione, 123 - 03032",info@pec.prolocoarce.it,,albo-regione-lazio-2026-10,404,G10687,2024
+org-proloco-fr-arpino-8,pro_loco,Pro Loco di Arpino APS,Arpino,FR,,"Piazza Municipio, 46 - 03033",prolocoarpino@pec.it,,albo-regione-lazio-2026-10,8,G07063,2016
+org-proloco-fr-atina-9,pro_loco,Pro Loco di Atina,Atina,FR,,"Piazza Garibaldi, 26 - 03042",prolocoatina@pec.it,,albo-regione-lazio-2026-10,9,G07063,2016
+org-proloco-fr-ausonia-10,pro_loco,Pro Loco di Ausonia,Ausonia,FR,,"Via Roma, 8 - 03040",prolocoausonia2024@pec.it,,albo-regione-lazio-2026-10,10,G07063,2016
+org-proloco-fr-boville-ernica-11,pro_loco,Pro Loco di Boville Ernica,Boville Ernica,FR,,"Corso Umberto I, 2 - 03022",prolocoboville.ernica@pec.it,,albo-regione-lazio-2026-10,11,G07063,2016
+org-proloco-fr-broccostella-394,pro_loco,Pro Loco Broccostella - APS,Broccostella,FR,,"Via Ariele, 3/A - 03030",prolocobroccostella@pec.it,,albo-regione-lazio-2026-10,394,G00165,2024
+org-proloco-fr-campoli-appennino-386,pro_loco,Pro Loco di Campoli Appennino,Campoli Appennino,FR,,"Via Campo di Fiori, snc - 03030",prolococampoliappennino@pec.it,,albo-regione-lazio-2026-10,386,G11130,2023
+org-proloco-fr-casalvieri-12,pro_loco,Pro Loco di Casalvieri,Casalvieri,FR,,"Piazza Calcatina, 1 - 03034",prolococasalvieri@pec.it,,albo-regione-lazio-2026-10,12,G07063,2016
+org-proloco-fr-cassino-399,pro_loco,Pro Loco di Cassino - APS,Cassino,FR,,"Via Bonghi, 20 - 03043",prolocodicassino@pec.it,,albo-regione-lazio-2026-10,399,G04191,2024
+org-proloco-fr-castelliri-14,pro_loco,Pro Loco di Castelliri,Castelliri,FR,,"Piazza Municipio, 7 - 03030",prolococastelliri@pec.it,,albo-regione-lazio-2026-10,14,G07063,2016
+org-proloco-fr-castelnuovo-parano-15,pro_loco,Pro Loco di Castelnuovo Parano,Castelnuovo Parano,FR,,Via Vigne 8 - ex scuola elementare - 03040,plcastelnuovoparano@pec.it,,albo-regione-lazio-2026-10,15,G07063,2016
+org-proloco-fr-castro-dei-volsci-16,pro_loco,Pro Loco di Castro dei Volsci APS,Castro dei Volsci,FR,,"Piazza IV Novembre, 1 - 03020",prolococastrodeivolsci@pec.it,,albo-regione-lazio-2026-10,16,G07063,2016
+org-proloco-fr-castrocielo-17,pro_loco,Pro Loco di Castrocielo,Castrocielo,FR,,"Via Roma, 32 - 03030",prolococastrocielo@pec.it,,albo-regione-lazio-2026-10,17,G07063,2016
+org-proloco-fr-ceccano-18,pro_loco,Pro Loco di Ceccano APS,Ceccano,FR,,"Via Mura Castellane, 2/4 - 03023",prolococeccano@cittadinidigitali.it,,albo-regione-lazio-2026-10,18,G07063,2016
+org-proloco-fr-ceprano-397,pro_loco,Pro Loco di Ceprano - APS,Ceprano,FR,,"Piazza Martiri di Via Fani, snc - 03024",cepranoproloco@pec.it,,albo-regione-lazio-2026-10,397,G03307,2024
+org-proloco-fr-cervaro-19,pro_loco,Pro Loco di Cervaro APS,Cervaro,FR,,"Via Colle, 11 - 03044",prolococervaro@pecimprese.it,,albo-regione-lazio-2026-10,19,G07063,2016
+org-proloco-fr-colle-san-magno-20,pro_loco,Pro Loco di Colle San Magno,Colle San Magno,FR,,"Via Lago, snc - 03030",prolococsm@pec.it,,albo-regione-lazio-2026-10,20,G07063,2016
+org-proloco-fr-coreno-ausonio-22,pro_loco,"Pro Loco ""Antonio Lisi"" di Coreno Ausonio",Coreno Ausonio,FR,,"Via IV Novembre, 41 - 03040",prolococoreno@legalmail.it,,albo-regione-lazio-2026-10,22,G07063,2016
+org-proloco-fr-esperia-23,pro_loco,Pro Loco di Esperia APS,Esperia,FR,,Piazza Guglielmo I - 03045,prolocoesperia@pec.it,,albo-regione-lazio-2026-10,23,G07063,2016
+org-proloco-fr-falvaterra-24,pro_loco,Pro Loco di Falvaterra,Falvaterra,FR,,"Piazza Umberto I, 24 - 03020",prolocofalvaterra@legalmail.it,,albo-regione-lazio-2026-10,24,G07063,2016
+org-proloco-fr-ferentino-25,pro_loco,Pro Loco di Ferentino,Ferentino,FR,,Piazza Mazzini - 03013,prolocoferentino@legalmail.it,,albo-regione-lazio-2026-10,25,G07063,2016
+org-proloco-fr-filettino-361,pro_loco,Pro Loco del Comune di Filettino,Filettino,FR,,"Via della Valle, 37 03010",,,albo-regione-lazio-2026-10,361,G05199,2017
+org-proloco-fr-fiuggi-26,pro_loco,Pro Loco Fiuggi APS,Fiuggi,FR,,"Via Vecchia Fiuggi, 460 03014",prolocofiuggi@pec.it,,albo-regione-lazio-2026-10,26,G07063,2016
+org-proloco-fr-fontana-liri-27,pro_loco,Pro Loco Città di Fontana Liri,Fontana Liri,FR,,"Via Fiume, 22 03035",prolocofontanaliri@pec.it,,albo-regione-lazio-2026-10,27,G07063,2016
+org-proloco-fr-fontechiari-28,pro_loco,Pro Loco di Fontechiari,Fontechiari,FR,,"Via Gizzi, 1 - 03030",prolocofontechiari@pec.it,,albo-regione-lazio-2026-10,28,G07063,2016
+org-proloco-fr-frosinone-29,pro_loco,Pro Loco Città di Frosinone,Frosinone,FR,,Largo S. Antonio - Portico Calderari 03100,prolocofrosinone@legalmail.it,,albo-regione-lazio-2026-10,29,G07063,2016
+org-proloco-fr-fumone-30,pro_loco,Pro Loco di Fumone Degli Ernici,Fumone,FR,,"Via Risorgimento, 1 - 03010",prolocofumone@pec.it,,albo-regione-lazio-2026-10,30,G07063,2016
+org-proloco-fr-gallinaro-416,pro_loco,Pro Loco di Gallinaro APS,Gallinaro,FR,,"Via Maggiore Galliano, snc - 03040",prolocogallinaropec@legalmail.it,,albo-regione-lazio-2026-10,416,G07137,2025
+org-proloco-fr-giuliano-di-roma-32,pro_loco,"Pro Loco di Giuliano di Roma Borgo Vittorio Emanuele, 22 - 03020",Giuliano di Roma,FR,,,prolocogiuliano@pec.it,,albo-regione-lazio-2026-10,32,G07063,2016
+org-proloco-fr-guarcino-33,pro_loco,"Pro Loco di Guarcino - Campocatino APS Piazzale Don Umberto Terenzi, 1 - 03016",Guarcino,FR,,,prolocoguarcino@pec.it,,albo-regione-lazio-2026-10,33,G07063,2016
+org-proloco-fr-morolo-36,pro_loco,Pro Loco di Morolo,Morolo,FR,,Piazza Sant'Antonio - 03017,associazioneprolocomorolo@pec.buffetti.it,,albo-regione-lazio-2026-10,36,G07063,2016
+org-proloco-fr-patrica-39,pro_loco,Pro Loco di Patrica,Patrica,FR,,"Corso della Repubblica, snc - 03010",associazioneprolocopatrica@pec.it,,albo-regione-lazio-2026-10,39,G07063,2016
+org-proloco-fr-pescosolido-385,pro_loco,Pro Loco di Pescosolido,Pescosolido,FR,,"Corso Umberto I, snc - 03030",prolocopescosolido@pec.it,,albo-regione-lazio-2026-10,385,G10851,2023
+org-proloco-fr-picinisco-40,pro_loco,Pro Loco di Picinisco,Picinisco,FR,,"Via Giustino Ferri, 1 - 03040",prolocopicinisco@legalmail.it,,albo-regione-lazio-2026-10,40,G07063,2016
+org-proloco-fr-pico-41,pro_loco,Pro Loco di Pico,Pico,FR,,Via Umberto I - 03020,prolocopico@pec.it,,albo-regione-lazio-2026-10,41,G07063,2016
+org-proloco-fr-piedimonte-san-germano-42,pro_loco,Pro Loco di Piedimonte San Germano,Piedimonte San Germano,FR,,"Piazza Sturzo, 5/2 - 03030",prolocopiedimontesangermano@messaggipec.it,,albo-regione-lazio-2026-10,42,G07063,2016
+org-proloco-fr-piglio-43,pro_loco,Pro Loco di Piglio APS,Piglio,FR,,Viale Umberto I - 03010,prolocopiglio@pec.it,,albo-regione-lazio-2026-10,43,G07063,2016
+org-proloco-fr-pignataro-interamna-389,pro_loco,Pro Loco Interamna Lirenas - APS – ETS,Pignataro Interamna,FR,,"Via Fontanarosa, 22 - 03040",prolocointeramnalirenas@pec.it,,albo-regione-lazio-2026-10,389,G12266,2023
+org-proloco-fr-pofi-349,pro_loco,Pro Loco di Pofi,Pofi,FR,,Via B.go Garibaldi snc - 03026,,,albo-regione-lazio-2026-10,349,G09031,2016
+org-proloco-fr-pontecorvo-44,pro_loco,Pro Loco Pontecorvese,Pontecorvo,FR,,"Via XIV Maggio, 104 - 03037",prolocopontecorvo@pec.it,,albo-regione-lazio-2026-10,44,G07063,2016
+org-proloco-fr-posta-fibreno-45,pro_loco,Pro Loco di Posta Fibreno,Posta Fibreno,FR,,Piazza Municipio - 03030,comune@postafibrenopec.it,,albo-regione-lazio-2026-10,45,G07063,2016
+org-proloco-fr-ripi-384,pro_loco,Pro Loco Ripi 2022,Ripi,FR,,"Via aristide Salvatori, 5 03027",postmaster@pec.prolocoripi2022.it,,albo-regione-lazio-2026-10,384,G15837,2022
+org-proloco-fr-roccasecca-47,pro_loco,Pro Loco di Roccasecca,Roccasecca,FR,,"Via Roma, 22 - 03038 proloco.roccasecca@legalmail.it",prolocoroccasecca@messaggipec.it,,albo-regione-lazio-2026-10,47,G07063,2016
+org-proloco-fr-san-biagio-saracinisco-48,pro_loco,Pro Loco di San Biagio Saracinisco,San Biagio Saracinisco,FR,,"Via D.D. Iaconelli, 18 - 03040",prolocosbs@pec.it,,albo-regione-lazio-2026-10,48,G07063,2016
+org-proloco-fr-san-donato-val-di-comino-49,pro_loco,Pro Loco di San Donato Val di Comino,San Donato Val di Comino,FR,,"Via Orologio, 16 - 03046",prolocosandonatovc@pec.it,,albo-regione-lazio-2026-10,49,G07063,2016
+org-proloco-fr-sant-ambrogio-sul-garigliano-420,pro_loco,"Pro Loco ""Terra Murata""",Sant'Ambrogio sul Garigliano,FR,,"Via Roma, snc - 03040",prolocosantambrogio@pec.it,,albo-regione-lazio-2026-10,420,G13640,2025
+org-proloco-fr-sant-apollinare-357,pro_loco,Pro Loco Valle dei Santi di Sant'Apollinare APS,Sant'Apollinare,FR,,"Piazza Municipio Sala Polivalente, snc - 03048",proloco.vds@pec.it,,albo-regione-lazio-2026-10,357,G10570,2016
+org-proloco-fr-sant-elia-fiumerapido-52,pro_loco,Pro Loco di Sant'Elia Fiumerapido,Sant'Elia Fiumerapido,FR,,"Via Villa Comunale, 4 - 03049",prolocosanteliafr@messaggipec.it,,albo-regione-lazio-2026-10,52,G07063,2016
+org-proloco-fr-santopadre-53,pro_loco,Pro Loco di Santopadre,Santopadre,FR,,Piazza Marconi - 03030,comunedisantopadre.fr@pec.it,,albo-regione-lazio-2026-10,53,G07063,2016
+org-proloco-fr-santandrea-del-garigliano-415,pro_loco,Pro Loco Sant'Andrea del Garigliano,Sant’Andrea del Garigliano,FR,,"Via Reali, snc - 03040",prolocosantandreadg@pec.it,,albo-regione-lazio-2026-10,415,G03390,2025
+org-proloco-fr-serrone-54,pro_loco,Pro Loco di Serrone APS,Serrone,FR,,"Viale Pio XII, 21 - 03010",prolocodiserrone@pec-pro.eu,,albo-regione-lazio-2026-10,54,G07063,2016
+org-proloco-fr-sgurgola-56,pro_loco,Pro Loco di Sgurgola APS,Sgurgola,FR,,Via Calvario - 03010,sgurgolaproloco@messaggipec.it,,albo-regione-lazio-2026-10,56,G07063,2016
+org-proloco-fr-sora-57,pro_loco,Pro Loco di Sora,Sora,FR,,Via Borgo San Rocco - 03039,prolocosora@arubapec.it,,albo-regione-lazio-2026-10,57,G07063,2016
+org-proloco-fr-strangolagalli-348,pro_loco,Pro Loco di Strangolagalli,Strangolagalli,FR,,"Via Vittorio Emanuele II, 11 - 03020",prolocoaps.strangolagalli@pec.it,,albo-regione-lazio-2026-10,348,G09030,2016
+org-proloco-fr-supino-58,pro_loco,Pro Loco di Supino,Supino,FR,,"Via IV Novembre, 26 - 03019",associazioneprolocosupino@pec.it,,albo-regione-lazio-2026-10,58,G07063,2016
+org-proloco-fr-terelle-59,pro_loco,Pro Loco di Terelle,Terelle,FR,,"Piazza V. Crolla, 2 - 03040",prolocoterelle@pec.libero.it,,albo-regione-lazio-2026-10,59,G07063,2016
+org-proloco-fr-torre-cajetani-60,pro_loco,Pro Loco di Torre Cajetani,Torre Cajetani,FR,,Piazza Santa Maria Goretti - 03010,proloco.torrecajetani@pec.it,,albo-regione-lazio-2026-10,60,G07063,2016
+org-proloco-fr-torrice-364,pro_loco,Pro Loco di Torrice,Torrice,FR,,"Via Umberto I, n 39 - 03020",prolocotorrice2020@pec.it,,albo-regione-lazio-2026-10,364,G03495,2018
+org-proloco-fr-trevi-nel-lazio-421,pro_loco,Pro Loco Trevi nel Lazio - APS,Trevi nel Lazio,FR,,"Via I Maggio 1944, snc - 03010",prolocotrevinellazio@pec.it,,albo-regione-lazio-2026-10,421,G15442,2025
+org-proloco-fr-trivigliano-61,pro_loco,Pro Loco di Trivigliano,Trivigliano,FR,,"Via Cavour, 1 - 03010",prolocotrivigliano@namirialpec.it,,albo-regione-lazio-2026-10,61,G07063,2016
+org-proloco-fr-vallecorsa-62,pro_loco,Pro Loco di Vallecorsa,Vallecorsa,FR,,Piazza Vittime Civili Presso Comune - 03020,info@pec.prolocovallecorsa.it,,albo-regione-lazio-2026-10,62,G07063,2016
+org-proloco-fr-vallemaio-63,pro_loco,Pro Loco di Vallemaio,Vallemaio,FR,,Corso della Repubblica - 03040,prolocovallemaio@pec.it,,albo-regione-lazio-2026-10,63,G07063,2016
+org-proloco-fr-vallerotonda-64,pro_loco,Pro Loco di Vallerotonda APS,Vallerotonda,FR,,"Piazza IV Novembre, 1 - 03040",prolocovallerotonda@pec.it,,albo-regione-lazio-2026-10,64,G07063,2016
+org-proloco-fr-veroli-65,pro_loco,Pro Loco di Veroli APS,Veroli,FR,,"Via Giovanni Campano, 4 - 03029",prolocoveroli@pec.it,,albo-regione-lazio-2026-10,65,G07063,2016
+org-proloco-fr-vicalvi-396,pro_loco,Pro Loco Vicalvi - APS,Vicalvi,FR,,"Piazza Guglielmo Marconi, snc - 03030",prolocovicalvi@pec.it,,albo-regione-lazio-2026-10,396,G00518,2024
+org-proloco-fr-vico-nel-lazio-67,pro_loco,Pro Loco di Vico nel Lazio,Vico nel Lazio,FR,,Via Garibaldi - 03010,prolocoviconellazio@pec.it,,albo-regione-lazio-2026-10,67,G07063,2016
+org-proloco-fr-villa-latina-68,pro_loco,Pro Loco di Villa Latina,Villa Latina,FR,,Via Panetta - 03040,prolocovillalatina23@pec.it,,albo-regione-lazio-2026-10,68,G07063,2016
+org-proloco-fr-villa-santo-stefano-70,pro_loco,Pro Loco di Villa Santo Stefano,Villa Santo Stefano,FR,,"Via D. Alighieri, 25 - 03020",info@pec.prolocovillasantostefano.it,,albo-regione-lazio-2026-10,70,G07063,2016
+org-proloco-fr-viticuso-71,pro_loco,Pro Loco di Viticuso,Viticuso,FR,,"Via Venafro, snc 03040",prolocoviticuso@pec.it,,albo-regione-lazio-2026-10,71,G07063,2016
+org-proloco-lt-aprilia-72,pro_loco,Pro Loco di Aprilia,Aprilia,LT,,"Via Garibaldi, 2 - 04011",prolocoaprilia@pec.it,,albo-regione-lazio-2026-10,72,G07063,2016
+org-proloco-lt-bassiano-73,pro_loco,Pro Loco di Bassiano APS,Bassiano,LT,,"Via Aldo Manuzio, 117 - 04010",prolocodibassiano@pec.it,,albo-regione-lazio-2026-10,73,G07063,2016
+org-proloco-lt-campodimele-74,pro_loco,Pro Loco di Campodimele,Campodimele,LT,,"Viale Glorioso, snc - 04020",prolococampodimele@pec.it,,albo-regione-lazio-2026-10,74,G07063,2016
+org-proloco-lt-castelforte-75,pro_loco,Pro Loco di Castelforte,Castelforte,LT,,"Via Roma, 1 - 04022",prolococastelforte01@pec.libero.it,,albo-regione-lazio-2026-10,75,G07063,2016
+org-proloco-lt-cisterna-di-latina-76,pro_loco,Pro Loco di Cisterna di Latina,Cisterna di Latina,LT,,Piazza 19 marzo - 04012,prolococisterna@pec.it,,albo-regione-lazio-2026-10,76,G07063,2016
+org-proloco-lt-cori-77,pro_loco,Pro Loco di Cori,Cori,LT,,"Via della Libertà, 36 - 04010",prolococori@pec.it,,albo-regione-lazio-2026-10,77,G07063,2016
+org-proloco-lt-fondi-78,pro_loco,Pro Loco di Fondi APS,Fondi,LT,,"Piazza Porta Vescovo, 12 - 04022",prolocofondi@pec.it,,albo-regione-lazio-2026-10,78,G07063,2016
+org-proloco-lt-formia-382,pro_loco,Pro Loco Città di Formia,Formia,LT,,Via Vitruvio 198 c/o Palazzo Comunale - 04023,prolococittàdiformia@pec.it,,albo-regione-lazio-2026-10,382,G03774,2021
+org-proloco-lt-gaeta-79,pro_loco,Pro Loco Città di Gaeta,Gaeta,LT,,"Via Firenze, 2 - 04024",prolocogaeta@pec.prolocogaeta.it,,albo-regione-lazio-2026-10,79,G07063,2016
+org-proloco-lt-latina-82,pro_loco,Pro Loco Latina Centro- Lido APS,Latina,LT,,"Via Cisterna, 17 - 04100",prolocodilatina@pec.it,,albo-regione-lazio-2026-10,82,G07063,2016
+org-proloco-lt-lenola-83,pro_loco,Pro Loco di Lenola,Lenola,LT,,Via Municipio snc - 04025,pec.proloco.lenola@legalmail.it,,albo-regione-lazio-2026-10,83,G07063,2016
+org-proloco-lt-maenza-84,pro_loco,Pro Loco di Maenza,Maenza,LT,,"Piazza Fernando Lepri, 19 - 04010",prolocomaenza@pec.it,,albo-regione-lazio-2026-10,84,G07063,2016
+org-proloco-lt-minturno-85,pro_loco,Pro Loco di Minturno,Minturno,LT,,"Via Appia, 294 - 04026",prolocominturno@messaggipec.it,,albo-regione-lazio-2026-10,85,G07063,2016
+org-proloco-lt-monte-san-biagio-86,pro_loco,Pro Loco di Monte San Biagio APS,Monte San Biagio,LT,,"Via Roma, 1 - 04020",proloco.montesanbiagio@pec.it,,albo-regione-lazio-2026-10,86,G07063,2016
+org-proloco-lt-norma-87,pro_loco,Pro Loco di Norma,Norma,LT,,"Via Caio Giunio Norbano, 3 - 04010",proloconorma2010@pec.proloconorma.it,,albo-regione-lazio-2026-10,87,G07063,2016
+org-proloco-lt-pontinia-88,pro_loco,Pro Loco di Pontinia APS,Pontinia,LT,,"Piazza Indipendenza, snc - 01010",prolocopontinia@pec.it,,albo-regione-lazio-2026-10,88,G07063,2016
+org-proloco-lt-ponza-89,pro_loco,Turistica Pro Loco di Ponza APS,Ponza,LT,,"Via Molo Musco, - 04027",prolocodiponza@pec.it,,albo-regione-lazio-2026-10,89,G07063,2016
+org-proloco-lt-priverno-90,pro_loco,Pro Loco di Priverno APS,Priverno,LT,,Piazza Giovanni XXIII - 04015,prolocopriverno@pec.it,,albo-regione-lazio-2026-10,90,G07063,2016
+org-proloco-lt-prossedi-91,pro_loco,Pro Loco di Prossedi- Pisterzo,Prossedi,LT,,"Via Serrone, 10 - 04010",prolocoprossedipisterzo@pec.it,,albo-regione-lazio-2026-10,91,G07063,2016
+org-proloco-lt-rocca-massima-413,pro_loco,Pro Loco Rocca Massima - APS,Rocca Massima,LT,,"Via Umberto I, 2 – 04010",proloco.roccamassima@pec.it,,albo-regione-lazio-2026-10,413,G01898,2025
+org-proloco-lt-roccagorga-93,pro_loco,Pro Loco di Roccagorga,Roccagorga,LT,,Piazza 6 gennaio - 04010,prolocoroccagorga@pec.it,,albo-regione-lazio-2026-10,93,G07063,2016
+org-proloco-lt-roccasecca-dei-volsci-94,pro_loco,Pro Loco di Roccasecca dei Volsci APS,Roccasecca dei Volsci,LT,,Piazza Santa Maria - 04010,prolocoroccaseccadeivolsci@pec.it,,albo-regione-lazio-2026-10,94,G07063,2016
+org-proloco-lt-sabaudia-95,pro_loco,Pro Loco di Sabaudia,Sabaudia,LT,,"Piazza del Comune, 18/19 - 04016",prolocosabaudia@pec.it,,albo-regione-lazio-2026-10,95,G07063,2016
+org-proloco-lt-san-felice-circeo-96,pro_loco,Pro Loco di San Felice Circeo,San Felice Circeo,LT,,"Piazza Lanzuisi, 1 - 04017",prolococirceo@pec.net,,albo-regione-lazio-2026-10,96,G07063,2016
+org-proloco-lt-santi-cosma-e-damiano-97,pro_loco,Pro Loco Santi Cosma e Damiano,Santi Cosma e Damiano,LT,,"Via Garibaldi, 2/4 - 04020",prolocosanɵcosmaedamiano@pec.it,,albo-regione-lazio-2026-10,97,G07063,2016
+org-proloco-lt-sermoneta-98,pro_loco,Pro Loco di Sermoneta,Sermoneta,LT,,"Piazza del Comune, 1 - 04013",prolocosermoneta@pec.it,,albo-regione-lazio-2026-10,98,G07063,2016
+org-proloco-lt-sezze-99,pro_loco,APS Pro Loco di Sezze,Sezze,LT,,"Via Gioberti, snc - 04018",prolocosezze@pec.it,,albo-regione-lazio-2026-10,99,G07063,2016
+org-proloco-lt-spigno-saturnia-101,pro_loco,Pro Loco di Spigno Saturnia APS,Spigno Saturnia,LT,,"Piazza Dante, 7 - 04020 -",prolocospignosaturnia@pec.it,,albo-regione-lazio-2026-10,101,G07063,2016
+org-proloco-lt-terracina-102,pro_loco,Pro Loco di Terracina APS,Terracina,LT,,"Via Madonna della Neve, 13 - 04019",prolocoterracina@pec.it,,albo-regione-lazio-2026-10,102,G07063,2016
+org-proloco-lt-ventotene-367,pro_loco,Pro Loco Isola di Ventotene APS Vicoletto Calanave n. 4 04020,Ventotene,LT,,,prolocoisoladiventotene@pec.it,,albo-regione-lazio-2026-10,367,G02013,2019
+org-proloco-ri-accumoli-104,pro_loco,Pro Loco di Accumoli,Accumoli,RI,,"Via Roma, 19 - 02011",prolocodiaccumoli@pec.prolocodiaccumoli.it,,albo-regione-lazio-2026-10,104,G07063,2016
+org-proloco-ri-amatrice-105,pro_loco,Pro Loco di Amatrice Piazzale Ex Anpas - 02012,Amatrice,RI,,,prolocoamatrice@pec.it,,albo-regione-lazio-2026-10,105,G07063,2016
+org-proloco-ri-antrodoco-106,pro_loco,Pro Loco di Antrodoco,Antrodoco,RI,,"Corso Roma, 17 - 02013",proloco.antrodoco@pec.it,,albo-regione-lazio-2026-10,106,G07063,2016
+org-proloco-ri-ascrea-107,pro_loco,Pro Loco di Ascrea,Ascrea,RI,,Piazza Mareri - snc - 02020,prolocoascrea@pec.it,,albo-regione-lazio-2026-10,107,G07063,2016
+org-proloco-ri-belmonte-in-sabina-108,pro_loco,Pro Loco di Belmonte in Sabina,Belmonte in Sabina,RI,,Via Colle Catino snc - 02020,prolocobelmonteinsabina@pec.it,,albo-regione-lazio-2026-10,108,G07063,2016
+org-proloco-ri-borgorose-110,pro_loco,Pro Loco del Comune di Borgorose,Borgorose,RI,,"Viale Micangeli, 4 - 02021",prolocoborgorose@pec.it,,albo-regione-lazio-2026-10,110,G07063,2016
+org-proloco-ri-borgovelino-111,pro_loco,Pro Loco di Borgovelino,Borgovelino,RI,,"Via Aldo Moro, 45 -02010",comune.borgovelino.ri@pec.it,,albo-regione-lazio-2026-10,111,G07063,2016
+org-proloco-ri-cantalice-112,pro_loco,Pro Loco di Cantalice,Cantalice,RI,,Piazza della Repubblica - 02014,catailex@pec.it,,albo-regione-lazio-2026-10,112,G07063,2016
+org-proloco-ri-casaprota-114,pro_loco,Pro Loco di Casaprota,Casaprota,RI,,"Via San Michele, 2 - 02030",prolococasaprota@legalmail.it,,albo-regione-lazio-2026-10,114,G07063,2016
+org-proloco-ri-casperia-115,pro_loco,Pro Loco di Casperia,Casperia,RI,,"Via Oddo Valeriani, snc - 02041",prolococasperia@pec.it,,albo-regione-lazio-2026-10,115,G07063,2016
+org-proloco-ri-castel-sant-angelo-117,pro_loco,Pro Loco di Castel Sant'Angelo,Castel Sant'Angelo,RI,,"Via Nazionale, 70 02010",prolococastelsantangelo@pec.it,,albo-regione-lazio-2026-10,117,G07063,2016
+org-proloco-ri-castel-di-tora-116,pro_loco,Pro Loco di Castel di Tora,Castel di Tora,RI,,"Via Turano, 2 - 02020",prolococastelditora@pec.it,,albo-regione-lazio-2026-10,116,G07063,2016
+org-proloco-ri-castelnuovo-di-farfa-118,pro_loco,Pro Loco di Castelnuovo di Farfa APS,Castelnuovo di Farfa,RI,,"Via Roma, 15 - 02031",proloco.castelnuovodifarfa@pec.it,,albo-regione-lazio-2026-10,118,G07063,2016
+org-proloco-ri-cittaducale-119,pro_loco,Pro Loco di Cittaducale APS,Cittaducale,RI,,"Corso Mazzini, 110 -02015",prolococittaducale@pec.it,,albo-regione-lazio-2026-10,119,G07063,2016
+org-proloco-ri-collalto-sabino-120,pro_loco,Pro Loco di Collalto Sabino c/o Municipio,Collalto Sabino,RI,,Piazza G. Marconi - 02022,prolococollaltosabino@pec.it,,albo-regione-lazio-2026-10,120,G07063,2016
+org-proloco-ri-colle-di-tora-121,pro_loco,Pro Loco di Colle di Tora,Colle di Tora,RI,,Via di Mezzo snc - 02020,prolococolleditora@pec.it,,albo-regione-lazio-2026-10,121,G07063,2016
+org-proloco-ri-collegiove-363,pro_loco,Pro Loco Collegiove Sabino,Collegiove,RI,,"Via della Conciliazione, n.1 - 02020",prolococollegiove@pec.it,,albo-regione-lazio-2026-10,363,G00194,2018
+org-proloco-ri-collevecchio-402,pro_loco,"Pro Loco Collevecchio - APS Vicolo S. Andrea, 4 – 02042",Collevecchio,RI,,,prolococollevecchio@pec.it,,albo-regione-lazio-2026-10,402,G09878,2024
+org-proloco-ri-colli-sul-velino-123,pro_loco,Pro Loco di Colli sul Velino APS,Colli sul Velino,RI,,"Piazza I Maggio, snc - 02010",prolococolli@pec.it,,albo-regione-lazio-2026-10,123,G07063,2016
+org-proloco-ri-configni-125,pro_loco,"Pro Loco ""Rinascita"" di Configni",Configni,RI,,Via Nino Bixio snc - 02040,proloco.rinascita@pec.libero.it,,albo-regione-lazio-2026-10,125,G07063,2016
+org-proloco-ri-configni-432,pro_loco,Pro Loco Lugnola - APS,Configni,RI,,"Via Croce (Fraz. Lugliola), snc – 02040",proloco.lugnola@pec.it,,albo-regione-lazio-2026-10,432,G12516,2026
+org-proloco-ri-contigliano-126,pro_loco,Pro Loco di Contigliano,Contigliano,RI,,"Piazza degli Eroi, 5 - 02043",prolococontigliano@pec.it,,albo-regione-lazio-2026-10,126,G07063,2016
+org-proloco-ri-cottanello-127,pro_loco,"Pro Loco ""Cottanello 2000""",Cottanello,RI,,Via del Corridoio snc - 02040,suap.cottanello.ri@legalmail.it,,albo-regione-lazio-2026-10,127,G07063,2016
+org-proloco-ri-fara-in-sabina-393,pro_loco,Pro Loco Fara in Sabina - APS,Fara in Sabina,RI,,"Via Santa Maria in Castello, 30 - 02032",proloco.farainsabina.aps@pec.it,,albo-regione-lazio-2026-10,393,G00166,2024
+org-proloco-ri-fiamignano-129,pro_loco,Turistica Pro Loco di Fiamignano,Fiamignano,RI,,"Via Rascino, 10 - 02023",prolocofiamignano@pec.it,,albo-regione-lazio-2026-10,129,G07063,2016
+org-proloco-ri-forano-419,pro_loco,Pro Loco Forano - APS,Forano,RI,,"Via Del Passeggio, 9 - 02044",prolocoforano@pec.it,,albo-regione-lazio-2026-10,419,G13301,2025
+org-proloco-ri-frasso-sabino-131,pro_loco,Pro Loco di Frasso Sabino,Frasso Sabino,RI,,"Via Mirtense, snc 02030",prolocofrassosabino@certificazioneposta.it,,albo-regione-lazio-2026-10,131,G07063,2016
+org-proloco-ri-greccio-132,pro_loco,Pro Loco di Greccio APS,Greccio,RI,,"Piazza Roma, 11 - 02040",prolocogreccio@pec.it,,albo-regione-lazio-2026-10,132,G07063,2016
+org-proloco-ri-labro-133,pro_loco,Pro Loco di Labro,Labro,RI,,"Via Garibaldi, 17 - 02010",protocollo@pec.comune.labro.ri.it,,albo-regione-lazio-2026-10,133,G07063,2016
+org-proloco-ri-longone-sabino-134,pro_loco,Pro Loco di Longone Sabino,Longone Sabino,RI,,"Piazza del Colle, 6 - 02020",prolocolongone@pec.it,,albo-regione-lazio-2026-10,134,G07063,2016
+org-proloco-ri-magliano-sabina-135,pro_loco,Pro Loco di Magliano Sabina,Magliano Sabina,RI,,Piazza Garibaldi - 02046,prolocomaglianosabina@pec.it,,albo-regione-lazio-2026-10,135,G07063,2016
+org-proloco-ri-marcetelli-136,pro_loco,Pro Loco di Marcetelli APS,Marcetelli,RI,,Via del Municipio - 02020,prolocomarcetelliaps@pec.it,,albo-regione-lazio-2026-10,136,G07063,2016
+org-proloco-ri-micigliano-137,pro_loco,Pro Loco di Micigliano APS,Micigliano,RI,,"Via San Biagio, 2 - 02010",prolocomicigliano@pec.it,,albo-regione-lazio-2026-10,137,G07063,2016
+org-proloco-ri-monteleone-sabino-142,pro_loco,Pro Loco di Monteleone Sabino,Monteleone Sabino,RI,,"Via Trebula Mutuesca, 5 - 02033",prolocomonteleonesabino@pec.it,,albo-regione-lazio-2026-10,142,G07063,2016
+org-proloco-ri-montenero-sabino-143,pro_loco,Pro Loco di Montenero Sabino,Montenero Sabino,RI,,"Via Roma, 73 - 02040",prolocomontenerosabino@pec.it,,albo-regione-lazio-2026-10,143,G07063,2016
+org-proloco-ri-montopoli-di-sabina-144,pro_loco,Pro Loco di Montopoli di Sabina,Montopoli di Sabina,RI,,Via Roma 2/d - 02034,prolocomontopolidisabina@pec.it,,albo-regione-lazio-2026-10,144,G07063,2016
+org-proloco-ri-morro-reatino-145,pro_loco,Pro Loco di Morro Reatino APS,Morro Reatino,RI,,Via Regina Margherita snc - 02010,prolocomorroreatino@pec.it,,albo-regione-lazio-2026-10,145,G07063,2016
+org-proloco-ri-nespolo-146,pro_loco,Pro Loco di Nespolo,Nespolo,RI,,Via Circonvallazione Ovest snc - 02020,comunedinespolo@pec.it,,albo-regione-lazio-2026-10,146,G07063,2016
+org-proloco-ri-orvinio-148,pro_loco,Pro Loco di Orvinio,Orvinio,RI,,"Piazza del Comune, 3 - 02035",prolocodiorvinio@pec.it,,albo-regione-lazio-2026-10,148,G07063,2016
+org-proloco-ri-paganico-sabino-149,pro_loco,Pro Loco di Paganico Sabino,Paganico Sabino,RI,,"Via San Giorgio, 3 - 02020",paganicosabino@pec.it,,albo-regione-lazio-2026-10,149,G07063,2016
+org-proloco-ri-petrella-salto-151,pro_loco,Pro Loco di Petrella Salto APS,Petrella Salto,RI,,"Via Rocca Cenci, 1 - 02025",prolocopetrellasaltoaps@pec.it,,albo-regione-lazio-2026-10,151,G07063,2016
+org-proloco-ri-poggio-bustone-152,pro_loco,Pro Loco di Poggio Bustone,Poggio Bustone,RI,,"Via Francescana, 22 - 02018",prolocopoggiobustone@pec.it,,albo-regione-lazio-2026-10,152,G07063,2016
+org-proloco-ri-poggio-catino-153,pro_loco,Pro Loco di Poggio Catino,Poggio Catino,RI,,"Via Roma, 62- 02040",protocollo.poggiocatino@pec.it,,albo-regione-lazio-2026-10,153,G07063,2016
+org-proloco-ri-poggio-mirteto-154,pro_loco,Pro Loco di Poggio Mirteto APS,Poggio Mirteto,RI,,Via Roma snc - 02047,poggiomirtetoproloco@pec.it,,albo-regione-lazio-2026-10,154,G07063,2016
+org-proloco-ri-poggio-moiano-155,pro_loco,Pro Loco di Poggio Moiano,Poggio Moiano,RI,,"Via Roma, 6 - 02037",posta@pec.prolocopoggiomoiano.it,,albo-regione-lazio-2026-10,155,G07063,2016
+org-proloco-ri-poggio-nativo-156,pro_loco,Pro Loco di Poggio Nativo APS,Poggio Nativo,RI,,Via F. Florido - 02030,prolocopoggionativo@pec.it,,albo-regione-lazio-2026-10,156,G07063,2016
+org-proloco-ri-posta-158,pro_loco,Pro Loco del Comune di Posta,Posta,RI,,Piazza degli Eroi 18 - 02019,,,albo-regione-lazio-2026-10,158,G07063,2016
+org-proloco-ri-rieti-160,pro_loco,Pro Loco di Rieti,Rieti,RI,,"Via Belvedere, 34 - 02100",prolocorieti@pec.it,,albo-regione-lazio-2026-10,160,G07063,2016
+org-proloco-ri-rivodutri-163,pro_loco,Pro Loco di Rivodutri APS,Rivodutri,RI,,Piazza del Municipio snc - 02010,prolocorivodutri@pec.libero.it,,albo-regione-lazio-2026-10,163,G07063,2016
+org-proloco-ri-roccantica-165,pro_loco,Pro Loco di Roccantica,Roccantica,RI,,"Via dei Nobili, 5 - 02040",prolocoroccantica@pec.it,,albo-regione-lazio-2026-10,165,G07063,2016
+org-proloco-ri-salisano-166,pro_loco,Pro Loco di Salisano,Salisano,RI,,"Piazza Giuseppe Verdi, 14 - 02040",prolocosalisano@pec.it,,albo-regione-lazio-2026-10,166,G07063,2016
+org-proloco-ri-scandriglia-167,pro_loco,Pro Loco di Scandriglia,Scandriglia,RI,,Via Lamberto Vignoli - 02038,prolocoscandriglia@pec.it,,albo-regione-lazio-2026-10,167,G07063,2016
+org-proloco-ri-selci-sabino-168,pro_loco,Pro Loco di Selci Sabino,Selci Sabino,RI,,"Piazza del Popolo, 1 - int. 4 - 02040",proloco.selcisabino@cgn.legalmail.it,,albo-regione-lazio-2026-10,168,G07063,2016
+org-proloco-ri-stimigliano-169,pro_loco,Pro Loco di Stimigliano,Stimigliano,RI,,"Piazza Roma, 6 - 02048",prolocostimigliano@postacert.it,,albo-regione-lazio-2026-10,169,G07063,2016
+org-proloco-ri-torri-in-sabina-411,pro_loco,Pro Loco di Torri in Sabina,Torri in Sabina,RI,,"Via Erta al Piano, 3A - 02049",prolocotorriinsabina@pec.it,,albo-regione-lazio-2026-10,411,G01228,2025
+org-proloco-ri-torricella-in-sabina-147,pro_loco,Pro Loco di Oliveto Sabino APS,Torricella in Sabina,RI,,Via del Colle n. 3 - Frazione di Oliveto Sabino 02030 Torricella in Sabina,proloco.olivetosabino@pec.it,,albo-regione-lazio-2026-10,147,G07063,2016
+org-proloco-ri-turania-418,pro_loco,Pro Loco di Turania APS,Turania,RI,,"Via Vittorio Emanuele, 66 - 02020",prolocoturania.aps@pec.it,,albo-regione-lazio-2026-10,418,G08781,2025
+org-proloco-ri-vacone-173,pro_loco,Pro Loco di Vacone,Vacone,RI,,"Via del Municipio, 3 - 02040",prolocovacone@pec.it,,albo-regione-lazio-2026-10,173,G07063,2016
+org-proloco-ri-varco-sabino-174,pro_loco,Pro Loco di Varco Sabino,Varco Sabino,RI,,"Via Roma, 39 - 02020",prolocovarcosabino@pec.it,,albo-regione-lazio-2026-10,174,G07063,2016
+org-proloco-rm-agosta-175,pro_loco,Pro Loco di Agosta,Agosta,RM,,Via Roma snc - 00020,prolocodiagosta@pec.it,,albo-regione-lazio-2026-10,175,G07063,2016
+org-proloco-rm-allumiere-178,pro_loco,Pro Loco di Allumiere,Allumiere,RM,,"Piazza della repubblica, 41 - 00051",proloco.allumiere@pec.it,,albo-regione-lazio-2026-10,178,G07063,2016
+org-proloco-rm-anguillara-sabazia-179,pro_loco,Pro Loco di Anguillara Sabazia 2007,Anguillara Sabazia,RM,,Piazza del Lavatoio snc - 00061,prolocoanguillara@pec.it,,albo-regione-lazio-2026-10,179,G07063,2016
+org-proloco-rm-anticoli-corrado-180,pro_loco,Pro Loco di Anticoli Corrado,Anticoli Corrado,RM,,"Via Caduti Guerre, 1 - 00022",prolocoanticolicorrado@pec.it,,albo-regione-lazio-2026-10,180,G07063,2016
+org-proloco-rm-anzio-181,pro_loco,Pro Loco Città di Anzio,Anzio,RM,,"Via Mimma Pollastrini, 5 - 00042",prolococittadianzio@legalmail.it,,albo-regione-lazio-2026-10,181,G07063,2016
+org-proloco-rm-anzio-182,pro_loco,Pro Loco di Lavinio Lido di Enea,Anzio,RM,,"Piazza Lavinia, 19 - 00042",prolocolavinio@pec.it,,albo-regione-lazio-2026-10,182,G07063,2016
+org-proloco-rm-arcinazzo-romano-398,pro_loco,Pro Loco di Arcinazzo Romano - APS,Arcinazzo Romano,RM,,"Via degli Orti, snc - 00020",proloco.arcinazzoromano@pec.it,,albo-regione-lazio-2026-10,398,G03925,2024
+org-proloco-rm-ardea-183,pro_loco,Pro Loco di Ardea APS,Ardea,RM,,"Via Rocco Caratelli, 5 00040",prolocoardea@pec.it,,albo-regione-lazio-2026-10,183,G07063,2016
+org-proloco-rm-ardea-184,pro_loco,Pro Loco di Tor San Lorenzo,Ardea,RM,,"Viale San Lorenzo, 137 - 00040 Ardea (RM)",info@pec.prolocotorsanlorenzo.it,,albo-regione-lazio-2026-10,184,G07063,2016
+org-proloco-rm-ardea-434,pro_loco,Proloco Le Tre Contrade,Ardea,RM,,"Via Capri, 2 – 00040",prolocoletrecontrade@pecimprese.it,,albo-regione-lazio-2026-10,434,G12514,2026
+org-proloco-rm-arsoli-185,pro_loco,Pro Loco di Arsoli,Arsoli,RM,,"Piazza Amico d'Arsoli,13 - 00023",prolocodiarsoli@pec.it,,albo-regione-lazio-2026-10,185,G07063,2016
+org-proloco-rm-artena-186,pro_loco,Pro Loco di Artena,Artena,RM,,"Via Cardinale Scipione Borghese, 13 - 00031",prolocoartena@pec.it,,albo-regione-lazio-2026-10,186,G07063,2016
+org-proloco-rm-bellegra-187,pro_loco,Pro Loco di Bellegra,Bellegra,RM,,"Via S.Tommaso da Cori, snc - 00030",prolocobellegra@pec.it,,albo-regione-lazio-2026-10,187,G07063,2016
+org-proloco-rm-bracciano-188,pro_loco,Pro Loco di Bracciano,Bracciano,RM,,"Piazza G.Mazzini, 17 - 00062",,,albo-regione-lazio-2026-10,188,G07063,2016
+org-proloco-rm-camerata-nuova-189,pro_loco,Pro Loco di Camerata Nuova - APS,Camerata Nuova,RM,,"Via Manzoni, 1 - 00020",cameratan1859@pec-legal.it,,albo-regione-lazio-2026-10,189,G07063,2016
+org-proloco-rm-campagnano-di-roma-190,pro_loco,Pro loco di Campagnano di Roma,Campagnano di Roma,RM,,"Piazza Cesare Leonelli, 1/B - 00063",prolococampagnano@pec.it,,albo-regione-lazio-2026-10,190,G07063,2016
+org-proloco-rm-canale-monterano-191,pro_loco,"Pro Loco di Canale Monterano Vicolo dell'Ospedale, 1 - 00060",Canale Monterano,RM,,,prolococanalemonterano@pec.it,,albo-regione-lazio-2026-10,191,G07063,2016
+org-proloco-rm-canterano-423,pro_loco,Pro Loco di Canterano - APS,Canterano,RM,,"Via della Villa, 10 - 00020",associazioneprolococanterano@pec.it,,albo-regione-lazio-2026-10,423,G17249,2025
+org-proloco-rm-capena-192,pro_loco,Pro Loco di Capena,Capena,RM,,"Via Provinciale, 2 00060",prolococapena@pec.it,,albo-regione-lazio-2026-10,192,G07063,2016
+org-proloco-rm-capranica-prenestina-193,pro_loco,Pro Loco di Capranica Prenestina,Capranica Prenestina,RM,,Via di Guadagnolo snc - 00030,prolococapranica.p@libero.it,,albo-regione-lazio-2026-10,193,G07063,2016
+org-proloco-rm-capranica-prenestina-194,pro_loco,Pro Loco di Guadagnolo,Capranica Prenestina,RM,,Piazza Dante Alighieri snc 00030 Capranica Prenestina,prolocoguadagnolo@pec.it,,albo-regione-lazio-2026-10,194,G07063,2016
+org-proloco-rm-carpineto-romano-383,pro_loco,Proloco Città di Carpineto Romano,Carpineto Romano,RM,,Via Giacomo Matteotti (c/o Centro Sociale Anziani) snc,proloco.carpinetoromano@pec.it,,albo-regione-lazio-2026-10,383,G00779,2022
+org-proloco-rm-castel-gandolfo-195,pro_loco,Pro Loco di Castel Gandolfo APS,Castel Gandolfo,RM,,"Via Gramsci, 7 - 00073",prolococastelgandolfoaps@pec.buffetti.it,,albo-regione-lazio-2026-10,195,G07063,2016
+org-proloco-rm-castel-madama-366,pro_loco,Pro Loco di Castel Madama,Castel Madama,RM,,"Via Alfredo Baccelli, 2 00024",prolococm@pec.it,,albo-regione-lazio-2026-10,366,G10423,2018
+org-proloco-rm-castel-san-pietro-romano-351,pro_loco,Pro Loco di Castel San Pietro Romano,Castel San Pietro Romano,RM,,"Via Vittorio De Sica, 18 - 00030",prolococastelsanpietroromano@pec.it,,albo-regione-lazio-2026-10,351,G10958,2016
+org-proloco-rm-castelnuovo-di-porto-365,pro_loco,Pro Loco di Castelnuovo di Porto,Castelnuovo di Porto,RM,,"Piazza del Popolo, 1 - 00060",prolococastelnuovodiporto@pec.it,,albo-regione-lazio-2026-10,365,G06663,2018
+org-proloco-rm-cave-198,pro_loco,Pro Loco di Cave,Cave,RM,,"Piazza Garibaldi, 7 - 00033",caveproloco@pec.it,,albo-regione-lazio-2026-10,198,G07063,2016
+org-proloco-rm-cerreto-laziale-199,pro_loco,Pro Loco di Cerreto Laziale,Cerreto Laziale,RM,,"Via dell'Immaginetta, 1 - 00020",prolococerretolaziale@pec.it,,albo-regione-lazio-2026-10,199,G07063,2016
+org-proloco-rm-cervara-di-roma-200,pro_loco,Pro Loco di Cervara di Roma,Cervara di Roma,RM,,"Piazza Umberto I, 1 00020",cervaradiromaproloco@pec.it,,albo-regione-lazio-2026-10,200,G07063,2016
+org-proloco-rm-cerveteri-201,pro_loco,Pro Loco di Cerveteri,Cerveteri,RM,,"Piazza Risorgimento, 19 - 00052",prolococerveteri24@pec.it,,albo-regione-lazio-2026-10,201,G07063,2016
+org-proloco-rm-cerveteri-395,pro_loco,Pro Loco Marina di Cerveteri,Cerveteri,RM,,"Largo Finizio, snc - 00052",proloco.cerenova@pec.it,,albo-regione-lazio-2026-10,395,G00342,2024
+org-proloco-rm-ciampino-202,pro_loco,Pro Loco di Ciampino,Ciampino,RM,,"Viale del Lavoro, 61 - 00043",prolocociampinoassociazione@pec.it,,albo-regione-lazio-2026-10,202,G07063,2016
+org-proloco-rm-ciciliano-203,pro_loco,Pro Loco di Ciciliano APS,Ciciliano,RM,,"Corso Umberto I, 19 - 00020",proloco.ciciliano@pec.it,,albo-regione-lazio-2026-10,203,G07063,2016
+org-proloco-rm-civitavecchia-205,pro_loco,Pro loco di Civitavecchia,Civitavecchia,RM,,"Piazza Piccinato, 10 - 00053",prolococivitavecchia@legpec.it,,albo-regione-lazio-2026-10,205,G07063,2016
+org-proloco-rm-civitella-san-paolo-206,pro_loco,Pro Loco di Civitella San Paolo,Civitella San Paolo,RM,,"Via Aldo Moro, 3 - 00060",comune.civitellasanpaolo@pcert.it,,albo-regione-lazio-2026-10,206,G07063,2016
+org-proloco-rm-colleferro-207,pro_loco,Pro Loco Città di Colleferro,Colleferro,RM,,"Viale America, 39/41 00034",proloco.colleferro@legalmail.it,,albo-regione-lazio-2026-10,207,G07063,2016
+org-proloco-rm-colonna-208,pro_loco,Pro Loco di Colonna APS P.za Vittorio Emanuele II - 00030,Colonna,RM,,,proloco.colonna@pec.it,,albo-regione-lazio-2026-10,208,G07063,2016
+org-proloco-rm-fiano-romano-209,pro_loco,Pro Loco di Fiano Romano APS,Fiano Romano,RM,,Piazza Matteotti - 00065,prolocofiano@pec.it,,albo-regione-lazio-2026-10,209,G07063,2016
+org-proloco-rm-fiumicino-210,pro_loco,Pro Loco di Fiumicino,Fiumicino,RM,,"Piazza G.B.Grassi, 12 - 00054",segreteria@pec.prolocofiumicino.it,,albo-regione-lazio-2026-10,210,G07063,2016
+org-proloco-rm-fiumicino-211,pro_loco,Pro Loco di Passoscuro,Fiumicino,RM,,"Via Florinas, 120 - 00050",prolocopassoscuro@pec.it,,albo-regione-lazio-2026-10,211,G07063,2016
+org-proloco-rm-fiumicino-212,pro_loco,Pro Loco Torre in Pietra APS,Fiumicino,RM,,"Via Francesco Marcolini, 22 - 00054",prolocotorreinpietra@pec.it,,albo-regione-lazio-2026-10,212,G07063,2016
+org-proloco-rm-fiumicino-213,pro_loco,Pro Loco di Fregene- Maccarese,Fiumicino,RM,,"Viale della Pineta, 110 - 00054",prolocofregene@pec.it,,albo-regione-lazio-2026-10,213,G07063,2016
+org-proloco-rm-fiumicino-403,pro_loco,Pro Loco Focene - APS,Fiumicino,RM,,"Via degli Polpi, 86 - 00054",prolocofocene@pec.it,,albo-regione-lazio-2026-10,403,G10688,2024
+org-proloco-rm-fiumicino-405,pro_loco,Pro Loco Nuova Tragliatella,Fiumicino,RM,,"Via delle Pertucce, 31 - 00054",proloconuovatragliatella@unapec.it,,albo-regione-lazio-2026-10,405,G16528,2024
+org-proloco-rm-frascati-215,pro_loco,"Pro Loco Frascati 2009 Piazzale S. Pertini, 3 - 00044",Frascati,RM,,,prolocofrascati@pec.it,,albo-regione-lazio-2026-10,215,G07063,2016
+org-proloco-rm-gallicano-nel-lazio-417,pro_loco,Pro Loco di Gallus Canit APS,Gallicano nel Lazio,RM,,"Via Colle Vigne, 40 - 00010",prolocogalluscanitaps@pec.it,,albo-regione-lazio-2026-10,417,G07172,2025
+org-proloco-rm-gavignano-217,pro_loco,Pro Loco di Gavignano,Gavignano,RM,,"Piazza dei Caduti, 5 - 00030",prolocogavignano@pec.it,,albo-regione-lazio-2026-10,217,G07063,2016
+org-proloco-rm-genazzano-218,pro_loco,Pro Loco di Genazzano - APS,Genazzano,RM,,"Via Martino V, 18/20 - 00030",prolocogenazzano@pec.it,,albo-regione-lazio-2026-10,218,G07063,2016
+org-proloco-rm-genzano-219,pro_loco,Pro Loco di Genzano di Roma APS,Genzano,RM,,"Piazza V. Buttaroni, 7 - 00045",prolocogenzano@pec.it,,albo-regione-lazio-2026-10,219,G07063,2016
+org-proloco-rm-grottaferrata-428,pro_loco,Pro Loco Grottaferrata - APS,Grottaferrata,RM,,"Via Cicerone, 1 - 00046",prolocogrottaferrata@arubapec.it,,albo-regione-lazio-2026-10,428,G08230,2026
+org-proloco-rm-guidonia-montecelio-353,pro_loco,Pro Loco di Montecelio,Guidonia Montecelio,RM,,"Piazza San Giovanni Evangelista, snc - 00012 loc. Montecelio",prolocomontecelio@pec.it,,albo-regione-lazio-2026-10,353,G10958,2016
+org-proloco-rm-guidonia-montecelio-374,pro_loco,Pro Loco di Guidonia APS,Guidonia Montecelio,RM,,Via Tevere 6 00012,prolocoguidonia@pec.buffetti.it,,albo-regione-lazio-2026-10,374,G10813,2019
+org-proloco-rm-guidonia-montecelio-408,pro_loco,Pro Loco Villanova - Le Sprete,Guidonia Montecelio,RM,,"Piazza G. Gesmundo, 24 - 00012",prolocovillanovalesprete@pec.it,,albo-regione-lazio-2026-10,408,G17690,2024
+org-proloco-rm-guidonia-montecelio-409,pro_loco,Pro Loco Colleverde di Guidonia APS,Guidonia Montecelio,RM,,"Via Monte Gran Paradiso, 25 – 00012",prolococolleverde@pec.it,,albo-regione-lazio-2026-10,409,G17691,2024
+org-proloco-rm-jenne-224,pro_loco,Pro Loco di Jenne APS,Jenne,RM,,"Via R. Ciccarelli, 5 - 00020",comunejenne@pec.it,,albo-regione-lazio-2026-10,224,G07063,2016
+org-proloco-rm-ladispoli-225,pro_loco,Pro Loco di Ladispoli APS,Ladispoli,RM,,"Via Ancona, 128 - 00055",prolocoladispoli@pec.it,,albo-regione-lazio-2026-10,225,G07063,2016
+org-proloco-rm-lanuvio-370,pro_loco,Lanuvio Nuova Pro Loco APS,Lanuvio,RM,,Via delle Selci Larghe 2 - 00075,lanuvionuovaproloco@pec.it,,albo-regione-lazio-2026-10,370,G13053,2019
+org-proloco-rm-lariano-414,pro_loco,Pro Loco Lariano – APS - ETS,Lariano,RM,,"Via Riccardello Annibaldi, 24 - 00076",prolocolariano@pec.it,,albo-regione-lazio-2026-10,414,G02816,2025
+org-proloco-rm-manziana-228,pro_loco,Pro Loco di Manziana APS,Manziana,RM,,"Via IV Novembre, 2 - 00066",proloco.manziana@pec.it,,albo-regione-lazio-2026-10,228,G07063,2016
+org-proloco-rm-marcellina-229,pro_loco,Pro Loco di Marcellina APS,Marcellina,RM,,Via Europa snc - 00010,prolocodimarcellina@pec.it,,albo-regione-lazio-2026-10,229,G07063,2016
+org-proloco-rm-marino-230,pro_loco,Pro Loco di Marino,Marino,RM,,"Largo Palazzo Colonna, 7 - 00047",segreteria@pec.prolocomarinoaps.it,,albo-regione-lazio-2026-10,230,G07063,2016
+org-proloco-rm-marino-231,pro_loco,Pro Loco di Boville,Marino,RM,,"Via Nettunense Vecchia, 1 - 00047",prolocoboville.ernica@pec.it,,albo-regione-lazio-2026-10,231,G07063,2016
+org-proloco-rm-mentana-233,pro_loco,Pro Loco di Mentana APS,Mentana,RM,,"Via Reatina, 196 00013",prolocomentana@pec.it,,albo-regione-lazio-2026-10,233,G07063,2016
+org-proloco-rm-monte-porzio-catone-235,pro_loco,"Pro Loco ""Mauro Battistelli"" Monte Porzio Catone APS",Monte Porzio Catone,RM,,"Piazza del Mercato, 5 00078",proloco.mpc@pec.it,,albo-regione-lazio-2026-10,235,G07063,2016
+org-proloco-rm-monteflavio-359,pro_loco,Pro Loco di Monteflavio,Monteflavio,RM,,"Via dei Taurini, 10 - 00010",prolocomonteflavio@pec.it,,albo-regione-lazio-2026-10,359,G13159,2016
+org-proloco-rm-montelanico-236,pro_loco,Pro Loco di Montelanico,Montelanico,RM,,"Via Plebiscito , 2 - 00030",prolocomontelanico@pec.it,,albo-regione-lazio-2026-10,236,G07063,2016
+org-proloco-rm-montelibretti-237,pro_loco,Pro Loco di Montelibretti,Montelibretti,RM,,"Via Castellana, 9 - 00010",prolocomontelibretti@pec.it,,albo-regione-lazio-2026-10,237,G07063,2016
+org-proloco-rm-monterotondo-238,pro_loco,Pro Loco di Monterotondo,Monterotondo,RM,,"Piazza della Libertà, 30 00015",prolocomonterotondo@pec.it,,albo-regione-lazio-2026-10,238,G07063,2016
+org-proloco-rm-montorio-romano-369,pro_loco,Pro Loco di Montorio Romano APS,Montorio Romano,RM,,Via IV Novembre 115 00010,prolocomontorioromano@pec.it,,albo-regione-lazio-2026-10,369,G04398,2019
+org-proloco-rm-moricone-407,pro_loco,Pro Loco Noricone - APS,Moricone,RM,,"Via del Parco, 11 - 00010",prolocomoricone@pec.it,,albo-regione-lazio-2026-10,407,G17317,2024
+org-proloco-rm-morlupo-240,pro_loco,Pro Loco di Morlupo,Morlupo,RM,,"Via Roncacci, 3C - 00067",prolocomorlupo@pec.it,,albo-regione-lazio-2026-10,240,G07063,2016
+org-proloco-rm-nazzano-241,pro_loco,Pro Loco di Nazzano,Nazzano,RM,,"Via G. Mazzini, 4 - 00060",proloconazzano@legalmail.it,,albo-regione-lazio-2026-10,241,G07063,2016
+org-proloco-rm-nemi-354,pro_loco,Pro Loco di Nemi,Nemi,RM,,"Piazza Risorgimento, 3 - 00040",proloconemi@pec.it,,albo-regione-lazio-2026-10,354,G10958,2016
+org-proloco-rm-nerola-400,pro_loco,Pro Loco di Nerola - APS,Nerola,RM,,Piazza San Sebastiano snc - 00017,proloconerola@postecert.it,,albo-regione-lazio-2026-10,400,G05364,2024
+org-proloco-rm-nettuno-242,pro_loco,Pro Loco di Forte Sangallo APS,Nettuno,RM,,Via del Baluardo 7 - 00048,prolocofortesangallo@pec.it,,albo-regione-lazio-2026-10,242,G07063,2016
+org-proloco-rm-nettuno-243,pro_loco,Pro Loco di Nettuno Lungomare Giovanni Paolo II - 00048,Nettuno,RM,,,proloconettuno@pec.it,,albo-regione-lazio-2026-10,243,G07063,2016
+org-proloco-rm-olevano-romano-244,pro_loco,Pro Loco di Olevano Romano APS,Olevano Romano,RM,,"Via Roma, 38 00035",proloco-olevanoromano@pec.it,,albo-regione-lazio-2026-10,244,G07063,2016
+org-proloco-rm-palestrina-245,pro_loco,Pro Loco di Palestrina,Palestrina,RM,,Corso Pier Luigi n.80 00036,prolocopalestrina@pec.it,,albo-regione-lazio-2026-10,245,G07063,2016
+org-proloco-rm-palestrina-246,pro_loco,Pro Loco di Carchitti Valvarino,Palestrina,RM,,"Via Piave, 1 - 00036",prolococarchitti@pec.libero.it,,albo-regione-lazio-2026-10,246,G07063,2016
+org-proloco-rm-palombara-sabina-247,pro_loco,Pro Loco di Palombara Sabina,Palombara Sabina,RM,,"Via Piave, 77 - 00018",prolocopalombarasabina@pec.it,,albo-regione-lazio-2026-10,247,G07063,2016
+org-proloco-rm-percile-248,pro_loco,Pro Loco di Percile APS,Percile,RM,,"Piazza Garibaldi, 4 -00020",prolocopercile@pec.it,,albo-regione-lazio-2026-10,248,G07063,2016
+org-proloco-rm-pisoniano-249,pro_loco,Pro Loco di Pisoniano,Pisoniano,RM,,"Via Roma, 79 00020",prolocopisoniano@pec.it,,albo-regione-lazio-2026-10,249,G07063,2016
+org-proloco-rm-pomezia-250,pro_loco,Pro Loco Città di Pomezia,Pomezia,RM,,Via Pontina Km 30 - 00071,prolococittadipomezia@pec.it,,albo-regione-lazio-2026-10,250,G07063,2016
+org-proloco-rm-ponzano-romano-252,pro_loco,Pro Loco di Ponzano Romano,Ponzano Romano,RM,,"Via Armando Casalini, 7 - 00060",prolocoponzanoromano@pec.it,,albo-regione-lazio-2026-10,252,G07063,2016
+org-proloco-rm-riano-253,pro_loco,Pro Loco di Riano,Riano,RM,,"Largo Monte Chiara,1 - 00060",proloriano@legalmail.it,,albo-regione-lazio-2026-10,253,G07063,2016
+org-proloco-rm-rignano-flaminio-254,pro_loco,Pro Loco di Rignano Flaminio APS,Rignano Flaminio,RM,,"Corso Umberto I, 51/53 - 00068",proloco.rignano@pec.it,,albo-regione-lazio-2026-10,254,G07063,2016
+org-proloco-rm-riofreddo-255,pro_loco,Pro Loco di Riofreddo,Riofreddo,RM,,"Piazza Donizetti,5 - 00020",plocoriofreddo@pec.it,,albo-regione-lazio-2026-10,255,G07063,2016
+org-proloco-rm-rocca-canterano-256,pro_loco,Pro Loco di Rocca Canterano,Rocca Canterano,RM,,Via dell'Asilo - 00020,,,albo-regione-lazio-2026-10,256,G07063,2016
+org-proloco-rm-rocca-priora-429,pro_loco,Pro Loco Colle di Fuori - APS,Rocca Priora,RM,,"Piazza Giovanni Cena, 3 - 00079",prolococolledifuori@pec.it,,albo-regione-lazio-2026-10,429,G08228,2026
+org-proloco-rm-rocca-di-cave-424,pro_loco,Pro Loco Rocca di Cave - APS,Rocca di Cave,RM,,"Via Paolo XII, 51 - 00030",prolocoroccadicave@pec.it,,albo-regione-lazio-2026-10,424,G03641,2026
+org-proloco-rm-rocca-di-papa-355,pro_loco,Pro Loco Città di Rocca di Papa,Rocca di Papa,RM,,Viale Enrico Ferri - 00040,prolocoroccadipapa@pec.it,,albo-regione-lazio-2026-10,355,G10958,2016
+org-proloco-rm-roccagiovine-362,pro_loco,Pro Loco di Roccagiovine,Roccagiovine,RM,,"Via delle Trave, 15 00020",,,albo-regione-lazio-2026-10,362,G06830,2017
+org-proloco-rm-roiate-257,pro_loco,Pro Loco di Roiate,Roiate,RM,,"Via Santa Maria, snc - 00030",proloco.roiate@pec.it,,albo-regione-lazio-2026-10,257,G07063,2016
+org-proloco-rm-roma-258,pro_loco,Pro Loco di Roma Capitale APS,Roma,RM,,"Via Giorgio Scalia, 10/B 00136",prolocoroma@pec.it,,albo-regione-lazio-2026-10,258,G07063,2016
+org-proloco-rm-roma-259,pro_loco,Pro Loco di Ostia Antica,Roma,RM,,"Via Felice Caronni, 79 - 00119",prolocoostiaantica@pec.it,,albo-regione-lazio-2026-10,259,G07063,2016
+org-proloco-rm-roma-368,pro_loco,Pro Loco di Ostia - Mare di Roma,Roma,RM,,Via Padre Massaruti 245 00125,prolocoostia@pec.it,,albo-regione-lazio-2026-10,368,G04064,2019
+org-proloco-rm-roma-392,pro_loco,Pro Loco Quarto Miglio - APS,Roma,RM,,"Via Annia Regilla, 157 - 00178",prolocoquartomiglio@pec.it,,albo-regione-lazio-2026-10,392,G13703,2023
+org-proloco-rm-roma-427,pro_loco,Pro Loco Massimina - APS,Roma,RM,,"Via Giuseppe Vanni, 53 - 00166",prolocomassiminaaps@pec.it,,albo-regione-lazio-2026-10,427,G06258,2026
+org-proloco-rm-roma-cesano-di-roma-352,pro_loco,Pro Loco di Massa Cesana,Roma - Cesano di Roma,RM,,"Via della Stazione di Cesano, 560 - 00123",prolocomassacesana@pec.it,,albo-regione-lazio-2026-10,352,G10958,2016
+org-proloco-rm-roviano-381,pro_loco,Pro Loco di Roviano,Roviano,RM,,Via di Porta Scaramuccia 6 - 00027,prolocoroviano@pec.it,,albo-regione-lazio-2026-10,381,G16065,2020
+org-proloco-rm-sacrofano-265,pro_loco,Pro Loco di Sacrofano,Sacrofano,RM,,"Piazza del Mercato, 1 00060",proloco.sacrofano@pec.it,,albo-regione-lazio-2026-10,265,G07063,2016
+org-proloco-rm-sambuci-266,pro_loco,Pro Loco di Sambuci,Sambuci,RM,,Via G. Theodoli 00020,sambuciproloco@pec.it,,albo-regione-lazio-2026-10,266,G07063,2016
+org-proloco-rm-san-cesareo-356,pro_loco,Pro Loco di San Cesareo,San Cesareo,RM,,Piazza Giulio Cesare 00030,proloco.sancesareo@pec.it,,albo-regione-lazio-2026-10,356,G10958,2016
+org-proloco-rm-san-vito-romano-269,pro_loco,"Pro Loco di San Vito Romano APS Borgo Mario Theodoli, 34 00030",San Vito Romano,RM,,,prolocosanvitoromano@pec.it,,albo-regione-lazio-2026-10,269,G07063,2016
+org-proloco-rm-sant-angelo-romano-272,pro_loco,Nuova Pro Loco Sant'Angelo Romano,Sant'Angelo Romano,RM,,"Piazza Santa Liberata, 2 - 00010",prolocosantangeloromano@pec.it,,albo-regione-lazio-2026-10,272,G07063,2016
+org-proloco-rm-sant-oreste-273,pro_loco,Pro Loco di Sant'Oreste,Sant'Oreste,RM,,"Piazza Cavalieri Caccia, 10 - 00060",prolocosantoreste@pec.it,,albo-regione-lazio-2026-10,273,G07063,2016
+org-proloco-rm-santa-marinella-270,pro_loco,Pro Loco di Santa Marinella,Santa Marinella,RM,,"Via A. Capotosti, 16 - 00058",prolocosmarinella@legalmail.it,,albo-regione-lazio-2026-10,270,G07063,2016
+org-proloco-rm-santa-marinella-271,pro_loco,Pro Loco di Santa Severa APS,Santa Marinella,RM,,"Via Monacella, 18 - 00050",proloco.santasevera@pec.it,,albo-regione-lazio-2026-10,271,G07063,2016
+org-proloco-rm-segni-401,pro_loco,Pro Loco X Segni - APS,Segni,RM,,"Via Umberto I, 99 – 00037",prolocoxsegniaps@pec.ancot.it,,albo-regione-lazio-2026-10,401,G07832,2024
+org-proloco-rm-subiaco-276,pro_loco,"Pro Loco di Subiaco Contrada Sant'Angelo, 21 - 00028",Subiaco,RM,,,prolocosubiacopec@pec.it,,albo-regione-lazio-2026-10,276,G07063,2016
+org-proloco-rm-subiaco-391,pro_loco,Pro Loco Monte Livata - Campo dell'Osso,Subiaco,RM,,"Via della Bandita, 16 - Località Monte Livata - 00028",prolocomontelivata@pec.it,,albo-regione-lazio-2026-10,391,G13242,2023
+org-proloco-rm-tivoli-410,pro_loco,Pro Loco di Tivoli,Tivoli,RM,,Via Quintilio Varo Km 1 - 00019,prolocotivoli@pec.it,,albo-regione-lazio-2026-10,410,G00438,2025
+org-proloco-rm-tolfa-380,pro_loco,Pro Loco di Tolfa,Tolfa,RM,,"Piazza V.Veneto, 12 - 00059",prolocotolfa@pec.virgilio.it,,albo-regione-lazio-2026-10,380,G10007,2020
+org-proloco-rm-vallepietra-279,pro_loco,Pro Loco di Vallepietra,Vallepietra,RM,,"Piazza Marconi, 2 - 00020",prolocovallepietra@pec.it,,albo-regione-lazio-2026-10,279,G07063,2016
+org-proloco-rm-vallinfreda-280,pro_loco,Pro Loco di Vallinfreda,Vallinfreda,RM,,"Piazza del Mercato, 24 - 00020",prolocovallinfreda@pec.it,,albo-regione-lazio-2026-10,280,G07063,2016
+org-proloco-rm-valmontone-281,pro_loco,Pro Loco di Valmontone APS,Valmontone,RM,,"Piazza Umberto Pilozzi, snc - 00038",mail@pec.prolocovalmontone.it,,albo-regione-lazio-2026-10,281,G07063,2016
+org-proloco-rm-velletri-282,pro_loco,"Pro Loco Velitrae Vicolo Viola, 7 - 00049",Velletri,RM,,,prolocovelitrae@pec.it,,albo-regione-lazio-2026-10,282,G07063,2016
+org-proloco-rm-vivaro-romano-284,pro_loco,Pro Loco di Vivaro Romano,Vivaro Romano,RM,,Piazza delle Peschiere - 00020,prolocovivaroromano@pec.it,,albo-regione-lazio-2026-10,284,G07063,2016
+org-proloco-rm-zagarolo-285,pro_loco,Pro Loco di Zagarolo APS,Zagarolo,RM,,"Piazza Indipendenza, 6 - 00039",proloco@pec.prolocozagarolo.it,,albo-regione-lazio-2026-10,285,G07063,2016
+org-proloco-vt-acquapendente-286,pro_loco,Pro Loco di Acquapendente,Acquapendente,VT,IT-VT,"Via Rugarella, 10 - 01021",prolocoacquapendente@pec.it,,albo-regione-lazio-2026-10,286,G07063,2016
+org-proloco-vt-acquapendente-338,pro_loco,Pro Loco di Trevinano,Acquapendente,VT,IT-VT,"Via Porta San Lorenzo, 31/A - 01021",prolocotrevinano@pec.it,,albo-regione-lazio-2026-10,338,G07063,2016
+org-proloco-vt-bagnoregio-289,pro_loco,Pro Loco di Bagnoregio,Bagnoregio,VT,IT-VT,"Largo Donatori di Sangue, 12 - 01022",prolocobagnoregio@pec.it,,albo-regione-lazio-2026-10,289,G07063,2016
+org-proloco-vt-bassano-romano-292,pro_loco,Pro Loco di Bassano Romano,Bassano Romano,VT,IT-VT,"Via S. Gratiliano, 22 - 01030",prolocobassanoromano@pec.it,,albo-regione-lazio-2026-10,292,G07063,2016
+org-proloco-vt-blera-293,pro_loco,Pro Loco di Blera,Blera,VT,IT-VT,"Via Roma, 17 - 01010",prolocodiblera@pec.it,,albo-regione-lazio-2026-10,293,G07063,2016
+org-proloco-vt-bolsena-294,pro_loco,Pro Loco di Bolsena,Bolsena,VT,IT-VT,"Piazza Matteotti, 9 - 01023",associazioneprolocobolsena@pec.it,,albo-regione-lazio-2026-10,294,G07063,2016
+org-proloco-vt-bomarzo-295,pro_loco,Pro Loco di Bomarzo,Bomarzo,VT,IT-VT,"Corso Meonia, 7 - 01020",2373276@arubapec.it,,albo-regione-lazio-2026-10,295,G07063,2016
+org-proloco-vt-canepina-373,pro_loco,Pro Loco di Canepina,Canepina,VT,IT-VT,Piazza Garibaldi snc 01030,prolococanepina@pec.it,,albo-regione-lazio-2026-10,373,G10811,2019
+org-proloco-vt-canino-296,pro_loco,Pro Loco di Canino,Canino,VT,IT-VT,"Via Roma, 2 - 01011",,,albo-regione-lazio-2026-10,296,G07063,2016
+org-proloco-vt-caprarola-298,pro_loco,Pro Loco di Caprarola APS,Caprarola,VT,IT-VT,"Via Filippo Nicolai, 2 - 01012",prolococaprarola@pec.it,,albo-regione-lazio-2026-10,298,G07063,2016
+org-proloco-vt-carbognano-425,pro_loco,Pro Loco Giulia Farnese Carbognano - APS,Carbognano,VT,IT-VT,Piazza del Comune n. 1 – 01030,prolocogiuliafarnese@pec.it,,albo-regione-lazio-2026-10,425,G05889,2026
+org-proloco-vt-castel-sant-elia-299,pro_loco,Pro Loco di Castel Sant'Elia,Castel Sant'Elia,VT,IT-VT,"Via Umberto I, 41 - 01030",prolococastelsantelia@pec.it,,albo-regione-lazio-2026-10,299,G07063,2016
+org-proloco-vt-castiglione-in-teverina-300,pro_loco,Pro Loco di Castiglione in Teverina,Castiglione in Teverina,VT,IT-VT,"Piazza Maggiore, 2 - 01024",,,albo-regione-lazio-2026-10,300,G07063,2016
+org-proloco-vt-celleno-301,pro_loco,Pro Loco di Celleno,Celleno,VT,IT-VT,"Piazza della Repubblica, 8 - 01020",,,albo-regione-lazio-2026-10,301,G07063,2016
+org-proloco-vt-cellere-412,pro_loco,Pro Loco Cellere APS,Cellere,VT,IT-VT,"Via Cavour, 12 – 01010",prolococellere@pec.it,,albo-regione-lazio-2026-10,412,G01788,2025
+org-proloco-vt-civita-castellana-303,pro_loco,Pro Loco di Civita Castellana,Civita Castellana,VT,IT-VT,"Via Ferretti, 141 - 01033",prolococivitacastellana@pec.it,,albo-regione-lazio-2026-10,303,G07063,2016
+org-proloco-vt-civitella-d-agliano-304,pro_loco,Pro Loco di Civitella D'Agliano,Civitella D'Agliano,VT,IT-VT,"Piazza Cardinale Dolci, 19 - 01020",civitellapro@pec.libero.it,,albo-regione-lazio-2026-10,304,G07063,2016
+org-proloco-vt-corchiano-305,pro_loco,"Pro Loco di Corchiano Vicolo Ridolfi, 2 - 01030",Corchiano,VT,IT-VT,,prolococorchiano@pec.it,,albo-regione-lazio-2026-10,305,G07063,2016
+org-proloco-vt-fabrica-di-roma-306,pro_loco,Pro Loco di Fabrica di Roma,Fabrica di Roma,VT,IT-VT,"Piazza Duomo, 30 - 01034",prolocofabricadiroma@pec.it,,albo-regione-lazio-2026-10,306,G07063,2016
+org-proloco-vt-faleria-406,pro_loco,Pro Loco di Faleria APS,Faleria,VT,IT-VT,"Via della Cava di Sant’Antonio, snc – 01030",prolocofaleria@pec.it,,albo-regione-lazio-2026-10,406,G17319,2024
+org-proloco-vt-farnese-307,pro_loco,Pro Loco di Farnese,Farnese,VT,IT-VT,"Piazza Umberto I, 420 - 01010",,,albo-regione-lazio-2026-10,307,G07063,2016
+org-proloco-vt-gallese-308,pro_loco,Pro Loco di Gallese,Gallese,VT,IT-VT,"Via L. Filippi, 1 - 01035",proloco.gallese@pec.it,,albo-regione-lazio-2026-10,308,G07063,2016
+org-proloco-vt-gradoli-309,pro_loco,Pro Loco di Gradoli,Gradoli,VT,IT-VT,"Piazza V. Emanuele, 28 - 01010",prolocogradoli@pec.it,,albo-regione-lazio-2026-10,309,G07063,2016
+org-proloco-vt-graffignano-332,pro_loco,Pro Loco di Sipicciano APS,Graffignano,VT,IT-VT,Piazza Umberto I - 01020 Graffignano (VT),proloco.sipicciano.vt@legalmail.it,,albo-regione-lazio-2026-10,332,G07063,2016
+org-proloco-vt-graffignano-430,pro_loco,Pro Loco Graffignano - APS,Graffignano,VT,IT-VT,"Piazza del Comune, 1 - 01020",prolocograffignano@pec.it,,albo-regione-lazio-2026-10,430,G10620,2026
+org-proloco-vt-grotte-santo-stefano-312,pro_loco,Pro Loco di Santo Stefano,Grotte Santo Stefano,VT,IT-VT,"Via Morgantini, 23 - 01026",proloco.santostefano@pec.it,,albo-regione-lazio-2026-10,312,G07063,2016
+org-proloco-vt-grotte-di-castro-311,pro_loco,Pro Loco di Grotte di Castro,Grotte di Castro,VT,IT-VT,"Via Roma, snc - 01025",prolocogdcaps@pec.it,,albo-regione-lazio-2026-10,311,G07063,2016
+org-proloco-vt-ischia-di-castro-313,pro_loco,Pro Loco di Ischia di Castro,Ischia di Castro,VT,IT-VT,"Via San Rocco, 2 - 01010",associazioneproischia@pec.it,,albo-regione-lazio-2026-10,313,G07063,2016
+org-proloco-vt-latera-376,pro_loco,Gruppo Pro Loco Latera - Franco Dinarelli,Latera,VT,IT-VT,Via Roma snc - 01010,prolocolatera@pec.it,,albo-regione-lazio-2026-10,376,G16281,2019
+org-proloco-vt-lubriano-426,pro_loco,Pro Loco Lubriano - APS,Lubriano,VT,IT-VT,"Via Nazionale, 23 – 01020",prolocolubrianoaps@pec.it,,albo-regione-lazio-2026-10,426,G06179,2026
+org-proloco-vt-marta-316,pro_loco,Pro Loco di Marta,Marta,VT,IT-VT,Largo Bracaletti snc - 01010,prolocomartavt@pec.it,,albo-regione-lazio-2026-10,316,G07063,2016
+org-proloco-vt-montaldo-di-castro-433,pro_loco,Proloco Pescia Romana - APS,Montaldo di Castro,VT,IT-VT,"Via dei Pini, 34 – 01014",direzione@pec.prolocopesciaromana.it,,albo-regione-lazio-2026-10,433,G12515,2026
+org-proloco-vt-montalto-di-castro-387,pro_loco,"Pro Loco di Montalto di Castro - Pescia Romana Strada delle Vigne, 2 - 01014",Montalto di Castro,VT,IT-VT,,proloco.montaltopescia@legalmail.it,,albo-regione-lazio-2026-10,387,G11991,2023
+org-proloco-vt-monte-romano-390,pro_loco,Pro Loco di Monte Romano - APS,Monte Romano,VT,IT-VT,"Via Vittorio Emanuele, 44 - 01010",prolocomonteromanoaps@pec.it,,albo-regione-lazio-2026-10,390,G13242,2023
+org-proloco-vt-montefiascone-318,pro_loco,Pro Loco di Montefiascone,Montefiascone,VT,IT-VT,Piazza Vittorio Emanuele snc - 01027,prolocomontefiascone@pec.it,,albo-regione-lazio-2026-10,318,G07063,2016
+org-proloco-vt-monterosi-319,pro_loco,Pro Loco di Monterosi,Monterosi,VT,IT-VT,"Via Urbano del Drago, 37 (Comune) - 01030",prolocomonterosi@pec.it,,albo-regione-lazio-2026-10,319,G07063,2016
+org-proloco-vt-nepi-320,pro_loco,Pro Loco di Nepi,Nepi,VT,IT-VT,"Via G. Matteotti, 57 - 01036",proloconepi@pec.it,,albo-regione-lazio-2026-10,320,G07063,2016
+org-proloco-vt-onano-321,pro_loco,Pro Loco Onanese,Onano,VT,IT-VT,Piazza Pio XII - 01021,prolocoonanese@pec.it,,albo-regione-lazio-2026-10,321,G07063,2016
+org-proloco-vt-oriolo-romano-322,pro_loco,Pro Loco di Oriolo Romano,Oriolo Romano,VT,IT-VT,Via Claudia snc - 01010,prolocooriolo@pec.it,,albo-regione-lazio-2026-10,322,G07063,2016
+org-proloco-vt-orte-323,pro_loco,Pro Loco di Orte,Orte,VT,IT-VT,"Piazza della Libertà, 24 - 01028",prolocoorte@legal.email.it,,albo-regione-lazio-2026-10,323,G07063,2016
+org-proloco-vt-piansano-325,pro_loco,Pro Loco di Piansano,Piansano,VT,IT-VT,"Piazza Indipendenza, 17 - 01010",,,albo-regione-lazio-2026-10,325,G07063,2016
+org-proloco-vt-proceno-326,pro_loco,Pro Loco di Proceno,Proceno,VT,IT-VT,"Piazza della Libertà, 1 - 01020",prolocoproceno@pec.it,,albo-regione-lazio-2026-10,326,G07063,2016
+org-proloco-vt-ronciglione-328,pro_loco,Pro Loco di Ronciglione APS,Ronciglione,VT,IT-VT,"Corso Umberto I, 20 - 01037",prolocoronciglione@pec.it,,albo-regione-lazio-2026-10,328,G07063,2016
+org-proloco-vt-san-lorenzo-nuovo-329,pro_loco,Pro Loco di San Lorenzo Nuovo,San Lorenzo Nuovo,VT,IT-VT,Via Belvedere 8 - 01020,prolocosanlorenzonuovo@pec.it,,albo-regione-lazio-2026-10,329,G07063,2016
+org-proloco-vt-soriano-nel-cimino-333,pro_loco,Pro Loco di Soriano nel Cimino,Soriano nel Cimino,VT,IT-VT,"Via della Rocca, 5/7- 01038",proloco.soriano@legalmail.it,,albo-regione-lazio-2026-10,333,G07063,2016
+org-proloco-vt-sutri-334,pro_loco,Pro Loco di Sutri,Sutri,VT,IT-VT,"Piazza del Comune, 31 - 01015",prolocosutri@legalmail.it,,albo-regione-lazio-2026-10,334,G07063,2016
+org-proloco-vt-tarquinia-335,pro_loco,Pro Loco di Tarquinia,Tarquinia,VT,IT-VT,"Via Garibaldi, 19 - 01016",prolocotarquinia@pec.it,,albo-regione-lazio-2026-10,335,G07063,2016
+org-proloco-vt-tessennano-336,pro_loco,Pro Loco di Tessennano,Tessennano,VT,IT-VT,"Via Cavour, 61 - 01010",,,albo-regione-lazio-2026-10,336,G07063,2016
+org-proloco-vt-tuscania-431,pro_loco,Pro Loco Città di Tuscania - APS,Tuscania,VT,IT-VT,"Via Marconi, 13 – 01017",prolococittadituscania@pec.it,,albo-regione-lazio-2026-10,431,G12094,2026
+org-proloco-vt-valentano-340,pro_loco,Pro Loco di Valentano,Valentano,VT,IT-VT,"Piazza Cavour, 1 - 01018",prolocovalentano@pec.it,,albo-regione-lazio-2026-10,340,G07063,2016
+org-proloco-vt-vallerano-341,pro_loco,Pro Loco di Vallerano,Vallerano,VT,IT-VT,"Via Torrione, 3 - 01030",prolocovallerano@pec.it,,albo-regione-lazio-2026-10,341,G07063,2016
+org-proloco-vt-vejano-342,pro_loco,Pro Loco di Vejano,Vejano,VT,IT-VT,Piazza Armando Diaz - 01010,,,albo-regione-lazio-2026-10,342,G07063,2016
+org-proloco-vt-vetralla-343,pro_loco,Pro Loco di Vetralla APS,Vetralla,VT,IT-VT,Via Cassia Sutrina s.n.c. - 01019,prolocovetralla@pec.it,,albo-regione-lazio-2026-10,343,G07063,2016
+org-proloco-vt-vignanello-344,pro_loco,Pro Loco di Vignanello,Vignanello,VT,IT-VT,"Via della Stazione, 22 - 01039",prolocovignanello@pec.it,,albo-regione-lazio-2026-10,344,G07063,2016
+org-proloco-vt-viterbo-288,pro_loco,Pro Loco di Bagnaia,Viterbo,VT,IT-VT,"Piazza XX Settembre, 3 - 01031",prolocobagnaia@pecimprese.it,,albo-regione-lazio-2026-10,288,G07063,2016
+org-proloco-vt-viterbo-327,pro_loco,Pro Loco di Roccalvecce,Viterbo,VT,IT-VT,"Piazza Umberto I, 12 - 01020",prolocoroccalvecce@pec.it,,albo-regione-lazio-2026-10,327,G07063,2016
+org-proloco-vt-viterbo-330,pro_loco,Pro Loco di San Martino al Cimino,Viterbo,VT,IT-VT,Piazza Mariano Buriatti 1/A 01100,sanmartinoproloco@pec.it,,albo-regione-lazio-2026-10,330,G07063,2016
+org-proloco-vt-viterbo-346,pro_loco,Pro Loco di Viterbo,Viterbo,VT,IT-VT,Via San Pietro 101 - 01100,prolocoviterbo@pec.it,,albo-regione-lazio-2026-10,346,G07063,2016
+org-proloco-vt-vitorchiano-422,pro_loco,Pro Loco di Vitorchiano - ETS,Vitorchiano,VT,IT-VT,Piazza Roma n. 18 - 01030,prolocovitorchiano@pec.it,,albo-regione-lazio-2026-10,422,G17196,2025
