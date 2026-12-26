@@ -51,14 +51,17 @@ Orientamento: Viterbo (pilota) → provincia completa → regione → nazionale 
 
 ## Fase 3 — Monetizzazione test
 
-**Obiettivo:** Validare processo «Evento in evidenza» / «Promosso».
+**Obiettivo:** Validare processo «Evento in evidenza» / «Promosso» (Livello 1 in [strategia/MONETIZZAZIONE.md](../strategia/MONETIZZAZIONE.md)).
 
-- [ ] Modello campagne promozionali
-- [ ] Etichetta UI obbligatoria
+- [ ] Modello campagne promozionali (scadenza 7–14 gg, cap slot elenco)
+- [ ] Etichetta UI obbligatoria «Promosso» (senza ridurre area mappa)
 - [ ] Flusso attivazione manuale (P.IVA)
-- [ ] Metriche base (visualizzazioni, click)
+- [ ] Metriche base (visualizzazioni scheda, click Guidami)
+- [ ] Vetrina Livello 0 (Fase 5 **A**) in corso o completata prima del primo incasso
 
 **Criterio uscita:** Almeno 1 campagna test completata end-to-end.
+
+**Nota:** La roadmap prodotto per fasi A–D e livelli commerciali è in [ROADMAP.md](../ROADMAP.md) Fase 5 e in MONETIZZAZIONE.md §3.
 
 ---
 

@@ -3,7 +3,7 @@
 Documento di riferimento per **come** Project Atlas cresce in volume senza perdere il vantaggio qualitativo attuale.  
 **Obiettivo:** non la perfezione assoluta, ma **essere chiaramente migliori** dei portali e delle mappe generiche sulla provincia (e, in espansione, su territori analoghi).
 
-Vedi anche: [ROADMAP.md](../ROADMAP.md), [RACCOLTA.md](../operativo/RACCOLTA.md), [WORKFLOW_SCOPERTA_MANUALE.md](../operativo/WORKFLOW_SCOPERTA_MANUALE.md), [REGISTRO_DECISIONI.md](../decisioni/REGISTRO_DECISIONI.md).
+Vedi anche: [ROADMAP.md](../ROADMAP.md), [MONETIZZAZIONE.md](./MONETIZZAZIONE.md), [RACCOLTA.md](../operativo/RACCOLTA.md), [WORKFLOW_SCOPERTA_MANUALE.md](../operativo/WORKFLOW_SCOPERTA_MANUALE.md), [REGISTRO_DECISIONI.md](../decisioni/REGISTRO_DECISIONI.md).
 
 ---
 
@@ -111,7 +111,26 @@ Stesso schema:
 
 ---
 
-## 8. Checklist operativa (non in chat)
+## 8. Vetrina organizzatori (edizioni precedenti + media)
+
+**Obiettivo:** chi naviga capisce *cosa propone* l’organizzatore (sagra, associazione, attività), non solo la singola data.
+
+**Offerta e prezzi:** [MONETIZZAZIONE.md](./MONETIZZAZIONE.md) — livelli 0–3, regole UI, prerequisiti moneta.
+
+**Prerequisito prodotto:** la mappa ha già **segnalazione / inserimento pubblico**; il go-to-market è **portare dati** (outreach Pro Loco, associazioni, piccole attività), non rifare il modulo.
+
+| Fase | Cosa | Costo infra | Moneta (livello) |
+|------|------|-------------|------------------|
+| A | Scheda + link organizzatore; archivio eventi passati (stesso soggetto, DB + UI) | Trascurabile | 0 — gratis |
+| B | Gallery **foto** edizioni precedenti (limite N, compressione) | Basso | Prep 2 (3 locandine gratis) |
+| C | **Video brevi** (max 2 clip, ≤30 s, peso severo) | Medio — dopo pilota VT | Partner / pacchetto |
+| D | Evidenza a pagamento (elenco, pin; **no** riduzione mappa mobile) | Revenue dopo diffusione | 1 promosso; 3 slot territorio |
+
+**Linee guida costi:** niente CDN obbligatorio in Fase B; niente video illimitato; profilo legato a soggetti verificati; moderazione umana su upload.
+
+---
+
+## 9. Checklist operativa (non in chat)
 
 - [ ] `npm run collect` / Actions schedulata per fonti AUTO
 - [ ] Scoperta a intervalli regolari per buchi noti
@@ -122,4 +141,4 @@ Stesso schema:
 
 ---
 
-*Ultimo aggiornamento strategico: luglio 2026 — allineato a pilota Viterbo e release app v1.4.x.*
+*Ultimo aggiornamento strategico: dicembre 2026 — pilota Viterbo, motore ibrido, vetrina e monetizzazione (MONETIZZAZIONE.md).*

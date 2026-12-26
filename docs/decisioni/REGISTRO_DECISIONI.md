@@ -177,3 +177,23 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Le risposte LLM non sono affidabili abbastanza per pubblicazione automatica; la copertura di ChatGPT si replica meglio con **search** sullo stesso web, mantenendo qualità Atlas su fetch e geocoding.
 
 **Conseguenze:** `docs/strategia/MOTORE_RICERCA_IBRIDO.md`; comando `npm run radar:search`; secret opzionale `PERPLEXITY_API_KEY` in GitHub Actions; benchmark recall/precision su gold set VT prima di scala.
+
+---
+
+## 2026-12-19 — Vetrina organizzatori (edizioni precedenti, foto/video)
+
+**Decisione:** Inserire nel percorso di sviluppo la **vetrina per inserzionista** (eventi passati + attività del soggetto; poi foto e brevi video) **solo con vincoli di costo** (limiti su numero, peso e durata; fasi A→D). Outreach verso il modulo pubblico esistente; monetizzazione **dopo** diffusione, documentata in MONETIZZAZIONE.md.
+
+**Motivazione:** Aiuta l’utente a capire l’offerta e differenzia Atlas; non deve compromettere budget pilota.
+
+**Conseguenze:** `POSIZIONAMENTO_E_AUTOMAZIONE.md` §8; `ROADMAP.md` Fase 5.
+
+---
+
+## 2026-12-26 — Documento unico monetizzazione e vetrina
+
+**Decisione:** Raggruppare offerta commerciale e vetrina in **`docs/strategia/MONETIZZAZIONE.md`**: Livello 0 gratis (pin, link, storico, 3 locandine); Livello 1 «Evento promosso» (allinea decisione 2026-07-13); Livelli 2–3 arricchimento scheda e slot territorio dopo traffico. **Solo documentazione** fino a metriche pilota VT; nessun modulo pagamenti in codice in questa fase.
+
+**Motivazione:** Evitare roadmap duplicate e chiarire regole UI (no riduzione mappa su mobile).
+
+**Conseguenze:** §8 POSIZIONAMENTO e Fase 5 ROADMAP puntano a MONETIZZAZIONE.md; Fase 3 in `docs/roadmap/ROADMAP.md` allineata al Livello 1; implementazione tecnica su decisione esplicita post-pilota.
