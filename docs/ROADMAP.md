@@ -35,8 +35,16 @@
 - [ ] Dashboard analytics per organizzatori
 - [ ] API pubblica read-only per partner
 
-## Fase 5 — Accesso e monetizzazione (opzionale)
+## Fase 5 — Organizzatori, vetrina e monetizzazione
 
-- [ ] Modulo biglietti / prenotazioni
-- [ ] Profili organizzatori verificati
-- [ ] Eventi in evidenza sponsorizzati
+**Riferimento unico:** [strategia/MONETIZZAZIONE.md](./strategia/MONETIZZAZIONE.md). Costi infra: [POSIZIONAMENTO_E_AUTOMAZIONE.md](./strategia/POSIZIONAMENTO_E_AUTOMAZIONE.md) §8.
+
+- [ ] **A** — Profilo organizzatore + eventi passati/futuri (Livello 0)
+- [ ] **B** — Upload foto; 3 locandine gratis, oltre → Livello 2
+- [ ] **C** — Video brevi opzionali (cap rigido; pacchetto Partner)
+- [ ] Outreach (Pro Loco, associazioni, attività) verso modulo pubblico esistente
+- [ ] **D** — UI «Promosso» + evento in evidenza (Livello 1; dopo metriche pilota VT)
+- [ ] Slot territorio statici (Livello 3)
+- [ ] Modulo biglietti / prenotazioni (opzionale, più tardi)
+
+**Codice pagamenti:** solo dopo [roadmap/ROADMAP.md](./roadmap/ROADMAP.md) Fase 3 e prima campagna manuale.
