@@ -35,22 +35,34 @@ def transliterate_ascii(text: str) -> str:
 
 EMAIL_IN_RECORD_RE = re.compile(
     r"[a-zA-Z0-9][a-zA-Z0-9._%+-]*@"
-    r"(?:[a-zA-Z0-9-]+\.)*(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it)",
+    r"(?:[a-zA-Z0-9-]+\.)*(?:pec\.it|legalmail\.it|messaggipec\.it|arubapec\.it|pcert\.it)",
     re.I,
 )
 
 
 def clean_local_part(local: str) -> str:
     local = transliterate_ascii(local).lower().strip()
-    local = re.sub(r"^\d{5}", "", local)
-    local = re.sub(r"^[\d\s]+", "", local)
-    m = re.search(
-        r"((?:proloco|info|posta|mail|segreteria|direzione|postmaster|pl)[a-z0-9._%+-]*)$",
-        local,
-    )
-    if m:
-        return m.group(1)
+    # CAP (5 cifre) incollato una sola volta — non troncare PEC numeriche corte (es. 2373276@arubapec.it)
+    if len(local) > 5 and local[:5].isdigit():
+        rest = local[5:]
+        if rest and rest[0].isalpha():
+            local = rest
+        elif rest and rest[0].isdigit() and len(local) >= 11:
+            local = rest
     return local
+
+
+def merge_record_tail_for_email(rest: str, email_frag: str) -> str:
+    if not email_frag:
+        return rest
+    if email_frag.lower() in transliterate_ascii(rest).lower():
+        return rest
+    rest = rest.rstrip()
+    # PDF spezza spesso la local-part: riunisci senza spazio (es. prolocosan + cosmaedamiano@...)
+    tail = transliterate_ascii(rest)
+    if "@" in email_frag and tail and re.search(r"[a-zA-Z0-9]$", tail):
+        return rest + email_frag
+    return f"{rest} {email_frag}".strip()
 
 
 def normalize_email(email: str) -> str:
@@ -79,7 +91,7 @@ def extract_email_from_record(record_text: str) -> str:
         )
     if not matches:
         return ""
-    for cand in reversed(matches):
+    for cand in sorted(set(matches), key=len, reverse=True):
         normalized = normalize_email(cand)
         if normalized:
             return normalized
@@ -140,9 +152,7 @@ def parse_pdf(path: Path) -> list[dict]:
 
         # Email solo nel testo di questo record (evita contatti del record precedente)
         email_frag = (m_end.group("email") or "").strip()
-        record_tail = rest
-        if email_frag and email_frag.lower() not in record_tail.lower():
-            record_tail = f"{record_tail} {email_frag}" if record_tail else email_frag
+        record_tail = merge_record_tail_for_email(rest, email_frag)
         email = extract_email_from_record(record_tail)
 
         province_code = pm.group(1).upper()
