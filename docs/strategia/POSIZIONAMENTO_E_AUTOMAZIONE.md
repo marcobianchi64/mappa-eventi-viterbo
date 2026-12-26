@@ -111,7 +111,28 @@ Stesso schema:
 
 ---
 
-## 8. Checklist operativa (non in chat)
+## 8. Vetrina organizzatori (edizioni precedenti + media)
+
+**Obiettivo:** chi naviga capisce *cosa propone* l’organizzatore (sagra, associazione, attività), non solo la singola data.
+
+**Prerequisito prodotto:** la mappa ha già **segnalazione / inserimento pubblico**; il go-to-market è **portare dati** (outreach Pro Loco, associazioni, piccole attività), non rifare il modulo.
+
+**Percorso (se i costi restano contenuti):**
+
+| Fase | Cosa | Costo |
+|------|------|--------|
+| A | Scheda evento + link organizzatore; archivio eventi passati dello stesso soggetto (solo DB + UI) | Trascurabile |
+| B | Gallery **foto** edizioni precedenti (limite N immagini, compressione) | Basso (hosting esistente / app storage) |
+| C | **Video brevi** (es. max 2 clip, ≤30 s, peso massimo severo) | Medio — solo dopo pilota VT e limiti chiari |
+| D | Evidenza a pagamento (banner / gallery in primo piano) | Revenue — dopo diffusione |
+
+**Linee guida costi:** niente CDN obbligatorio in Fase B; niente video illimitato; profilo organizzatore legato a entità già verificate; moderazione umana su upload.
+
+**Scala:** stesso modello per provincia; outreach automatico **a lotti** (email personalizzata), non spam.
+
+---
+
+## 9. Checklist operativa (non in chat)
 
 - [ ] `npm run collect` / Actions schedulata per fonti AUTO
 - [ ] Scoperta a intervalli regolari per buchi noti
@@ -122,4 +143,4 @@ Stesso schema:
 
 ---
 
-*Ultimo aggiornamento strategico: luglio 2026 — allineato a pilota Viterbo e release app v1.4.x.*
+*Ultimo aggiornamento strategico: dicembre 2026 — pilota Viterbo, motore ibrido, vetrina organizzatori.*

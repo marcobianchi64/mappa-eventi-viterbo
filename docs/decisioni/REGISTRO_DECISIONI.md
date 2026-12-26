@@ -177,3 +177,13 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Le risposte LLM non sono affidabili abbastanza per pubblicazione automatica; la copertura di ChatGPT si replica meglio con **search** sullo stesso web, mantenendo qualità Atlas su fetch e geocoding.
 
 **Conseguenze:** `docs/strategia/MOTORE_RICERCA_IBRIDO.md`; comando `npm run radar:search`; secret opzionale `PERPLEXITY_API_KEY` in GitHub Actions; benchmark recall/precision su gold set VT prima di scala.
+
+---
+
+## 2026-12-19 — Vetrina organizzatori (edizioni precedenti, foto/video)
+
+**Decisione:** Inserire nel percorso di sviluppo la **vetrina per inserzionista** (eventi passati + attività del soggetto; poi foto e brevi video di edizioni precedenti) **solo con vincoli di costo** (limiti su numero, peso e durata; fasi A→D). Acquisizione dati via **outreach** verso il modulo pubblico già presente; monetizzazione banner/gallery evidenza **dopo** diffusione.
+
+**Motivazione:** Aiuta l’utente a capire l’offerta e differenzia Atlas; non deve compromettere budget pilota né sostituire il motore di raccolta.
+
+**Conseguenze:** `POSIZIONAMENTO_E_AUTOMAZIONE.md` §8; `ROADMAP.md` Fase 5 aggiornata; implementazione dopo stabilizzazione copertura VT e solo se storage resta sostenibile.
