@@ -59,6 +59,7 @@ import {
 import {
   bindOrganizersPanel,
   DEFAULT_ORGANIZER_FILTERS,
+  normalizeOrganizerFilters,
   renderOrganizersPanelHtml,
   type OrganizerFilters,
 } from "./organizers/organizers-panel.js";
@@ -83,6 +84,7 @@ export class AdminApp {
   private mapEvents: AtlasEvent[] = [];
   private registryFilters: RegistryFilters = { ...DEFAULT_REGISTRY_FILTERS };
   private organizerFilters: OrganizerFilters = { ...DEFAULT_ORGANIZER_FILTERS };
+  private organizersLoadGen = 0;
   private pendingMapEventId: string | null = null;
 
   start(): void {
@@ -503,10 +505,13 @@ export class AdminApp {
   }
 
   private async renderOrganizers(panel: HTMLElement): Promise<void> {
+    const loadGen = ++this.organizersLoadGen;
     try {
       const organizers = await fetchOrganizersAdmin();
+      if (loadGen !== this.organizersLoadGen || this.tab !== "organizers") return;
       this.mountOrganizersPanel(panel, organizers);
     } catch (error) {
+      if (loadGen !== this.organizersLoadGen || this.tab !== "organizers") return;
       const message = (error as Error).message;
       panel.innerHTML = `
         <h2>Organizzatori — outreach</h2>
@@ -519,11 +524,17 @@ export class AdminApp {
   }
 
   private mountOrganizersPanel(panel: HTMLElement, organizers: Awaited<ReturnType<typeof fetchOrganizersAdmin>>): void {
+    if (this.tab !== "organizers") return;
+    this.organizerFilters = normalizeOrganizerFilters(organizers, this.organizerFilters);
     panel.innerHTML = renderOrganizersPanelHtml(organizers, this.organizerFilters);
-    bindOrganizersPanel(panel, organizers, this.organizerFilters, (filters) => {
-      this.organizerFilters = filters;
-      this.mountOrganizersPanel(panel, organizers);
-    });
+    bindOrganizersPanel(
+      panel,
+      organizers,
+      () => this.organizerFilters,
+      (filters) => {
+        this.organizerFilters = filters;
+      },
+    );
   }
 
   private async renderPlaces(panel: HTMLElement): Promise<void> {

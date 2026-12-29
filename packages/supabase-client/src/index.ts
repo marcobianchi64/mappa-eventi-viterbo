@@ -534,6 +534,7 @@ export async function fetchOrganizersAdmin(): Promise<AtlasOrganizer[]> {
       .order("province_code", { ascending: true })
       .order("municipality", { ascending: true })
       .order("name", { ascending: true })
+      .order("id", { ascending: true })
       .range(offset, offset + pageSize - 1);
 
     if (error) throw new Error(error.message);
@@ -551,8 +552,15 @@ export async function updateOrganizerOutreachStatus(
   status: OrganizerOutreachStatus,
 ): Promise<void> {
   const supabase = getSupabaseClient();
-  const { error } = await supabase.from("organizers").update({ outreach_status: status }).eq("id", id);
+  const { data, error } = await supabase
+    .from("organizers")
+    .update({ outreach_status: status })
+    .eq("id", id)
+    .select("id");
   if (error) throw new Error(error.message);
+  if (!data?.length) {
+    throw new Error("Aggiornamento non applicato. Verifica di essere loggato nel Control Center.");
+  }
 }
 
 export async function fetchExperiencesAdmin(): Promise<AtlasExperience[]> {
