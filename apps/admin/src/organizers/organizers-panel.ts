@@ -85,10 +85,14 @@ function renderStatsHtml(all: AtlasOrganizer[], filters: OrganizerFilters): stri
   `;
 }
 
-function renderListHtml(all: AtlasOrganizer[], filters: OrganizerFilters): string {
+function renderListHtml(
+  all: AtlasOrganizer[],
+  filters: OrganizerFilters,
+  pendingIds?: ReadonlySet<string>,
+): string {
   const filtered = filterOrganizers(all, filters);
   if (!filtered.length) return `<p class="small">Nessun risultato con i filtri attuali.</p>`;
-  return filtered.map((row) => renderOrganizerRow(row)).join("");
+  return filtered.map((row) => renderOrganizerRow(row, pendingIds?.has(row.id) ?? false)).join("");
 }
 
 export function renderOrganizersPanelHtml(
@@ -137,16 +141,25 @@ export function renderOrganizersPanelHtml(
   `;
 }
 
+function isBindingActive(panel: HTMLElement, bindGen: number): boolean {
+  return panel.dataset.organizersBindGen === String(bindGen);
+}
+
 export function patchOrganizersView(
   panel: HTMLElement,
   all: AtlasOrganizer[],
-  filters: OrganizerFilters,
+  getFilters: () => OrganizerFilters,
+  bindGen: number,
+  pendingIds: ReadonlySet<string>,
+  bindOutreach: (panel: HTMLElement) => void,
 ): void {
+  if (!isBindingActive(panel, bindGen)) return;
+  const filters = getFilters();
   const stats = panel.querySelector("[data-organizers-stats]");
   if (stats) stats.innerHTML = renderStatsHtml(all, filters);
   const list = panel.querySelector("[data-organizers-list]");
-  if (list) list.innerHTML = renderListHtml(all, filters);
-  bindOrganizerOutreachActions(panel, all, () => patchOrganizersView(panel, all, filters));
+  if (list) list.innerHTML = renderListHtml(all, filters, pendingIds);
+  bindOutreach(panel);
 }
 
 function syncProvinceSelect(panel: HTMLElement, all: AtlasOrganizer[], filters: OrganizerFilters): void {
@@ -162,7 +175,7 @@ function syncProvinceSelect(panel: HTMLElement, all: AtlasOrganizer[], filters: 
   select.value = value;
 }
 
-function renderOrganizerRow(row: AtlasOrganizer): string {
+function renderOrganizerRow(row: AtlasOrganizer, saving = false): string {
   const emailCell = row.email
     ? `<a href="mailto:${escapeHtml(row.email)}">${escapeHtml(row.email)}</a>`
     : `<span class="small">—</span>`;
@@ -178,7 +191,7 @@ function renderOrganizerRow(row: AtlasOrganizer): string {
         <small>${emailCell} ${siteCell}</small>
       </div>
       <label>Outreach
-        <select data-organizer-outreach data-organizer-id="${escapeHtml(row.id)}">
+        <select data-organizer-outreach data-organizer-id="${escapeHtml(row.id)}"${saving ? " disabled" : ""}>
           ${OUTREACH_ORDER.map(
             (status) =>
               `<option value="${status}"${row.outreach_status === status ? " selected" : ""}>${OUTREACH_LABELS[status]}</option>`,
@@ -188,54 +201,72 @@ function renderOrganizerRow(row: AtlasOrganizer): string {
     </article>`;
 }
 
-function readFiltersFromPanel(panel: HTMLElement): OrganizerFilters {
+function readFiltersFromPanel(panel: HTMLElement, fallback: OrganizerFilters): OrganizerFilters {
+  const qInput = panel.querySelector<HTMLInputElement>("[data-organizers-q]");
+  if (!qInput) return fallback;
   return {
     territoryId: panel.querySelector<HTMLSelectElement>("[data-organizers-territory]")?.value ?? "IT-VT",
     province: panel.querySelector<HTMLSelectElement>("[data-organizers-province]")?.value ?? "",
     outreach: panel.querySelector<HTMLSelectElement>("[data-organizers-outreach]")?.value ?? "",
-    q: panel.querySelector<HTMLInputElement>("[data-organizers-q]")?.value ?? "",
+    q: qInput.value,
   };
-}
-
-function bindOrganizerOutreachActions(
-  panel: HTMLElement,
-  all: AtlasOrganizer[],
-  onSaved: () => void,
-): void {
-  panel.querySelectorAll<HTMLSelectElement>("[data-organizer-outreach]").forEach((select) => {
-    select.addEventListener("change", () => {
-      const id = select.dataset.organizerId;
-      const status = select.value as OrganizerOutreachStatus;
-      if (!id) return;
-      const row = all.find((r) => r.id === id);
-      const previous = row?.outreach_status ?? select.value;
-      select.disabled = true;
-      void updateOrganizerOutreachStatus(id, status)
-        .then(() => {
-          if (row) row.outreach_status = status;
-          onSaved();
-        })
-        .catch((error: unknown) => {
-          select.value = previous;
-          window.alert(`Salvataggio non riuscito: ${(error as Error).message}`);
-        })
-        .finally(() => {
-          select.disabled = false;
-        });
-    });
-  });
 }
 
 export function bindOrganizersPanel(
   panel: HTMLElement,
   all: AtlasOrganizer[],
+  bindGen: number,
   getFilters: () => OrganizerFilters,
   setFilters: (filters: OrganizerFilters) => void,
-): void {
+): () => void {
+  panel.dataset.organizersBindGen = String(bindGen);
   let searchTimer: ReturnType<typeof setTimeout> | null = null;
+  const pendingIds = new Set<string>();
+  const saveSeqById = new Map<string, number>();
+  let saveSeq = 0;
+
+  const active = () => isBindingActive(panel, bindGen);
+
+  const refresh = () => {
+    patchOrganizersView(panel, all, getFilters, bindGen, pendingIds, bindOutreach);
+  };
+
+  function bindOutreach(target: HTMLElement): void {
+    target.querySelectorAll<HTMLSelectElement>("[data-organizer-outreach]").forEach((select) => {
+      select.addEventListener("change", () => {
+        const id = select.dataset.organizerId;
+        const status = select.value as OrganizerOutreachStatus;
+        if (!id || !active()) return;
+        const row = all.find((r) => r.id === id);
+        const previous = row?.outreach_status ?? status;
+        const seq = ++saveSeq;
+        saveSeqById.set(id, seq);
+        pendingIds.add(id);
+        refresh();
+        void updateOrganizerOutreachStatus(id, status)
+          .then(() => {
+            if (!active() || saveSeqById.get(id) !== seq) return;
+            if (row) row.outreach_status = status;
+            refresh();
+          })
+          .catch((error: unknown) => {
+            if (!active() || saveSeqById.get(id) !== seq) return;
+            window.alert(`Salvataggio non riuscito: ${(error as Error).message}`);
+            if (row) row.outreach_status = previous;
+            refresh();
+          })
+          .finally(() => {
+            if (saveSeqById.get(id) === seq) saveSeqById.delete(id);
+            pendingIds.delete(id);
+            if (active()) refresh();
+          });
+      });
+    });
+  }
 
   const applyFilters = (territoryChanged = false) => {
-    let filters = normalizeOrganizerFilters(all, readFiltersFromPanel(panel));
+    if (!active() || !panel.querySelector("[data-organizers-q]")) return;
+    let filters = normalizeOrganizerFilters(all, readFiltersFromPanel(panel, getFilters()));
     if (territoryChanged) {
       syncProvinceSelect(panel, all, filters);
       const province = panel.querySelector<HTMLSelectElement>("[data-organizers-province]")?.value ?? "";
@@ -243,12 +274,15 @@ export function bindOrganizersPanel(
       filters = normalizeOrganizerFilters(all, filters);
     }
     setFilters(filters);
-    patchOrganizersView(panel, all, filters);
+    refresh();
   };
 
   panel.querySelector<HTMLInputElement>("[data-organizers-q]")?.addEventListener("input", () => {
     if (searchTimer) clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => applyFilters(false), 200);
+    searchTimer = setTimeout(() => {
+      searchTimer = null;
+      applyFilters(false);
+    }, 200);
   });
   panel.querySelector<HTMLSelectElement>("[data-organizers-territory]")?.addEventListener("change", () =>
     applyFilters(true),
@@ -261,13 +295,19 @@ export function bindOrganizersPanel(
   );
 
   panel.querySelector("[data-organizers-export]")?.addEventListener("click", () => {
-    const filters = normalizeOrganizerFilters(all, readFiltersFromPanel(panel));
+    if (!active()) return;
+    const filters = normalizeOrganizerFilters(all, readFiltersFromPanel(panel, getFilters()));
     downloadOrganizersCsv(filterOrganizers(all, filters));
   });
 
-  bindOrganizerOutreachActions(panel, all, () => {
-    patchOrganizersView(panel, all, getFilters());
-  });
+  bindOutreach(panel);
+
+  return () => {
+    if (searchTimer) clearTimeout(searchTimer);
+    if (panel.dataset.organizersBindGen === String(bindGen)) {
+      delete panel.dataset.organizersBindGen;
+    }
+  };
 }
 
 function downloadOrganizersCsv(rows: AtlasOrganizer[]): void {

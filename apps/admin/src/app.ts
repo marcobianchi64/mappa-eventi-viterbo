@@ -85,6 +85,8 @@ export class AdminApp {
   private registryFilters: RegistryFilters = { ...DEFAULT_REGISTRY_FILTERS };
   private organizerFilters: OrganizerFilters = { ...DEFAULT_ORGANIZER_FILTERS };
   private organizersLoadGen = 0;
+  private organizersBindGen = 0;
+  private organizersDispose: (() => void) | null = null;
   private pendingMapEventId: string | null = null;
 
   start(): void {
@@ -190,6 +192,9 @@ export class AdminApp {
   private async renderPanel(): Promise<void> {
     const panel = document.getElementById("panel");
     if (!panel) return;
+
+    this.organizersDispose?.();
+    this.organizersDispose = null;
 
     panel.innerHTML = "Caricamento...";
     this.mapService = null;
@@ -525,11 +530,14 @@ export class AdminApp {
 
   private mountOrganizersPanel(panel: HTMLElement, organizers: Awaited<ReturnType<typeof fetchOrganizersAdmin>>): void {
     if (this.tab !== "organizers") return;
+    this.organizersDispose?.();
+    const bindGen = ++this.organizersBindGen;
     this.organizerFilters = normalizeOrganizerFilters(organizers, this.organizerFilters);
     panel.innerHTML = renderOrganizersPanelHtml(organizers, this.organizerFilters);
-    bindOrganizersPanel(
+    this.organizersDispose = bindOrganizersPanel(
       panel,
       organizers,
+      bindGen,
       () => this.organizerFilters,
       (filters) => {
         this.organizerFilters = filters;
