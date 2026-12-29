@@ -13,6 +13,10 @@ Tabella Supabase **`organizers`**: lead Pro Loco / associazioni per **verifica f
 1. SQL Editor → esegui `supabase/migrations/016_organizer_registry.sql` (se non già in migrazioni remote).
 2. Esegui `supabase/seed_organizers_proloco_lazio.sql`.
 
+## Control Center
+
+Tab **Organizzatori** (dopo login): filtro predefinito **Viterbo (IT-VT)**, email/sito, cambio stato outreach, export CSV.
+
 ## Rigenerare da PDF aggiornato
 
 ```bash

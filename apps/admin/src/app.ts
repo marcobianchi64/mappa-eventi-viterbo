@@ -22,6 +22,7 @@ import {
   fetchAllEventsAdmin,
   fetchOperationalAlerts,
   fetchExperiencesAdmin,
+  fetchOrganizersAdmin,
   fetchPlacesAdmin,
   fetchPendingEvents,
   fetchPendingSubmissions,
@@ -55,6 +56,12 @@ import {
   renderRegistryPanelHtml,
   type RegistryFilters,
 } from "./registry/event-registry.js";
+import {
+  bindOrganizersPanel,
+  DEFAULT_ORGANIZER_FILTERS,
+  renderOrganizersPanelHtml,
+  type OrganizerFilters,
+} from "./organizers/organizers-panel.js";
 
 type AdminTab =
   | "dashboard"
@@ -66,7 +73,8 @@ type AdminTab =
   | "experiences"
   | "submissions"
   | "sources"
-  | "events";
+  | "events"
+  | "organizers";
 
 export class AdminApp {
   private tab: AdminTab = "dashboard";
@@ -74,6 +82,7 @@ export class AdminApp {
   private eventEditor: EventEditor | null = null;
   private mapEvents: AtlasEvent[] = [];
   private registryFilters: RegistryFilters = { ...DEFAULT_REGISTRY_FILTERS };
+  private organizerFilters: OrganizerFilters = { ...DEFAULT_ORGANIZER_FILTERS };
   private pendingMapEventId: string | null = null;
 
   start(): void {
@@ -119,6 +128,7 @@ export class AdminApp {
             <button type="button" data-tab="discovery" class="tab">Scoperta</button>
             <button type="button" data-tab="registry" class="tab">Registro</button>
             <button type="button" data-tab="places" class="tab">Patrimonio</button>
+            <button type="button" data-tab="organizers" class="tab">Organizzatori</button>
             <button type="button" data-tab="coverage" class="tab">Copertura</button>
             <button type="button" data-tab="experiences" class="tab">Esperienze</button>
             <button type="button" data-tab="submissions" class="tab">Segnalazioni</button>
@@ -188,6 +198,7 @@ export class AdminApp {
       else if (this.tab === "discovery") await this.renderDiscovery(panel);
       else if (this.tab === "registry") await this.renderRegistry(panel);
       else if (this.tab === "places") await this.renderPlaces(panel);
+      else if (this.tab === "organizers") await this.renderOrganizers(panel);
       else if (this.tab === "coverage") await this.renderCoverage(panel);
       else if (this.tab === "experiences") await this.renderExperiences(panel);
       else if (this.tab === "submissions") await this.renderSubmissions(panel);
@@ -488,6 +499,30 @@ export class AdminApp {
       select.addEventListener("change", () => {
         if (select.dataset.experienceId) void updateExperienceStatus(select.dataset.experienceId, select.value as AtlasExperience["status"]).then(() => this.renderPanel());
       });
+    });
+  }
+
+  private async renderOrganizers(panel: HTMLElement): Promise<void> {
+    try {
+      const organizers = await fetchOrganizersAdmin();
+      this.mountOrganizersPanel(panel, organizers);
+    } catch (error) {
+      const message = (error as Error).message;
+      panel.innerHTML = `
+        <h2>Organizzatori — outreach</h2>
+        <p class="card" style="border-left:4px solid #b91c1c">
+          <strong>Impossibile caricare l'anagrafica:</strong> ${escapeHtml(message)}<br />
+          <span class="small">Esegui su Supabase <code>016_organizer_registry.sql</code> e <code>seed_organizers_proloco_lazio.sql</code>, poi effettua di nuovo il login.</span>
+        </p>
+      `;
+    }
+  }
+
+  private mountOrganizersPanel(panel: HTMLElement, organizers: Awaited<ReturnType<typeof fetchOrganizersAdmin>>): void {
+    panel.innerHTML = renderOrganizersPanelHtml(organizers, this.organizerFilters);
+    bindOrganizersPanel(panel, organizers, this.organizerFilters, (filters) => {
+      this.organizerFilters = filters;
+      this.mountOrganizersPanel(panel, organizers);
     });
   }
 
