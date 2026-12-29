@@ -36,6 +36,18 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 - Copertura utile **~70%** con automazione (fonti dinamiche + collect + Perplexity **solo quando serve**).
 - **~30%** restante: a costo quasi zero (vedi sotto), non con più API a tappeto.
 
+### Ritmo Scoperta / 4 prompt tematici (non calendario fisso)
+
+I **4 prompt** = **4 temi in un ciclo** (sagre, musica, cultura, sport/famiglie), non quattro giorni obbligati a settimana.
+
+| Fase | Quando lanciare un ciclo (tutti e 4 o solo i temi mancanti) |
+|------|-------------------------------------------------------------|
+| **Bootstrap** | Se la mappa è scarsa: **ogni 3–4 giorni**, oppure **un giorno sì e uno no** se vuoi accelerare |
+| **Stabile** | Se `report:gap` è accettabile: **solo buchi** (comune/categoria a zero) — anche 1–2 temi mirati |
+| **Manutenzione** | **On-demand** o **1 ciclo ogni 1–2 settimane**; nessun cron automatico sul pilota |
+
+Meglio legare il run al **gap** che al calendario. Dopo collect + Radar non serve ripetere spesso tutti e 4 i temi.
+
 ### Marco — prossimi passi (in ordine)
 
 1. [ ] Secret GitHub `PERPLEXITY_API_KEY` (+ stessa chiave in `packages/collector/.env` se lanci comandi da PC).

@@ -1,6 +1,6 @@
 # Prompt ricerca eventi — Provincia di Viterbo
 
-Workflow pilota: **4 prompt tematici** da lanciare ogni ~2 giorni (Google AI, ChatGPT, Perplexity, ecc.). Non usare un unico mega-prompt: ogni tema ha fonti e lessico diversi.
+Workflow pilota: **4 prompt tematici** (un ciclo per tema: sagre, musica, cultura, sport/famiglie). Frequenza **flessibile** — vedi ritmo in `CHECKLIST_MARCO.md` (bootstrap: ~ogni 3–4 giorni o un giorno sì/uno no; poi solo su buchi o on-demand). Strumenti: ChatGPT browser, Perplexity, ecc. Non usare un unico mega-prompt: ogni tema ha fonti e lessico diversi.
 
 ## Regole anti-allucinazione (valide per tutti i prompt)
 
