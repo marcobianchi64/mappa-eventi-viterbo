@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-28T14:44:55.311Z",
+  "syncedAt": "2026-12-29T13:52:00.852Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -765,7 +765,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-28T14:44:55.311Z"
+      "checkedAt": "2026-12-29T13:52:00.852Z"
     }
   },
   "operationalAlerts": [
@@ -779,7 +779,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -792,7 +792,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -805,7 +805,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -818,7 +818,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -831,7 +831,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -844,7 +844,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -857,7 +857,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -870,7 +870,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -883,7 +883,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
@@ -896,7 +896,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-28T14:44:55.311Z"
+        "checkedAt": "2026-12-29T13:52:00.852Z"
       }
     },
     {
