@@ -494,6 +494,75 @@ export async function updatePlaceStatus(id: string, status: AtlasPlaceStatus): P
   if (error) throw new Error(error.message);
 }
 
+export type OrganizerOutreachStatus =
+  | "listed"
+  | "queued"
+  | "contacted"
+  | "responded"
+  | "partner"
+  | "opted_out"
+  | "invalid";
+
+export interface AtlasOrganizer {
+  id: string;
+  kind: string;
+  name: string;
+  municipality: string;
+  province_code: string;
+  territory_id: string | null;
+  address: string | null;
+  email: string | null;
+  website_url: string | null;
+  outreach_status: OrganizerOutreachStatus;
+  source_key: string;
+  source_row_number: number | null;
+  notes: string | null;
+}
+
+export async function fetchOrganizersAdmin(): Promise<AtlasOrganizer[]> {
+  const supabase = getSupabaseClient();
+  const pageSize = 500;
+  const all: AtlasOrganizer[] = [];
+  let offset = 0;
+
+  while (true) {
+    const { data, error } = await supabase
+      .from("organizers")
+      .select(
+        "id, kind, name, municipality, province_code, territory_id, address, email, website_url, outreach_status, source_key, source_row_number, notes",
+      )
+      .order("province_code", { ascending: true })
+      .order("municipality", { ascending: true })
+      .order("name", { ascending: true })
+      .order("id", { ascending: true })
+      .range(offset, offset + pageSize - 1);
+
+    if (error) throw new Error(error.message);
+    const batch = (data ?? []) as AtlasOrganizer[];
+    all.push(...batch);
+    if (batch.length < pageSize) break;
+    offset += pageSize;
+  }
+
+  return all;
+}
+
+export async function updateOrganizerOutreachStatus(
+  id: string,
+  status: OrganizerOutreachStatus,
+): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from("organizers")
+    .update({ outreach_status: status })
+    .eq("id", id)
+    .select("id");
+  if (error) throw new Error(error.message);
+  if (!data?.length) {
+    throw new Error("Aggiornamento non applicato. Verifica di essere loggato nel Control Center.");
+  }
+}
+
 export async function fetchExperiencesAdmin(): Promise<AtlasExperience[]> {
   const supabase = getSupabaseClient();
   const { data, error } = await supabase
