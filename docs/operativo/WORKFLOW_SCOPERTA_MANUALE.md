@@ -6,10 +6,13 @@ Fase pilota Viterbo: integrare la mappa con eventi non coperti dalle 5 fonti aut
 
 | Frequenza | Attività |
 |-----------|----------|
-| Ogni **2 giorni** | Lancio dei 4 prompt tematici (`PROMPT_RICERCA_EVENTI.md`) |
-| Stesso giorno | Merge tabelle in Excel, dedup visivo, verifica link |
-| Dopo verifica | Export CSV righe `ok` → `npm run import:events` |
-| Settimanale | Revisione tabella «Fonti scoperte» per nuovi connettori |
+| **Bootstrap** | Ciclo 4 prompt (`PROMPT_RICERCA_EVENTI.md`) ogni **3–4 giorni** (o un giorno sì / uno no) |
+| **Stabile** | Solo su **buchi** da `report:gap` o on-demand (anche 1–2 temi) |
+| Dopo ogni ciclo | Merge tabelle, dedup, verifica link → Scoperta o CSV |
+| Dopo verifica | Export CSV righe `ok` → `npm run import:events` (se usi Excel) |
+| Occasionale | Revisione «Fonti scoperte» per nuovi connettori |
+
+Dettaglio ritmo: `CHECKLIST_MARCO.md` → Taccuino.
 
 Il primo blocco richiede più tempo (baseline ~40–80 eventi). I cicli successivi aggiungono solo righe nuove.
 
