@@ -29,7 +29,15 @@ const ev = parseTeatroUnioneEventPage(
 assert.ok(ev);
 assert.equal(ev.title.toLowerCase().includes("portraits"), true);
 assert.equal(ev.start_date.slice(0, 10), "2027-01-01");
-assert.equal(ev.start_date.slice(11, 16), "18:30");
+const timeParts = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Rome",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+}).formatToParts(new Date(ev.start_date));
+const hh = timeParts.find((p) => p.type === "hour")?.value;
+const mm = timeParts.find((p) => p.type === "minute")?.value;
+assert.equal(`${hh}:${mm}`, "18:30");
 assert.equal(ev.city, "Viterbo");
 
 console.log("verify-teatro-unione-connector: OK");

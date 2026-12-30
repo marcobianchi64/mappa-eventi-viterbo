@@ -7,6 +7,7 @@ import {
   stripHtml,
 } from "../normalize.js";
 import { fetchHtml } from "./fetch-html.js";
+import { parseRomeLocalDateTime } from "./ics-parse.js";
 
 const BASE = "https://www.teatrounioneviterbo.it";
 const VENUE = "Teatro dell'Unione";
@@ -71,17 +72,26 @@ export interface ParseTeatroUnioneOptions {
   referenceDate?: Date;
 }
 
+function romeCalendarParts(instant: Date): { year: number; monthIndex: number; day: number } {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(instant);
+  const pick = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? "0");
+  return { year: pick("year"), monthIndex: pick("month") - 1, day: pick("day") };
+}
+
 function applyItalianShowTime(start: Date, plain: string): Date {
-  const match =
-    plain.match(/ore\s+(\d{1,2})[:.](\d{2})/i) ??
-    plain.match(/\b(\d{1,2})[:.](\d{2})\s*$/m);
+  const match = plain.match(/ore\s+(\d{1,2})[:.](\d{2})/i);
   if (!match) return start;
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
   if (hours > 23 || minutes > 59) return start;
-  const d = new Date(start);
-  d.setHours(hours, minutes, 0, 0);
-  return d;
+  const { year, monthIndex, day } = romeCalendarParts(start);
+  const rome = parseRomeLocalDateTime(year, monthIndex, day, hours, minutes, 0);
+  return rome ?? start;
 }
 
 export function parseTeatroUnioneEventPage(
