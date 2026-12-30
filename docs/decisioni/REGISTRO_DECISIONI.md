@@ -212,7 +212,7 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 
 ## 2026-12-30 — Contenuti: intermediario → origine
 
-**Decisione:** Da fonti **editoriali** (es. ViterboToday, TusciaUp) estrarre solo metadati e **risolvere `event_url` verso l’organizzatore**; descrizione e immagine dalla **pagina ufficiale**; traccia «Segnalazione editoriale» verso l’articolo. Se l’origine manca: testo breve/illustrativo **proprio**, non copia del portale.
+**Decisione:** Da fonti **editoriali** (es. ViterboToday, TusciaUp) estrarre solo metadati e **risolvere `event_url` verso l’organizzatore** quando possibile; descrizione e immagine dalla **pagina ufficiale**. Se l’origine **non** si trova: **non** scartare l’evento — pin **minimale** (titolo, data, luogo, link segnalazione) **senza** copiare testo/foto del portale; arricchimento proprio (AI/illustrativo) solo in un secondo passo.
 
 **Motivazione:** Ridurre rischio diritto d’autore / concorrenza con testate; allineamento al valore per organizzatori.
 

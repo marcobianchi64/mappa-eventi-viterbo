@@ -10,14 +10,13 @@ Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
 |-------|----------------|
 | **Organizzatore** | Pin, dati essenziali, link alla **pagina ufficiale**; contenuto ricco (testo/locandina) dalla **origine** quando possibile. |
 | **Intermediario / editore** (es. sezione eventi di un giornale locale) | Solo **segnalazione**: metadati minimi + link verso l’**organizzatore**; **non** riusiamo articolo, foto del portale come contenuto principale. |
-| **Mancanza origine** | Descrizione breve **generata da noi** (AI se serve) e **immagine illustrativa** (non una locandina altrui); in UI indicare che è illustrativa. |
+| **Mancanza origine** | **Non scartiamo** l’evento: pin **minimale** (titolo, data, luogo, link alla segnalazione editoriale), **senza** descrizione/foto copiate dal giornale. In seguito: testo breve **nostro** (AI se serve) e immagine **illustrativa** opzionale. |
 
 ## Automatismi in codice
 
-1. **Collect** da fonti editoriali (`html-viterbotoday`, `html-tusciaup`, …): se `event_url` è sul dominio editoriale, `enrichCollectedEventCanonical` cerca un **link esterno ufficiale** nell’articolo e aggiorna:
-   - `event_url` → pagina organizzatore;
-   - `description` → meta/og dalla pagina ufficiale + nota «Segnalazione editoriale: …»;
-   - `image_url` → Open Graph dalla pagina ufficiale (non CDN del giornale).
+1. **Collect** da fonti editoriali (`html-viterbotoday`, `html-tusciaup`, …): se `event_url` è sul dominio editoriale, `enrichCollectedEventCanonical` cerca un **link esterno ufficiale** nell’articolo:
+   - **Se trovato:** `event_url` organizzatore; descrizione/immagine dalla **pagina ufficiale** + nota segnalazione editoriale.
+   - **Se non trovato:** evento **minimale** (metadati + link articolo), **niente** immagine né testo dall’editoriale.
 2. **Scoperta / import** con `url_evento` su dominio editoriale: stessa risoluzione prima di salvare.
 3. **Perplexity Search** (Radar): solo **URL candidati** in archivio; eventi strutturati dopo **probe/collect**, non tabelle LLM in auto-pubblicazione.
 
