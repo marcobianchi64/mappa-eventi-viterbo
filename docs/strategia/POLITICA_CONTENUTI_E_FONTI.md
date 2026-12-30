@@ -11,6 +11,7 @@ Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
 | **Organizzatore** | Pin, dati essenziali, link alla **pagina ufficiale**; contenuto ricco (testo/locandina) dalla **origine** quando possibile. |
 | **Intermediario / editore** (es. sezione eventi di un giornale locale) | Solo **segnalazione**: metadati minimi + link verso l’**organizzatore**; **non** riusiamo articolo, foto del portale come contenuto principale. |
 | **Mancanza origine** | **Non scartiamo** l’evento: pin **minimale** (titolo, data, luogo, link alla segnalazione editoriale), **senza** descrizione/foto copiate dal giornale. In seguito: testo breve **nostro** (AI se serve) e immagine **illustrativa** opzionale. |
+| **Locandina** | **Sì** se è sulla **pagina ufficiale** (Open Graph / immagine organizzatore): la usiamo. **No** al riuso del file sul CDN del giornale. **Leggere** la locandina (OCR/vision) per estrarre orario e dettagli è ammesso **solo** su immagine dell’organizzatore, non per clonare la grafica della testata — roadmap tecnica opzionale. |
 
 ## Automatismi in codice
 

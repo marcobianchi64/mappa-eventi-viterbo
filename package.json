@@ -32,6 +32,7 @@
     "fetch:covers": "node scripts/fetch-category-covers.mjs",
     "prepare:food-covers": "node scripts/prepare-food-covers.mjs",
     "report:images": "npm run build -w @atlas/collector && npm run report:images -w @atlas/collector",
+    "report:editorial-sources": "npm run build -w @atlas/collector && npm run report:editorial-sources -w @atlas/collector",
     "report:categories": "npm run build -w @atlas/collector && npm run report:categories -w @atlas/collector",
     "sync:utilities": "npm run build -w @atlas/collector && npm run sync:utilities -w @atlas/collector",
     "typecheck": "npm run typecheck -w @atlas/core && npm run typecheck -w @atlas/supabase-client && npm run typecheck -w @atlas/collector && npm run typecheck -w @atlas/web && npm run typecheck -w @atlas/admin",
