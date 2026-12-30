@@ -52,6 +52,7 @@ Meglio legare il run al **gap** che al calendario. Dopo collect + Radar non serv
 
 1. [ ] Secret GitHub `PERPLEXITY_API_KEY` (+ stessa chiave in `packages/collector/.env` se lanci comandi da PC).
 2. [ ] Baseline: `npm run report:funnel` e `npm run report:gap` — salvare numeri (pin mappa 60g, comuni vuoti).
+2b. [ ] **Teatro dell'Unione sul collector:** Supabase SQL Editor → esegui `supabase/migrations/017_teatro_unione_source.sql` → poi `npm run collect` (aggiunge il cartellone ~60g).
 3. [ ] Dopo PR **`discovery:auto`** (agente): lanciare **solo a mano** quando serve copertura → file in `docs/operativo/runs/` → **Scoperta** o `npm run import:discovery -- --dry-run` → verifica righe → import reale.
 4. [ ] Alternativa **zero costi API**: ChatGPT nel browser + stessi 4 prompt (`PROMPT_RICERCA_EVENTI.md`) + Scoperta/import come oggi.
 5. [ ] **Verifica manuale** su ogni batch: `url_evento`, comune VT, no duplicati; prime **fonti nuove** validate a mano prima di promuoverle in Radar.
@@ -74,6 +75,10 @@ Meglio legare il run al **gap** che al calendario. Dopo collect + Radar non serv
 | **~30%** | Segnalazioni mappa · outreach organizzatori · Scoperta mirata su buchi da `report:gap` · calendari comunali/Pro Loco gratuiti · 1–2 query Perplexity solo su comuni a zero |
 
 **Non** in Fase 1: scraping social automatico; import massivo tabelle chat senza URL; OpenAI API finché Perplexity non basta sul pilota.
+
+**Legge / contenuti:** vedi `docs/strategia/POLITICA_CONTENUTI_E_FONTI.md` (intermediario → link organizzatore; niente testi/foto del giornale come contenuto principale).
+
+**Decisione 30/12/2026 (motore ricerca):** Perplexity Search on-demand + collect; ChatGPT browser solo per controllo a campione; tabella LLM automatica solo su buchi (`report:gap`).
 
 ### Scala nazionale (molto più avanti)
 

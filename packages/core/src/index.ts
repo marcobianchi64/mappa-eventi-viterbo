@@ -304,6 +304,14 @@ export {
 } from "./event-page-image.js";
 
 export {
+  extractArticleOutboundUrls,
+  extractEventDescriptionFromHtml,
+  isIntermediaryEventUrl,
+  isIntermediaryImageUrl,
+  pickOfficialOutboundUrl,
+} from "./event-canonical.js";
+
+export {
   MIN_FESTIVAL_MAP_GROUP_SIZE,
   festivalGroupAnchorCoords,
   festivalGroupMembership,

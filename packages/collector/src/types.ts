@@ -28,7 +28,8 @@ export interface SourceConnectorConfig {
     | "ics-generic"
     | "html-comune-viterbo"
     | "html-viterbotoday"
-    | "html-tusciaup";
+    | "html-tusciaup"
+    | "html-teatro-unione";
   feed_url?: string;
   page_url?: string;
 }
@@ -107,5 +108,13 @@ export const AUTO_SOURCES: SourceConnectorConfig[] = [
     territory_id: "IT-VT",
     connector: "rss-tusciaweb-eventi",
     feed_url: "https://www.tusciaweb.eu/category/eventi/feed/",
+  },
+  {
+    id: "src-teatro-unione",
+    name: "Teatro dell'Unione — Programma",
+    reliability: "A",
+    territory_id: "IT-VT-VITERBO",
+    connector: "html-teatro-unione",
+    page_url: "https://www.teatrounioneviterbo.it/",
   },
 ];
