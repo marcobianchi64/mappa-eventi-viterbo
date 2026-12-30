@@ -24,10 +24,12 @@ const sampleArticle = `
 const ev = parseTeatroUnioneEventPage(
   sampleArticle,
   "https://www.teatrounioneviterbo.it/concerto-di-capodanno-portraits/",
+  { referenceDate: new Date("2026-12-01T12:00:00+01:00") },
 );
 assert.ok(ev);
 assert.equal(ev.title.toLowerCase().includes("portraits"), true);
 assert.equal(ev.start_date.slice(0, 10), "2027-01-01");
+assert.equal(ev.start_date.slice(11, 16), "18:30");
 assert.equal(ev.city, "Viterbo");
 
 console.log("verify-teatro-unione-connector: OK");

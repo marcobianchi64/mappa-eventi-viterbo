@@ -66,7 +66,29 @@ export function extractTeatroUnionePostUrls(html: string, baseUrl = BASE): strin
   return [...found].sort();
 }
 
-export function parseTeatroUnioneEventPage(html: string, eventUrl: string): CollectedEvent | null {
+export interface ParseTeatroUnioneOptions {
+  /** Per test e verifica: orologio fittizio (default: adesso). */
+  referenceDate?: Date;
+}
+
+function applyItalianShowTime(start: Date, plain: string): Date {
+  const match =
+    plain.match(/ore\s+(\d{1,2})[:.](\d{2})/i) ??
+    plain.match(/\b(\d{1,2})[:.](\d{2})\s*$/m);
+  if (!match) return start;
+  const hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  if (hours > 23 || minutes > 59) return start;
+  const d = new Date(start);
+  d.setHours(hours, minutes, 0, 0);
+  return d;
+}
+
+export function parseTeatroUnioneEventPage(
+  html: string,
+  eventUrl: string,
+  options?: ParseTeatroUnioneOptions,
+): CollectedEvent | null {
   const titleRaw =
     stripHtml(
       html.match(/<h1[^>]*class="[^"]*entry-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ??
@@ -88,10 +110,13 @@ export function parseTeatroUnioneEventPage(html: string, eventUrl: string): Coll
     html;
 
   const plain = `${ogDesc}\n${decodeHtmlEntities(stripHtml(entry).slice(0, 4000))}`;
-  const { start, end } = parseEventDateHints(plain);
+  let { start, end } = parseEventDateHints(plain);
   if (!start || Number.isNaN(start.getTime())) return null;
 
-  const now = new Date();
+  start = applyItalianShowTime(start, plain);
+  if (end) end = applyItalianShowTime(end, plain);
+
+  const now = options?.referenceDate ?? new Date();
   const horizonEnd = new Date(now);
   horizonEnd.setDate(horizonEnd.getDate() + 120);
   if (start > horizonEnd) return null;
