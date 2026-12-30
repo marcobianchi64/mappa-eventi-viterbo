@@ -3,6 +3,7 @@ import { eventsLookSimilar, isHttpUrl, type AtlasEvent } from "@atlas/core";
 import type { CollectedEvent, SourceConnectorConfig, SyncStats } from "./types.js";
 import { geocodeEvent } from "./geocode.js";
 import { shouldAutoPublish, validateCollectedEvent } from "./quality.js";
+import { enrichCollectedEventCanonical } from "./enrich-canonical-event.js";
 import { resolveEventImageFromUrlThrottled } from "./resolve-event-image.js";
 
 export interface WriterConfig {
@@ -34,7 +35,8 @@ export class SupabaseEventWriter {
 
     const existing = (existingRows ?? []) as AtlasEvent[];
 
-    for (const item of collected) {
+    for (const raw of collected) {
+      const item = await enrichCollectedEventCanonical(raw, { throttleMs: 250 });
       const quality = validateCollectedEvent(item);
       if (!quality.ok) {
         stats.skipped += 1;

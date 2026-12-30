@@ -197,3 +197,23 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Evitare roadmap duplicate e chiarire regole UI (no riduzione mappa su mobile).
 
 **Conseguenze:** §8 POSIZIONAMENTO e Fase 5 ROADMAP puntano a MONETIZZAZIONE.md; Fase 3 in `docs/roadmap/ROADMAP.md` allineata al Livello 1; implementazione tecnica su decisione esplicita post-pilota.
+
+---
+
+## 2026-12-30 — Motore ricerca pilota (costo / beneficio)
+
+**Decisione:** Pilota VT con **Perplexity Search Fast** on-demand (URL → Radar/collect), **collect + connettori** sulla spina dorsale; tabella eventi LLM **solo su buchi**; **ChatGPT nel browser** per benchmark manuale recall/spesa. **Niente** doppio motore API (OpenAI + Perplexity tabelle) in parallelo sul pilota. Territori futuri: accensione **per ambito operativo** (sotto-territori per metropoli; accorpamenti opzionali per province piccole).
+
+**Motivazione:** Massimo risultato, minima spesa; qualità pin da pagine ufficiali, non da sole risposte chat.
+
+**Conseguenze:** `CHECKLIST_MARCO.md`, `POLITICA_CONTENUTI_E_FONTI.md`; PR `discovery:auto` e secret `PERPLEXITY_API_KEY` secondo checklist.
+
+---
+
+## 2026-12-30 — Contenuti: intermediario → origine
+
+**Decisione:** Da fonti **editoriali** (es. ViterboToday, TusciaUp) estrarre solo metadati e **risolvere `event_url` verso l’organizzatore**; descrizione e immagine dalla **pagina ufficiale**; traccia «Segnalazione editoriale» verso l’articolo. Se l’origine manca: testo breve/illustrativo **proprio**, non copia del portale.
+
+**Motivazione:** Ridurre rischio diritto d’autore / concorrenza con testate; allineamento al valore per organizzatori.
+
+**Conseguenze:** `enrichCollectedEventCanonical` in collector; `packages/core/src/event-canonical.ts`; doc `POLITICA_CONTENUTI_E_FONTI.md`.

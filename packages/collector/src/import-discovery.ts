@@ -176,10 +176,36 @@ export async function importDiscoveryText(options: ImportDiscoveryOptions): Prom
     const comune = comuneKey ? formatComuneLabel(comuneKey) : row.comune?.trim() || null;
 
     let imageUrl: string | null = null;
-    const pageUrl = row.url_evento?.trim();
+    let pageUrl = row.url_evento?.trim() ?? "";
+    let descriptionParts = [row.organizzatore, row.note, row.url_fonte ? `Fonte: ${row.url_fonte}` : ""].filter(
+      Boolean,
+    );
+
     if (pageUrl) {
-      const { resolveEventImageFromUrlThrottled } = await import("./resolve-event-image.js");
-      imageUrl = await resolveEventImageFromUrlThrottled(pageUrl, 300);
+      const { isIntermediaryEventUrl } = await import("@atlas/core");
+      if (isIntermediaryEventUrl(pageUrl)) {
+        const { enrichCollectedEventCanonical } = await import("./enrich-canonical-event.js");
+        const enriched = await enrichCollectedEventCanonical(
+          {
+            external_id: externalId,
+            title: row.titolo.trim(),
+            start_date: start.toISOString(),
+            end_date: end?.toISOString() ?? null,
+            venue: row.luogo?.trim() || null,
+            city: comune,
+            category: resolveEventCategory(row.categoria, row.titolo, [row.note ?? "", row.luogo ?? ""]),
+            event_url: pageUrl,
+          },
+          { throttleMs: 300 },
+        );
+        if (enriched.event_url) pageUrl = enriched.event_url;
+        if (enriched.description) descriptionParts = [enriched.description];
+        if (enriched.image_url) imageUrl = enriched.image_url;
+      }
+      if (!imageUrl && pageUrl) {
+        const { resolveEventImageFromUrlThrottled } = await import("./resolve-event-image.js");
+        imageUrl = await resolveEventImageFromUrlThrottled(pageUrl, 300);
+      }
     }
 
     const { error } = await client.from("events").insert({
@@ -191,11 +217,9 @@ export async function importDiscoveryText(options: ImportDiscoveryOptions): Prom
       city: comune,
       comune,
       province: "Viterbo",
-      event_url: row.url_evento?.trim() || null,
+      event_url: pageUrl || null,
       image_url: imageUrl,
-      description: [row.organizzatore, row.note, row.url_fonte ? `Fonte: ${row.url_fonte}` : ""]
-        .filter(Boolean)
-        .join("\n"),
+      description: descriptionParts.join("\n"),
       lat: place.lat,
       lng: place.lng,
       source_id: MANUAL_DISCOVERY_SOURCE_ID,

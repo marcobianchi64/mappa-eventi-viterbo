@@ -76,6 +76,10 @@ Meglio legare il run al **gap** che al calendario. Dopo collect + Radar non serv
 
 **Non** in Fase 1: scraping social automatico; import massivo tabelle chat senza URL; OpenAI API finché Perplexity non basta sul pilota.
 
+**Legge / contenuti:** vedi `docs/strategia/POLITICA_CONTENUTI_E_FONTI.md` (intermediario → link organizzatore; niente testi/foto del giornale come contenuto principale).
+
+**Decisione 30/12/2026 (motore ricerca):** Perplexity Search on-demand + collect; ChatGPT browser solo per controllo a campione; tabella LLM automatica solo su buchi (`report:gap`).
+
 ### Scala nazionale (molto più avanti)
 
 - Territori **attivi** uno per uno (non 107 province in cron automatico).

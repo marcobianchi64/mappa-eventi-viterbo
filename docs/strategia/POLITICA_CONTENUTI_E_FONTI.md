@@ -1,0 +1,42 @@
+# Politica contenuti e fonti (legale e prodotto)
+
+Linee guida per il pilota e la scala nazionale. **Non è parere legale:** per casi dubbi (portali nazionali, ToS restrittivi) serve un avvocato.
+
+## Principio
+
+Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
+
+| Ruolo | Cosa facciamo |
+|-------|----------------|
+| **Organizzatore** | Pin, dati essenziali, link alla **pagina ufficiale**; contenuto ricco (testo/locandina) dalla **origine** quando possibile. |
+| **Intermediario / editore** (es. sezione eventi di un giornale locale) | Solo **segnalazione**: metadati minimi + link verso l’**organizzatore**; **non** riusiamo articolo, foto del portale come contenuto principale. |
+| **Mancanza origine** | Descrizione breve **generata da noi** (AI se serve) e **immagine illustrativa** (non una locandina altrui); in UI indicare che è illustrativa. |
+
+## Automatismi in codice
+
+1. **Collect** da fonti editoriali (`html-viterbotoday`, `html-tusciaup`, …): se `event_url` è sul dominio editoriale, `enrichCollectedEventCanonical` cerca un **link esterno ufficiale** nell’articolo e aggiorna:
+   - `event_url` → pagina organizzatore;
+   - `description` → meta/og dalla pagina ufficiale + nota «Segnalazione editoriale: …»;
+   - `image_url` → Open Graph dalla pagina ufficiale (non CDN del giornale).
+2. **Scoperta / import** con `url_evento` su dominio editoriale: stessa risoluzione prima di salvare.
+3. **Perplexity Search** (Radar): solo **URL candidati** in archivio; eventi strutturati dopo **probe/collect**, non tabelle LLM in auto-pubblicazione.
+
+## Ricerca ibrida (costo / beneficio — dic 2026)
+
+- **Pilota VT:** Perplexity Search Fast on-demand + collect + Radar; tabella LLM (Sonar) **solo su buchi**; ChatGPT browser **a campione** per validare recall/spesa.
+- **Territori:** unità operativa = territorio **attivo** in Atlas (non necessariamente una provincia ISTAT); grandi città in **sotto-territori**; province piccole eventualmente **accorpate** in un ciclo prompt, con filtro comune in mappa.
+- **Scala Italia:** costo API contenuto se non si automatizzano tabelle LLM su tutte le province in parallelo (vedi `CHECKLIST_MARCO.md`).
+
+## Fonti ad alto rischio
+
+Prima di un connettore automatico su portali tipo «RomaToday»:
+
+- [ ] C’è feed/API/calendario **ufficiale** dell’organizzatore?
+- [ ] Termini del sito consentono uso aggregato?
+- [ ] Procedura **takedown**: disattivare fonte in registry entro pochi giorni su richiesta.
+
+## Riferimenti
+
+- `docs/strategia/MOTORE_RICERCA_IBRIDO.md`
+- `docs/operativo/FONTI_VITERBO.md`
+- `docs/operativo/CHECKLIST_MARCO.md`
