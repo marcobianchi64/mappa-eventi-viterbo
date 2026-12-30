@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-29T13:52:00.852Z",
+  "syncedAt": "2026-12-30T13:04:28.983Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -258,14 +258,6 @@
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
           },
           {
-            "cinema": "Multisala Moderno",
-            "town": "Bolsena",
-            "times": [
-              "21:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
-          },
-          {
             "cinema": "Tevere",
             "town": "Castiglione in Teverina",
             "times": [
@@ -296,12 +288,12 @@
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
           {
-            "cinema": "Multisala Moderno",
-            "town": "Bolsena",
+            "cinema": "Excelsior",
+            "town": "Cura",
             "times": [
               "17:00"
             ],
-            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
           },
           {
             "cinema": "Tevere",
@@ -384,14 +376,6 @@
               "17:00"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
-          },
-          {
-            "cinema": "Multisala Moderno",
-            "town": "Bolsena",
-            "times": [
-              "21:00"
-            ],
-            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
           }
         ]
       },
@@ -416,12 +400,12 @@
             "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
           },
           {
-            "cinema": "Multisala Moderno",
-            "town": "Bolsena",
+            "cinema": "Excelsior",
+            "town": "Cura",
             "times": [
-              "17:00"
+              "19:00"
             ],
-            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
           }
         ]
       },
@@ -475,7 +459,7 @@
             "cinema": "Cine Tuscia Village",
             "town": "Vitorchiano",
             "times": [
-              "19:30"
+              "19:15"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
@@ -483,41 +467,6 @@
       }
     ],
     "venues": [
-      {
-        "cinema": "Multisala Moderno",
-        "town": "Bolsena",
-        "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/",
-        "films": [
-          {
-            "title": "SALUTE!",
-            "url": "https://www.mymovies.it/film/2026/salute/",
-            "times": [
-              "21:00"
-            ]
-          },
-          {
-            "title": "BENTORNATI AL SUD",
-            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
-            "times": [
-              "17:00"
-            ]
-          },
-          {
-            "title": "AVENGERS - DOOMSDAY",
-            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
-            "times": [
-              "21:00"
-            ]
-          },
-          {
-            "title": "NELLA GIOIA E NEL DOLORE",
-            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
-            "times": [
-              "17:00"
-            ]
-          }
-        ]
-      },
       {
         "cinema": "Tevere",
         "town": "Castiglione in Teverina",
@@ -535,6 +484,27 @@
             "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
             "times": [
               "16:10"
+            ]
+          }
+        ]
+      },
+      {
+        "cinema": "Excelsior",
+        "town": "Cura",
+        "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/",
+        "films": [
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "17:00"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "19:00"
             ]
           }
         ]
@@ -681,7 +651,7 @@
             "title": "UN TALENTO PER IL CRIMINE",
             "url": "https://www.mymovies.it/film/2026/un-talento-per-il-crimine/",
             "times": [
-              "19:30"
+              "19:15"
             ]
           }
         ]
@@ -702,6 +672,13 @@
           "severity": "warning"
         },
         {
+          "placeId": "place-cinema-moderno-bolsena",
+          "placeName": "Moderna",
+          "municipality": "Bolsena",
+          "reason": "Sala censita senza programmazione nel sync odierno",
+          "severity": "warning"
+        },
+        {
           "placeId": "place-cinema-arena-marconi-bolsena",
           "placeName": "Arena Marconi",
           "municipality": "Bolsena",
@@ -712,13 +689,6 @@
           "placeId": "place-cinema-florida-civita-castellana",
           "placeName": "Florida",
           "municipality": "Civita Castellana",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-excelsior-vetralla",
-          "placeName": "Excelsior",
-          "municipality": "Cura di Vetralla",
           "reason": "Sala censita senza programmazione nel sync odierno",
           "severity": "warning"
         },
@@ -765,7 +735,7 @@
           "severity": "warning"
         }
       ],
-      "checkedAt": "2026-12-29T13:52:00.852Z"
+      "checkedAt": "2026-12-30T13:04:28.982Z"
     }
   },
   "operationalAlerts": [
@@ -779,7 +749,20 @@
       "details": {
         "domain": "cinema",
         "municipality": "Acquapendente",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
+      }
+    },
+    {
+      "alertType": "place_silent",
+      "severity": "warning",
+      "territoryId": "IT-VT",
+      "placeId": "place-cinema-moderno-bolsena",
+      "title": "Cinema senza dati: Moderna",
+      "message": "Sala censita senza programmazione nel sync odierno",
+      "details": {
+        "domain": "cinema",
+        "municipality": "Bolsena",
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -792,7 +775,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Bolsena",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -805,20 +788,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-excelsior-vetralla",
-      "title": "Cinema senza dati: Excelsior",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -831,7 +801,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Montefiascone",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -844,7 +814,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -857,7 +827,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Valentano",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -870,7 +840,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Vasanello",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -883,7 +853,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
@@ -896,7 +866,7 @@
       "details": {
         "domain": "cinema",
         "municipality": "Viterbo",
-        "checkedAt": "2026-12-29T13:52:00.852Z"
+        "checkedAt": "2026-12-30T13:04:28.982Z"
       }
     },
     {
