@@ -37,7 +37,7 @@ Ultimo aggiornamento: 2026-07-13.
 | 4 | ViterboToday — Eventi | https://www.viterbotoday.it/eventi/ | Editoriale | B | Articoli + sezione eventi |
 | 5 | TusciaUp — Eventi | https://www.tusciaup.it/eventi/ | Editoriale | B | Verificare struttura pagine |
 | 6 | Eventbrite — Viterbo | https://www.eventbrite.it/d/italy--viterbo/events/ | Piattaforma | B | Eventi privati, corsi, degustazioni |
-| 7 | Teatro Unione Viterbo | https://www.teatrounione.it/ | Cultura | A | Programma stagione (verificare URL programma) |
+| 7 | Teatro Unione Viterbo | https://www.teatrounioneviterbo.it/ | Cultura | A | **Attivo** — migration `017_teatro_unione_source.sql`, connettore `html-teatro-unione` |
 | 8 | Provincia di Viterbo | https://www.provincia.viterbo.it/ | Istituzionale | A | Comunicati e appuntamenti |
 | 9 | Visit Lazio — Viterbo | https://www.visitlazio.com/ | Regionale | A | Eventi di rilievo regionale |
 

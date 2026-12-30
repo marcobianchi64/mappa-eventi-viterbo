@@ -51,6 +51,7 @@
     "check:supabase": "node scripts/check-supabase.mjs",
     "verify:automation": "node scripts/verify-automation-readiness.mjs",
     "verify:radar-registry": "npm run build -w @atlas/collector && node scripts/verify-radar-registry.mjs",
+    "verify:teatro-unione": "npm run build -w @atlas/collector && node scripts/verify-teatro-unione-connector.mjs",
     "verify:core": "npm run verify:map-dedupe && npm run verify:discovery-table && npm run verify:event-schedule && npm run verify:frazioni && npm run verify:geocoding && npm run verify:location-confidence && npm run verify:event-image && npm run verify:golden && npm run verify:festival-group && npm run verify:cinema-coverage && npm run verify:pharmacy-registry",
     "verify": "npm run verify:automation && npm run verify:ui-scale && npm run verify:map-dedupe && npm run verify:discovery-table && npm run verify:event-schedule && npm run verify:frazioni && npm run verify:geocoding && npm run verify:location-confidence && npm run verify:event-image && npm run verify:golden && npm run verify:festival-group && npm run verify:utility-panel-scroll && npm run verify:cinema-coverage && npm run verify:pharmacy-registry"
   },

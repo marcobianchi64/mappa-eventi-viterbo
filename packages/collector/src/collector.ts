@@ -5,6 +5,7 @@ import { collectViterboTodayHtml } from "./connectors/viterbotoday.js";
 import { collectTusciaUpHtml } from "./connectors/tusciaup.js";
 import { collectTusciawebEventiRss } from "./connectors/tusciaweb-rss.js";
 import { collectIcsGeneric } from "./connectors/ics-generic.js";
+import { collectTeatroUnioneHtml } from "./connectors/teatro-unione.js";
 
 export async function collectFromSource(source: SourceConnectorConfig): Promise<CollectResult> {
   const errors: string[] = [];
@@ -27,6 +28,8 @@ export async function collectFromSource(source: SourceConnectorConfig): Promise<
       events = await collectEventiTusciaRss(source.feed_url);
     } else if (source.connector === "ics-generic" && source.feed_url) {
       events = await collectIcsGeneric(source.feed_url);
+    } else if (source.connector === "html-teatro-unione" && source.page_url) {
+      events = await collectTeatroUnioneHtml(source.page_url);
     } else {
       errors.push(`Connettore non configurato per ${source.id}`);
     }

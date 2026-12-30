@@ -10,6 +10,7 @@ const CONNECTOR_URL_KEYS: Record<string, { feed?: string; page?: string }> = {
   "html-comune-viterbo": { page: "page_url" },
   "html-viterbotoday": { page: "page_url" },
   "html-tusciaup": { page: "page_url" },
+  "html-teatro-unione": { page: "page_url" },
 };
 
 function rowToConfig(row: DbSourceRow): SourceConnectorConfig | null {
