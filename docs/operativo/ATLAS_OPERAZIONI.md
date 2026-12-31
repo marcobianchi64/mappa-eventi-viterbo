@@ -38,7 +38,7 @@ Cartella Desktop per il lavoro quotidiano. La chat di sviluppo serve solo per mo
 
 ## Segnalazioni utenti
 
-**Control Center → Segnalazioni** — ogni richiesta ha codice `ATL-...` e contatto. L'utente può inviare conferma WhatsApp (se configurato `VITE_ATLAS_OPS_WHATSAPP` in `apps/web/.env`).
+**Control Center → Segnalazioni** — ogni richiesta ha codice `ATL-...` e contatto. L'utente può inviare conferma WhatsApp (se configurato `VITE_ATLAS_OPS_WHATSAPP` in `apps/web/.env`). Stesso numero: link **«Sei un organizzatore?»** nel modulo Inserisci (messaggio precompilato per link/locandina). Vedi `CANALI_ORGANIZZATORI.md`.
 
 ## Migrazioni SQL richieste
 

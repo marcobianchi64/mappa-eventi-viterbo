@@ -1,5 +1,6 @@
 import {
   ATLAS_VERSION,
+  buildOrganizerOpsWhatsAppUrl,
   CATEGORY_META,
   DEFAULT_DATE_RANGE,
   getEditionListTitle,
@@ -86,7 +87,7 @@ export function renderShell(): string {
         <h2 id="insertFlyoutTitle">Segnala un evento</h2>
         <button id="closeInsertFlyout" class="dock-flyout-close" type="button" aria-label="Chiudi">×</button>
       </div>
-      <p class="dock-flyout-lead">Compila i campi che conosci: un revisore verificherà prima della pubblicazione.</p>
+      <p class="dock-flyout-lead">Organizzatori: il modo più rapido è il <strong>link alla pagina ufficiale</strong> dell'evento. Un revisore verifica prima della pubblicazione.</p>
       <div class="panel-section insert-form-root" id="desktopInsertForm">
         ${insertFormFields("")}
         <button id="saveButton" class="btn full" type="button">Invia segnalazione per revisione</button>
@@ -157,7 +158,7 @@ export function renderShell(): string {
       </div>
       <div id="mobileInsertPanel" class="hidden insert-form-root">
         <h2 id="insertMobileTitle">Segnala un evento</h2>
-        <p class="dock-flyout-lead">Compila i campi che conosci: un revisore verificherà prima della pubblicazione.</p>
+        <p class="dock-flyout-lead">Organizzatori: il modo più rapido è il <strong>link alla pagina ufficiale</strong> dell'evento. Un revisore verifica prima della pubblicazione.</p>
         <div class="panel-section">
           ${insertFormFields("Mobile")}
           <button id="saveButtonMobile" class="btn full" type="button">Invia segnalazione per revisione</button>
@@ -218,9 +219,21 @@ function renderFilterWhenOptions(active: DateRangeKey): string {
     .join("");
 }
 
+function insertOrganizerWhatsAppCta(): string {
+  const phone = String(import.meta.env.VITE_ATLAS_OPS_WHATSAPP ?? "").replace(/\D/g, "");
+  if (!phone) return "";
+  const href = buildOrganizerOpsWhatsAppUrl(phone);
+  return `
+    <p class="insert-organizer-wa">
+      <a href="${href}" target="_blank" rel="noopener noreferrer">Sei un organizzatore?</a>
+      Puoi inviarci link e locandina anche su WhatsApp (senza compilare tutto il modulo).
+    </p>`;
+}
+
 function insertFormFields(suffix: string): string {
   const kindName = `submissionKind${suffix}`;
   const contactChannelName = `contactChannel${suffix}`;
+  const preferWhatsApp = suffix === "Mobile";
   return `
     <div class="insert-intro-card">
       <p class="insert-intro-eyebrow">Tipo segnalazione</p>
@@ -239,8 +252,9 @@ function insertFormFields(suffix: string): string {
     </div>
     <input type="hidden" id="related_event_id${suffix}" value="" />
 
-    <label for="event_url${suffix}">Link della pagina dell'evento</label>
-    <input id="event_url${suffix}" type="url" placeholder="https://..." />
+    <label for="event_url${suffix}">Link pagina ufficiale dell'evento (consigliato)</label>
+    <input id="event_url${suffix}" type="url" placeholder="https://comune... o sito organizzatore" />
+    <p class="insert-field-hint">Con il link recuperiamo data, testo e locandina dalla fonte autorizzata — per Pro Loco e Comuni è l'opzione più semplice.</p>
 
     <label for="title${suffix}">Titolo evento *</label>
     <input id="title${suffix}" placeholder="Es. Concerto in piazza" />
@@ -271,26 +285,27 @@ function insertFormFields(suffix: string): string {
       <input type="hidden" id="lng${suffix}" value="" />
     </div>
 
-    <label for="image_url${suffix}">Immagine dell'evento (facoltativa)</label>
-    <input id="image_url${suffix}" type="url" placeholder="https://..." />
+    <label for="image_url${suffix}">Locandina (URL immagine, facoltativo se c'è il link sopra)</label>
+    <input id="image_url${suffix}" type="url" placeholder="https://.../locandina.jpg" />
 
     <label for="description${suffix}" id="descriptionLabel${suffix}">Breve descrizione (facoltativa)</label>
     <textarea id="description${suffix}" placeholder="Informazioni utili sull'evento"></textarea>
 
     <div class="insert-contact-card">
       <p class="insert-intro-eyebrow">Contatto per verifica <span aria-hidden="true">*</span></p>
-      <p class="insert-contact-policy">Solo messaggi scritti (email o WhatsApp). Niente telefonate.</p>
+      <p class="insert-contact-policy">Per la verifica: email o WhatsApp (messaggi scritti). Niente telefonate.</p>
       <div class="insert-segment-row insert-segment-row-compact" role="radiogroup" aria-label="Canale contatto">
         <label class="insert-segment-option insert-segment-option-compact">
-          <input type="radio" name="${contactChannelName}" value="email" class="contact-channel-input" checked />
+          <input type="radio" name="${contactChannelName}" value="email" class="contact-channel-input"${preferWhatsApp ? "" : " checked"} />
           <span class="insert-segment-title">Email</span>
         </label>
         <label class="insert-segment-option insert-segment-option-compact">
-          <input type="radio" name="${contactChannelName}" value="whatsapp" class="contact-channel-input" />
+          <input type="radio" name="${contactChannelName}" value="whatsapp" class="contact-channel-input"${preferWhatsApp ? " checked" : ""} />
           <span class="insert-segment-title">WhatsApp</span>
         </label>
       </div>
-      <input id="contact${suffix}" type="email" inputmode="email" autocomplete="email" placeholder="nome@esempio.it" required />
+      <input id="contact${suffix}" type="${preferWhatsApp ? "tel" : "email"}" inputmode="${preferWhatsApp ? "tel" : "email"}" autocomplete="${preferWhatsApp ? "tel" : "email"}" placeholder="${preferWhatsApp ? "Es. 393331234567" : "nome@esempio.it"}" required />
     </div>
+    ${insertOrganizerWhatsAppCta()}
   `;
 }

@@ -1013,7 +1013,7 @@ export class AtlasApp {
           venue: form.venue || null,
         });
         const confirm = window.confirm(
-          `Segnalazione registrata (rif. ${referenceCode}).\n\nVuoi inviare la conferma su WhatsApp per tracciabilità?`,
+          `Segnalazione registrata (rif. ${referenceCode}).\n\nVuoi aprire WhatsApp per confermare e, se serve, inviare link o locandina ufficiale?`,
         );
         if (confirm) window.open(waUrl, "_blank", "noopener");
       }

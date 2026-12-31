@@ -38,4 +38,4 @@ Poi commit di CSV + seed e riesegui seed su Supabase.
 | `outreach_status` | `listed` → `queued` → `contacted` → … |
 | `source_row_number` | Allineamento con PDF Regione |
 
-Vedi anche [MONETIZZAZIONE.md](../strategia/MONETIZZAZIONE.md) (outreach Fase 5).
+Vedi anche [MONETIZZAZIONE.md](../strategia/MONETIZZAZIONE.md) (outreach Fase 5) e [CANALI_ORGANIZZATORI.md](./CANALI_ORGANIZZATORI.md) (link / WhatsApp / email — priorità e testo invito).
