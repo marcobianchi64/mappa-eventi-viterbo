@@ -1,4 +1,5 @@
 import {
+  applyPublicationStorageFields,
   extractEventDescriptionFromHtml,
   isIntermediaryEventUrl,
   isIntermediaryImageUrl,
@@ -9,18 +10,12 @@ import type { CollectedEvent } from "./types.js";
 import { fetchHtml } from "./connectors/fetch-html.js";
 import { resolveEventImageFromUrlThrottled } from "./resolve-event-image.js";
 
-const PROVENANCE_LABEL = "Segnalazione editoriale";
-
-function provenanceNote(articleUrl: string): string {
-  return `${PROVENANCE_LABEL}: ${articleUrl}`;
-}
-
-/** Nessuna origine trovata: pin con metadati da listing, zero testo/foto copiati dall'editoriale. */
+/** Nessuna origine trovata: metadati da listing; niente citazione/foto/descrizione intermediario. */
 function toMinimalEditorialEvent(item: CollectedEvent, articleUrl: string): CollectedEvent {
   return {
     ...item,
     event_url: articleUrl,
-    description: provenanceNote(articleUrl),
+    description: undefined,
     image_url: undefined,
   };
 }
@@ -41,11 +36,13 @@ export async function enrichCollectedEventCanonical(
   try {
     articleHtml = await fetchHtml(articleUrl);
   } catch {
-    return toMinimalEditorialEvent(item, articleUrl);
+    return applyPublicationStorageFields(toMinimalEditorialEvent(item, articleUrl)) as CollectedEvent;
   }
 
   const officialUrl = pickOfficialOutboundUrl(articleHtml, articleUrl);
-  if (!officialUrl) return toMinimalEditorialEvent(item, articleUrl);
+  if (!officialUrl) {
+    return applyPublicationStorageFields(toMinimalEditorialEvent(item, articleUrl)) as CollectedEvent;
+  }
 
   let description = item.description ?? null;
   let imageUrl: string | null | undefined = item.image_url ?? null;
@@ -54,25 +51,20 @@ export async function enrichCollectedEventCanonical(
   try {
     const officialHtml = await fetchHtml(officialUrl);
     const fromOrigin = extractEventDescriptionFromHtml(officialHtml);
-    if (fromOrigin) {
-      description = [fromOrigin, provenanceNote(articleUrl)].join("\n\n");
-    } else if (!description) {
-      description = provenanceNote(articleUrl);
-    } else if (!description.includes(PROVENANCE_LABEL)) {
-      description = `${description}\n\n${provenanceNote(articleUrl)}`;
-    }
+    if (fromOrigin) description = fromOrigin;
   } catch {
-    if (!description) description = provenanceNote(articleUrl);
+    /* testo opzionale dalla pagina ufficiale */
   }
 
   if (!isHttpUrl(imageUrl)) {
     imageUrl = await resolveEventImageFromUrlThrottled(officialUrl, throttleMs);
   }
 
-  return {
+  const enriched = {
     ...item,
     event_url: officialUrl,
     description: description ?? undefined,
     image_url: imageUrl ?? undefined,
   };
+  return applyPublicationStorageFields(enriched) as CollectedEvent;
 }

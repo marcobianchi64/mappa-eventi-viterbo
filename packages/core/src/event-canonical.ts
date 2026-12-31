@@ -1,9 +1,11 @@
 import { isHttpUrl } from "./safe-url.js";
 import { resolvePageAssetUrl } from "./event-page-image.js";
 
-/** Domini editoriali / aggregatori: `event_url` va risolto verso la pagina dell’organizzatore quando possibile. */
+/** Domini editoriali / aggregatori: non citare né ripubblicare contenuti; cercare origine organizzatore. */
 const INTERMEDIARY_HOST_RE =
-  /(^|\.)viterbotoday\.it$|(^|\.)tusciaup\.it$|(^|\.)today\.it$/i;
+  /(^|\.)viterbotoday\.it$|(^|\.)tusciaup\.it$|(^|\.)tusciaeventi\.it$|(^|\.)tusciaweb\.it$|(^|\.)today\.it$/i;
+
+const INTERMEDIARY_PROVENANCE_LINE_RE = /^(Segnalazione editoriale|Fonte:)/i;
 
 const SKIP_OUTBOUND_HOST_RE =
   /(facebook\.com|instagram\.com|tiktok\.com|youtube\.com|twitter\.com|x\.com|citynews\.|today\.it\/notizie|itunes\.apple\.com|play\.google\.com|iabeurope\.)/i;
@@ -27,7 +29,7 @@ export function isIntermediaryImageUrl(url: string | null | undefined): boolean 
   try {
     const host = new URL(url.trim()).hostname.toLowerCase();
     if (INTERMEDIARY_HOST_RE.test(host)) return true;
-    return host.includes("citynews") || host.includes("viterbotoday");
+    return host.includes("citynews") || host.includes("viterbotoday") || host.includes("tusciaeventi");
   } catch {
     return false;
   }
@@ -108,4 +110,78 @@ export function pickOfficialOutboundUrl(html: string, articleUrl: string): strin
   }
 
   return best?.url ?? null;
+}
+
+/** Rimuove citazioni interne a testate/aggregatori (non per utenti finali). */
+export function stripIntermediaryProvenanceText(description: string | null | undefined): string | null {
+  if (!description?.trim()) return null;
+  const lines = description
+    .split(/\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !INTERMEDIARY_PROVENANCE_LINE_RE.test(line));
+  const joined = lines.join("\n").trim();
+  return joined || null;
+}
+
+/** Link pagina evento mostrabile in app pubblica (no intermediari). */
+export function getPublicEventPageUrl(eventUrl: string | null | undefined): string | null {
+  const trimmed = eventUrl?.trim();
+  if (!trimmed || !isHttpUrl(trimmed) || isIntermediaryEventUrl(trimmed)) return null;
+  return trimmed;
+}
+
+/** Locandina mostrabile in app pubblica. */
+export function getPublicEventImageUrl(
+  imageUrl: string | null | undefined,
+  eventUrl?: string | null,
+): string | null {
+  const raw = imageUrl?.trim();
+  if (!raw || !isHttpUrl(raw) || isIntermediaryImageUrl(raw)) return null;
+  if (isIntermediaryEventUrl(eventUrl)) return null;
+  return raw.startsWith("//") ? `https:${raw}` : raw;
+}
+
+/** Vista pubblica: dati essenziali senza citazione/foto intermediari. */
+export function sanitizeEventForPublicDisplay<T extends { event_url?: string | null; image_url?: string | null; description?: string | null }>(
+  event: T,
+): T {
+  const publicEventUrl = getPublicEventPageUrl(event.event_url);
+  const publicImageUrl = getPublicEventImageUrl(event.image_url, event.event_url);
+  let description = stripIntermediaryProvenanceText(event.description);
+  if (!publicEventUrl) {
+    description = null;
+  }
+  return {
+    ...event,
+    event_url: publicEventUrl,
+    image_url: publicImageUrl,
+    description,
+  };
+}
+
+/** Scrittura DB dopo collect: niente testo/foto/link intermediario in pubblicazione. */
+export function applyPublicationStorageFields<T extends {
+  event_url?: string | null;
+  image_url?: string | null;
+  description?: string | null;
+}>(event: T): T {
+  let description = stripIntermediaryProvenanceText(event.description);
+  let imageUrl = event.image_url;
+  let eventUrl = event.event_url;
+
+  if (isIntermediaryImageUrl(imageUrl)) {
+    imageUrl = null;
+  }
+  if (isIntermediaryEventUrl(eventUrl)) {
+    eventUrl = null;
+    imageUrl = null;
+    description = null;
+  }
+
+  return {
+    ...event,
+    event_url: eventUrl,
+    image_url: imageUrl,
+    description,
+  };
 }

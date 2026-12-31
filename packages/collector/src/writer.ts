@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { eventsLookSimilar, isHttpUrl, type AtlasEvent } from "@atlas/core";
+import { applyPublicationStorageFields, eventsLookSimilar, isHttpUrl, type AtlasEvent } from "@atlas/core";
 import type { CollectedEvent, SourceConnectorConfig, SyncStats } from "./types.js";
 import { geocodeEvent } from "./geocode.js";
 import { shouldAutoPublish, validateCollectedEvent } from "./quality.js";
@@ -36,7 +36,8 @@ export class SupabaseEventWriter {
     const existing = (existingRows ?? []) as AtlasEvent[];
 
     for (const raw of collected) {
-      const item = await enrichCollectedEventCanonical(raw, { throttleMs: 250 });
+      let item = await enrichCollectedEventCanonical(raw, { throttleMs: 250 });
+      item = applyPublicationStorageFields(item) as typeof item;
       const quality = validateCollectedEvent(item);
       if (!quality.ok) {
         stats.skipped += 1;

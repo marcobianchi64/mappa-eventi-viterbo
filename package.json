@@ -29,6 +29,7 @@
     "fix:categories": "npm run build -w @atlas/collector && npm run fix:categories -w @atlas/collector",
     "fix:titles": "npm run build -w @atlas/collector && npm run fix:titles -w @atlas/collector",
     "fix:images": "npm run build -w @atlas/collector && npm run fix:images -w @atlas/collector",
+    "fix:editorial-public": "npm run build -w @atlas/collector && npm run fix:editorial-public -w @atlas/collector",
     "fetch:covers": "node scripts/fetch-category-covers.mjs",
     "prepare:food-covers": "node scripts/prepare-food-covers.mjs",
     "report:images": "npm run build -w @atlas/collector && npm run report:images -w @atlas/collector",

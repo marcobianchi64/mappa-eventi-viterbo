@@ -17,7 +17,7 @@ Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
 
 1. **Collect** da fonti editoriali (`html-viterbotoday`, `html-tusciaup`, …): se `event_url` è sul dominio editoriale, `enrichCollectedEventCanonical` cerca un **link esterno ufficiale** nell’articolo:
    - **Se trovato:** `event_url` organizzatore; descrizione/immagine dalla **pagina ufficiale** + nota segnalazione editoriale.
-   - **Se non trovato:** evento **minimale** (metadati + link articolo), **niente** immagine né testo dall’editoriale.
+   - **Se non trovato:** evento **minimale** in mappa (titolo, data, luogo): **niente** link alla testata, **niente** foto, **niente** citazione in descrizione (né nel form «Migliora»).
 2. **Scoperta / import** con `url_evento` su dominio editoriale: stessa risoluzione prima di salvare.
 3. **Perplexity Search** (Radar): solo **URL candidati** in archivio; eventi strutturati dopo **probe/collect**, non tabelle LLM in auto-pubblicazione.
 

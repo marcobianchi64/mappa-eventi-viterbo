@@ -33,6 +33,7 @@ import {
   type NearRadiusPreset,
   type SavedInterest,
   type UtilitySyncSnapshot,
+  sanitizeEventForPublicDisplay,
 } from "@atlas/core";
 import { fetchVerifiedEvents, fetchVerifiedExperiences, submitUserReport } from "@atlas/supabase-client";
 import { MapService } from "./map/map-service";
@@ -748,7 +749,8 @@ export class AtlasApp {
     setStatus("Compila solo i campi da migliorare e invia la segnalazione.", "success");
   }
 
-  private prefillInsertFromEvent(event: AtlasEvent, mode: SubmissionKind): void {
+  private prefillInsertFromEvent(rawEvent: AtlasEvent, mode: SubmissionKind): void {
+    const event = sanitizeEventForPublicDisplay(rawEvent);
     const toLocalInput = (iso?: string | null) => {
       if (!iso) return "";
       const d = new Date(iso);

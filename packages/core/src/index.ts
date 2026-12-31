@@ -304,11 +304,16 @@ export {
 } from "./event-page-image.js";
 
 export {
+  applyPublicationStorageFields,
   extractArticleOutboundUrls,
   extractEventDescriptionFromHtml,
+  getPublicEventImageUrl,
+  getPublicEventPageUrl,
   isIntermediaryEventUrl,
   isIntermediaryImageUrl,
   pickOfficialOutboundUrl,
+  sanitizeEventForPublicDisplay,
+  stripIntermediaryProvenanceText,
 } from "./event-canonical.js";
 
 export {

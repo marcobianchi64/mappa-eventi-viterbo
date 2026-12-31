@@ -3,6 +3,7 @@ import {
   isIntermediaryEventUrl,
   pickOfficialOutboundUrl,
   extractEventDescriptionFromHtml,
+  sanitizeEventForPublicDisplay,
 } from "@atlas/core";
 
 const ARTICLE = "https://www.viterbotoday.it/eventi/eventi-viterbo-2026-programma.html";
@@ -24,5 +25,16 @@ assert.equal(
   extractEventDescriptionFromHtml(descHtml),
   "Calendario eventi 2026 nel centro storico.",
 );
+
+const raw = {
+  title: "Sagra",
+  event_url: "https://www.tusciaeventi.it/it/foo",
+  image_url: "https://www.tusciaeventi.it/it/wp-content/uploads/x.jpg",
+  description: "Segnalazione editoriale: https://www.viterbotoday.it/x",
+};
+const pub = sanitizeEventForPublicDisplay(raw);
+assert.equal(pub.event_url, null);
+assert.equal(pub.image_url, null);
+assert.equal(pub.description, null);
 
 console.log("verify-canonical-event: ok");

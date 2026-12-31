@@ -2,7 +2,7 @@ import {
   escapeHtml,
   getDisplayCategory,
   getCategoryMeta,
-  isHttpUrl,
+  getPublicEventImageUrl,
   type AtlasEvent,
   type EventCategory,
 } from "@atlas/core";
@@ -31,10 +31,7 @@ function coverSeedAttr(event: AtlasEvent): string {
 
 /** URL locandina reale dell'evento (mai sostituita da foto stock). */
 export function getEventMediaUrl(event: AtlasEvent): string | null {
-  const raw = event.image_url?.trim();
-  if (!raw) return null;
-  const normalized = raw.startsWith("//") ? `https:${raw}` : raw;
-  return isHttpUrl(normalized) ? normalized : null;
+  return getPublicEventImageUrl(event.image_url, event.event_url);
 }
 
 /** Area locandina 16:9 per card elenco eventi. */
