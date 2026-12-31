@@ -38,13 +38,36 @@ export function mountPharmacyPanel(
     all: service?.url ?? snapshot.pharmacies.sourceUrl,
   };
 
-  const render = (): void => {
-    const filtered = filterPharmacies(snapshot.pharmacies.items, state);
-    container.innerHTML = renderPharmacyPanelContent(snapshot, filtered, state, consult);
-    bindPharmacyPanel(container, state, render);
+  const syncQueryFromInput = (): void => {
+    const input = container.querySelector<HTMLInputElement>("[data-pharmacy-search]");
+    if (input) state.query = input.value;
   };
 
-  render();
+  const updatePharmacyResults = (): void => {
+    syncQueryFromInput();
+    const filtered = filterPharmacies(snapshot.pharmacies.items, state);
+    const lead = container.querySelector("[data-pharmacy-lead]");
+    if (lead) {
+      lead.outerHTML = renderPharmacyLeadHtml(snapshot, filtered.length);
+    }
+    const results = container.querySelector("[data-pharmacy-results]");
+    if (results) {
+      results.innerHTML = renderPharmacyResultsHtml(filtered);
+    }
+    container.querySelectorAll("[data-pharmacy-shift]").forEach((button) => {
+      const shift = (button as HTMLButtonElement).dataset.pharmacyShift;
+      button.classList.toggle("active", shift === state.shift);
+    });
+  };
+
+  const renderFull = (): void => {
+    syncQueryFromInput();
+    const filtered = filterPharmacies(snapshot.pharmacies.items, state);
+    container.innerHTML = renderPharmacyPanelContent(snapshot, filtered, state, consult);
+    bindPharmacyPanel(container, state, updatePharmacyResults);
+  };
+
+  renderFull();
 }
 
 export function mountCinemaPanel(container: HTMLElement, snapshot: UtilitySyncSnapshot | null): void {
@@ -63,12 +86,26 @@ export function mountCinemaPanel(container: HTMLElement, snapshot: UtilitySyncSn
   const venues = mergeCinemaVenuesWithRegistry(syncedVenues);
   const state = { mode: "cinemas" as CinemaViewMode, query: "" };
 
-  const render = (): void => {
-    container.innerHTML = renderCinemaPanelContent(snapshot, venues, state);
-    bindCinemaPanel(container, state, render);
+  const syncQueryFromInput = (): void => {
+    const input = container.querySelector<HTMLInputElement>("[data-cinema-search]");
+    if (input) state.query = input.value;
   };
 
-  render();
+  const updateCinemaResults = (): void => {
+    syncQueryFromInput();
+    const body = container.querySelector("[data-cinema-results]");
+    if (body) {
+      body.innerHTML = renderCinemaResultsBody(snapshot, venues, state);
+    }
+  };
+
+  const renderFull = (): void => {
+    syncQueryFromInput();
+    container.innerHTML = renderCinemaPanelContent(snapshot, venues, state);
+    bindCinemaPanel(container, state, updateCinemaResults, renderFull);
+  };
+
+  renderFull();
 }
 
 function renderCinemaVenueCard(venue: UtilityCinemaVenue): string {
@@ -121,6 +158,53 @@ function renderStaleDataNotice(referenceDate: string | undefined, consultUrl: st
   `;
 }
 
+function pharmacyUpdatedLine(snapshot: UtilitySyncSnapshot): string {
+  const dutyDate = snapshot.pharmacies.dutyDate;
+  const dutyIsToday = !dutyDate || dutyDate === todayRome();
+  const pharmacyFetched = snapshot.pharmacies.fetchedAt;
+  if (dutyIsToday) {
+    return pharmacyFetched
+      ? `aggiornato ${escapeHtml(formatUtilitySyncDate(pharmacyFetched))}`
+      : `aggiornato ${escapeHtml(formatUtilitySyncDate(snapshot.syncedAt))}`;
+  }
+  return "serve nuovo sync da PC (Pagine Gialle)";
+}
+
+function renderPharmacyLeadHtml(snapshot: UtilitySyncSnapshot, resultCount: number): string {
+  const dutyDate = snapshot.pharmacies.dutyDate;
+  const dutyLabel = dutyDate ? formatDutyDateLabel(dutyDate) : "oggi";
+  return `<p class="utility-services-lead" data-pharmacy-lead>
+          Turno del <strong>${escapeHtml(dutyLabel)}</strong> · ${resultCount} risultati
+          · ${pharmacyUpdatedLine(snapshot)}
+        </p>`;
+}
+
+function renderPharmacyResultsHtml(items: ReturnType<typeof filterPharmacies>): string {
+  if (items.length === 0) {
+    return `<p class="utility-services-empty">Nessuna farmacia per questo filtro. Prova un altro turno o cerca un comune.</p>`;
+  }
+  return `<div class="utility-sync-items">${items
+    .map((pharmacy) => {
+      const meta = [
+        pharmacy.municipality,
+        pharmacy.address,
+        pharmacy.phone,
+        pharmacy.hoursToday ? `oggi ${pharmacy.hoursToday}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      const inner = `
+              <strong class="utility-sync-item-title">${escapeHtml(pharmacy.name)}</strong>
+              ${meta ? `<span class="utility-sync-item-meta">${escapeHtml(meta)}</span>` : ""}
+            `;
+      if (pharmacy.url) {
+        return `<a class="utility-sync-item" href="${escapeHtml(pharmacy.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+      }
+      return `<div class="utility-sync-item">${inner}</div>`;
+    })
+    .join("")}</div>`;
+}
+
 function renderPharmacyPanelContent(
   snapshot: UtilitySyncSnapshot,
   items: ReturnType<typeof filterPharmacies>,
@@ -128,15 +212,7 @@ function renderPharmacyPanelContent(
   consult: { all: string; map?: string },
 ): string {
   const dutyDate = snapshot.pharmacies.dutyDate;
-  const dutyLabel = dutyDate ? formatDutyDateLabel(dutyDate) : "oggi";
-  const dutyIsToday = !dutyDate || dutyDate === todayRome();
   const staleNotice = renderStaleDataNotice(dutyDate, consult.all);
-  const pharmacyFetched = snapshot.pharmacies.fetchedAt;
-  const updatedLine = dutyIsToday
-    ? pharmacyFetched
-      ? `aggiornato ${escapeHtml(formatUtilitySyncDate(pharmacyFetched))}`
-      : `aggiornato ${escapeHtml(formatUtilitySyncDate(snapshot.syncedAt))}`
-    : "serve nuovo sync da PC (Pagine Gialle)";
 
   const shiftButtons = (["all", "day", "night", "h24"] as const)
     .map((shift) => {
@@ -144,30 +220,6 @@ function renderPharmacyPanelContent(
       return `<button type="button" class="utility-chip${state.shift === shift ? " active" : ""}" data-pharmacy-shift="${shift}">${labels[shift]}</button>`;
     })
     .join("");
-
-  const list =
-    items.length === 0
-      ? `<p class="utility-services-empty">Nessuna farmacia per questo filtro. Prova un altro turno o cerca un comune.</p>`
-      : `<div class="utility-sync-items">${items
-          .map((pharmacy) => {
-            const meta = [
-              pharmacy.municipality,
-              pharmacy.address,
-              pharmacy.phone,
-              pharmacy.hoursToday ? `oggi ${pharmacy.hoursToday}` : "",
-            ]
-              .filter(Boolean)
-              .join(" · ");
-            const inner = `
-              <strong class="utility-sync-item-title">${escapeHtml(pharmacy.name)}</strong>
-              ${meta ? `<span class="utility-sync-item-meta">${escapeHtml(meta)}</span>` : ""}
-            `;
-            if (pharmacy.url) {
-              return `<a class="utility-sync-item" href="${escapeHtml(pharmacy.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
-            }
-            return `<div class="utility-sync-item">${inner}</div>`;
-          })
-          .join("")}</div>`;
 
   const consultLinks = [
     `<a class="utility-sync-source" href="${escapeHtml(consult.all)}" target="_blank" rel="noopener noreferrer">Consulta tutte le opzioni su Pagine Gialle ↗</a>`,
@@ -180,24 +232,67 @@ function renderPharmacyPanelContent(
     <div class="utility-services-list" data-utility-panel="pharmacy">
       <div class="utility-panel-sticky">
         ${staleNotice}
-        <p class="utility-services-lead" data-pharmacy-lead>
-          Turno del <strong>${escapeHtml(dutyLabel)}</strong> · ${items.length} risultati
-          · ${updatedLine}
-        </p>
+        ${renderPharmacyLeadHtml(snapshot, items.length)}
         <div class="utility-panel-toolbar">
           <div class="utility-chip-row" role="group" aria-label="Fascia oraria">${shiftButtons}</div>
           <label class="utility-search">
             <span class="utility-search-label">Cerca comune o farmacia</span>
-            <input type="search" class="utility-search-input" data-pharmacy-search placeholder="Es. Viterbo, Montefiascone…" value="${escapeHtml(state.query)}" />
+            <input
+              type="text"
+              class="utility-search-input"
+              data-pharmacy-search
+              placeholder="Es. Viterbo, Montefiascone…"
+              value="${escapeHtml(state.query)}"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
           </label>
         </div>
       </div>
       <div class="utility-panel-scroll-body" tabindex="0" aria-label="Elenco farmacie">
-        ${list}
+        <div data-pharmacy-results>${renderPharmacyResultsHtml(items)}</div>
         <div class="utility-consult-links">${consultLinks}</div>
       </div>
     </div>
   `;
+}
+
+function renderCinemaResultsBody(
+  snapshot: UtilitySyncSnapshot,
+  venues: UtilityCinemaVenue[],
+  state: { mode: CinemaViewMode; query: string },
+): string {
+  if (state.mode === "cinemas") {
+    const filteredVenues = filterCinemaVenues(venues, state.query);
+    if (filteredVenues.length === 0) {
+      return `<p class="utility-services-empty">Nessun cinema trovato. Prova un altro comune o apri MYmovies.</p>`;
+    }
+    return `<div class="utility-cinema-venues">${filteredVenues.map((venue) => renderCinemaVenueCard(venue)).join("")}</div>`;
+  }
+  const filteredFilms = filterCinemaFilms(snapshot.cinema.items, state.query);
+  if (filteredFilms.length === 0) {
+    return `<p class="utility-services-empty">Nessun film trovato per questa ricerca.</p>`;
+  }
+  return `<div class="utility-cinema-films">${filteredFilms
+    .map((film) => {
+      const showings = film.showings
+        .map((showing) => {
+          const label = showing.town ? `${showing.cinema} (${showing.town})` : showing.cinema;
+          const inner = `<span class="utility-cinema-venue">${escapeHtml(label)}</span> <span class="utility-cinema-times">${escapeHtml(showing.times.join(", "))}</span>`;
+          if (showing.url) {
+            return `<a class="utility-cinema-showing" href="${escapeHtml(showing.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+          }
+          return `<div class="utility-cinema-showing">${inner}</div>`;
+        })
+        .join("");
+      const title = film.url
+        ? `<a class="utility-sync-item-title utility-cinema-title" href="${escapeHtml(film.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(film.title)}</a>`
+        : `<strong class="utility-sync-item-title utility-cinema-title">${escapeHtml(film.title)}</strong>`;
+      return `<article class="utility-cinema-film">${title}<div class="utility-cinema-showings">${showings}</div></article>`;
+    })
+    .join("")}</div>`;
 }
 
 function renderCinemaPanelContent(
@@ -212,38 +307,12 @@ function renderCinemaPanelContent(
     <button type="button" class="utility-chip${state.mode === "cinemas" ? " active" : ""}" data-cinema-mode="cinemas">Per cinema</button>
     <button type="button" class="utility-chip${state.mode === "films" ? " active" : ""}" data-cinema-mode="films">Per film</button>
   `;
-
-  let body = "";
-  if (state.mode === "cinemas") {
-    const filteredVenues = filterCinemaVenues(venues, state.query);
-    body =
-      filteredVenues.length === 0
-        ? `<p class="utility-services-empty">Nessun cinema trovato. Prova un altro comune o apri MYmovies.</p>`
-        : `<div class="utility-cinema-venues">${filteredVenues.map((venue) => renderCinemaVenueCard(venue)).join("")}</div>`;
-  } else {
-    const filteredFilms = filterCinemaFilms(snapshot.cinema.items, state.query);
-    body =
-      filteredFilms.length === 0
-        ? `<p class="utility-services-empty">Nessun film trovato per questa ricerca.</p>`
-        : `<div class="utility-cinema-films">${filteredFilms
-            .map((film) => {
-              const showings = film.showings
-                .map((showing) => {
-                  const label = showing.town ? `${showing.cinema} (${showing.town})` : showing.cinema;
-                  const inner = `<span class="utility-cinema-venue">${escapeHtml(label)}</span> <span class="utility-cinema-times">${escapeHtml(showing.times.join(", "))}</span>`;
-                  if (showing.url) {
-                    return `<a class="utility-cinema-showing" href="${escapeHtml(showing.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
-                  }
-                  return `<div class="utility-cinema-showing">${inner}</div>`;
-                })
-                .join("");
-              const title = film.url
-                ? `<a class="utility-sync-item-title utility-cinema-title" href="${escapeHtml(film.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(film.title)}</a>`
-                : `<strong class="utility-sync-item-title utility-cinema-title">${escapeHtml(film.title)}</strong>`;
-              return `<article class="utility-cinema-film">${title}<div class="utility-cinema-showings">${showings}</div></article>`;
-            })
-            .join("")}</div>`;
-  }
+  const searchLabel =
+    state.mode === "cinemas" ? "Cerca cinema o comune" : "Cerca film o sala";
+  const searchPlaceholder =
+    state.mode === "cinemas"
+      ? "Es. Moderno, Bolsena, Gallery…"
+      : "Es. Odissea, Spider-Man…";
 
   return `
     <div class="utility-services-list" data-utility-panel="cinema">
@@ -254,13 +323,23 @@ function renderCinemaPanelContent(
         <div class="utility-panel-toolbar">
           <div class="utility-chip-row" role="group" aria-label="Vista cinema">${modeButtons}</div>
           <label class="utility-search">
-            <span class="utility-search-label">${state.mode === "cinemas" ? "Cerca cinema o comune" : "Cerca film o sala"}</span>
-            <input type="search" class="utility-search-input" data-cinema-search placeholder="${state.mode === "cinemas" ? "Es. Moderno, Bolsena, Gallery…" : "Es. Odissea, Spider-Man…"}" value="${escapeHtml(state.query)}" />
+            <span class="utility-search-label">${searchLabel}</span>
+            <input
+              type="text"
+              class="utility-search-input"
+              data-cinema-search
+              placeholder="${escapeHtml(searchPlaceholder)}"
+              value="${escapeHtml(state.query)}"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
           </label>
         </div>
       </div>
       <div class="utility-panel-scroll-body" tabindex="0" aria-label="Elenco cinema">
-        ${body}
+        <div data-cinema-results>${renderCinemaResultsBody(snapshot, venues, state)}</div>
         <a class="utility-sync-source" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">
           Programmazione completa su ${escapeHtml(snapshot.cinema.sourceLabel)} ↗
         </a>
@@ -269,59 +348,76 @@ function renderCinemaPanelContent(
   `;
 }
 
-function restoreSearchInputFocus(
-  container: HTMLElement,
-  selector: string,
-  cursorPosition: number,
-): void {
-  const input = container.querySelector<HTMLInputElement>(selector);
-  if (!input) return;
-  input.focus();
-  const pos = Math.min(cursorPosition, input.value.length);
-  input.setSelectionRange(pos, pos);
+type UtilityPanelAbortTarget = HTMLElement & { _utilityPanelAbort?: AbortController };
+
+function replaceUtilityPanelListeners(container: HTMLElement): AbortController {
+  const target = container as UtilityPanelAbortTarget;
+  target._utilityPanelAbort?.abort();
+  const controller = new AbortController();
+  target._utilityPanelAbort = controller;
+  return controller;
 }
 
 function bindPharmacyPanel(
   container: HTMLElement,
   state: { shift: PharmacyShiftFilter; query: string },
-  render: () => void,
+  updateResults: () => void,
 ): void {
-  container.querySelectorAll("[data-pharmacy-shift]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.shift = (button as HTMLButtonElement).dataset.pharmacyShift as PharmacyShiftFilter;
-      render();
-    });
-  });
+  const signal = replaceUtilityPanelListeners(container).signal;
 
-  const search = container.querySelector<HTMLInputElement>("[data-pharmacy-search]");
-  search?.addEventListener("input", () => {
-    const cursor = search.selectionStart ?? search.value.length;
-    state.query = search.value;
-    render();
-    restoreSearchInputFocus(container, "[data-pharmacy-search]", cursor);
-  });
+  container.addEventListener(
+    "click",
+    (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-pharmacy-shift]");
+      if (!button) return;
+      state.shift = button.dataset.pharmacyShift as PharmacyShiftFilter;
+      updateResults();
+    },
+    { signal },
+  );
+
+  container.addEventListener(
+    "input",
+    (event) => {
+      const target = event.target as HTMLElement;
+      if (!target.matches("[data-pharmacy-search]")) return;
+      state.query = (target as HTMLInputElement).value;
+      updateResults();
+    },
+    { signal },
+  );
 }
 
 function bindCinemaPanel(
   container: HTMLElement,
   state: { mode: CinemaViewMode; query: string },
-  render: () => void,
+  updateResults: () => void,
+  renderFull: () => void,
 ): void {
-  container.querySelectorAll("[data-cinema-mode]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.mode = (button as HTMLButtonElement).dataset.cinemaMode as CinemaViewMode;
-      state.query = "";
-      render();
-    });
-  });
+  const signal = replaceUtilityPanelListeners(container).signal;
 
-  const search = container.querySelector<HTMLInputElement>("[data-cinema-search]");
-  search?.addEventListener("input", () => {
-    const cursor = search.selectionStart ?? search.value.length;
-    state.query = search.value;
-    render();
-    restoreSearchInputFocus(container, "[data-cinema-search]", cursor);
-  });
+  container.addEventListener(
+    "click",
+    (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-cinema-mode]");
+      if (!button) return;
+      state.mode = button.dataset.cinemaMode as CinemaViewMode;
+      state.query = "";
+      renderFull();
+    },
+    { signal },
+  );
+
+  container.addEventListener(
+    "input",
+    (event) => {
+      const target = event.target as HTMLElement;
+      if (!target.matches("[data-cinema-search]")) return;
+      state.query = (target as HTMLInputElement).value;
+      updateResults();
+    },
+    { signal },
+  );
 }
 
 function renderExternalFallback(service: AtlasUtilityServiceLink, message: string): string {
