@@ -56,7 +56,7 @@ Meglio legare il run al **gap** che al calendario. Dopo collect + Radar non serv
 3. [ ] Dopo PR **`discovery:auto`** (agente): lanciare **solo a mano** quando serve copertura → file in `docs/operativo/runs/` → **Scoperta** o `npm run import:discovery -- --dry-run` → verifica righe → import reale.
 4. [ ] Alternativa **zero costi API**: ChatGPT nel browser + stessi 4 prompt (`PROMPT_RICERCA_EVENTI.md`) + Scoperta/import come oggi.
 5. [ ] **Verifica manuale** su ogni batch: `url_evento`, comune VT, no duplicati; prime **fonti nuove** validate a mano prima di promuoverle in Radar.
-6. [ ] Outreach Pro Loco VT (tab **Organizzatori**): chiedere link calendario / CSV — copre parte del 30% senza API.
+6. [ ] Outreach Pro Loco VT (tab **Organizzatori**): email invito — **link pagina ufficiale** preferito, oppure comunicata / WhatsApp (`docs/operativo/CANALI_ORGANIZZATORI.md`). Configura `VITE_ATLAS_OPS_WHATSAPP` in `apps/web/.env` per CTA in mappa.
 7. [ ] Gold set ~40 eventi / 60 gg (URL verificati) — per misurare se arriviamo a **recall ≥ 80%** sul pilota.
 
 ### Agente / sviluppo (quando Marco conferma «Perplexity on-demand»)

@@ -355,6 +355,7 @@ export {
   formatDisplayTitle,
   generateSubmissionReference,
   buildSubmissionWhatsAppUrl,
+  buildOrganizerOpsWhatsAppUrl,
 } from "./utils.js";
 
 export {

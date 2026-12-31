@@ -299,6 +299,21 @@ export function buildSubmissionWhatsAppUrl(
   return `https://wa.me/${opsPhoneDigits}?text=${encodeURIComponent(text)}`;
 }
 
+/** Messaggio iniziale per organizzatori che preferiscono solo WhatsApp (senza form). */
+export function buildOrganizerOpsWhatsAppUrl(opsPhoneDigits: string): string {
+  const text = [
+    "Buongiorno, sono un organizzatore (Pro Loco / Comune / associazione).",
+    "Vorrei segnalare eventi su Project Atlas.",
+    "",
+    "Link pagina ufficiale evento (se disponibile):",
+    "[incolla URL]",
+    "",
+    "Oppure descrizione breve + date:",
+    "[testo]",
+  ].join("\n");
+  return `https://wa.me/${opsPhoneDigits}?text=${encodeURIComponent(text)}`;
+}
+
 export function detectContactType(contact: string): "email" | "whatsapp" | "phone" | "other" {
   const value = contact.trim().toLowerCase();
   if (value.includes("@")) return "email";

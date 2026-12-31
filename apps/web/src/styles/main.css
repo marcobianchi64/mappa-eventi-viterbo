@@ -882,6 +882,26 @@ button {
   color: #64748b;
 }
 
+.insert-field-hint {
+  margin: -0.35rem 0 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--atlas-text);
+  opacity: 0.78;
+}
+
+.insert-organizer-wa {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--atlas-border);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.insert-organizer-wa a {
+  font-weight: 600;
+}
+
 .insert-contact-policy {
   margin: 0 0 10px;
   font-size: calc(var(--legend-font) * 0.78);
