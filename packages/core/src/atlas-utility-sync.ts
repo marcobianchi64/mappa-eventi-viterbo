@@ -61,6 +61,8 @@ export interface UtilitySyncSnapshot {
   syncedAt: string;
   pharmacies: UtilitySyncSection<UtilityPharmacyEntry> & {
     consult?: UtilityPharmacyConsultation;
+    /** Ultimo fetch riuscito da Pagine Gialle (ISO), indipendente dal sync cinema. */
+    fetchedAt?: string;
   };
   cinema: UtilitySyncSection<UtilityCinemaFilm> & {
     venues?: UtilityCinemaVenue[];

@@ -88,7 +88,7 @@ export function filterPharmacies(
   const shift = options.shift ?? "all";
   const query = (options.query ?? "").trim().toLowerCase();
 
-  return items.filter((pharmacy) => {
+  const filtered = items.filter((pharmacy) => {
     if (!pharmacyMatchesShift(pharmacy, shift)) return false;
     if (!query) return true;
     const haystack = [pharmacy.name, pharmacy.municipality, pharmacy.address, pharmacy.phone]
@@ -96,6 +96,12 @@ export function filterPharmacies(
       .join(" ")
       .toLowerCase();
     return haystack.includes(query);
+  });
+
+  return filtered.sort((a, b) => {
+    const town = (a.municipality ?? "").localeCompare(b.municipality ?? "", "it");
+    if (town !== 0) return town;
+    return a.name.localeCompare(b.name, "it");
   });
 }
 

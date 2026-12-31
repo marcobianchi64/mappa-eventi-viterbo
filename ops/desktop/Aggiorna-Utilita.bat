@@ -20,5 +20,8 @@ if errorlevel 1 (
 )
 call "%~dp0segna-aggiornamento-locale.bat" utilities
 echo.
+echo Nel log sopra deve comparire la data di OGGI dopo "farmacie di turno per il".
+echo Se vedi un avviso 403 o una data vecchia, il turno in mappa resta errato: riprova piu tardi da casa.
+echo.
 echo Fatto. Ricarica la mappa con Ctrl+F5 (non serve riavviare il dev server).
 pause
