@@ -106,7 +106,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     const pharmacyHtml = await fetchHtml(pharmacyUrl, { retries: 2 });
     const dutyDate = getUtilityDutyDate();
     const pharmacies = attachPharmacyPlaceIds(parsePharmaciesFromPagineGialle(pharmacyHtml, dutyDate));
-    console.log(`  ${pharmacies.length} farmacie di turno per il ${dutyDate}`);
+    console.log(`  ${pharmacies.length} farmacie di turno per il ${dutyDate} (Pagine Gialle OK)`);
     if (pharmacies.length === 0) {
       if (existing?.pharmacies?.items?.length) {
         pharmacyStale = (existing.pharmacies.dutyDate ?? "") !== todayDuty;
@@ -121,6 +121,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
         sourceUrl: pharmacyUrl,
         sourceLabel: "Pagine Gialle",
         dutyDate,
+        fetchedAt: new Date().toISOString(),
         consult: existing?.pharmacies?.consult,
         items: pharmacies,
       };
@@ -220,14 +221,16 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
   const snapshot: UtilitySyncSnapshot = {
     editionId: edition.id,
     territoryId: edition.territoryId,
-    syncedAt:
-      pharmacyLiveFetch || cinemaLiveFetch
-        ? new Date().toISOString()
-        : (existing?.syncedAt ?? new Date().toISOString()),
+    syncedAt: pharmacyLiveFetch
+      ? new Date().toISOString()
+      : (existing?.syncedAt ?? new Date().toISOString()),
     pharmacies: {
       ...pharmaciesBlock,
       sourceUrl: pharmacyUrl,
       sourceLabel: "Pagine Gialle",
+      fetchedAt: pharmacyLiveFetch
+        ? pharmaciesBlock.fetchedAt ?? new Date().toISOString()
+        : pharmaciesBlock.fetchedAt ?? existing?.pharmacies?.fetchedAt,
       consult: pharmaciesBlock.consult ?? {
         all: pharmacyUrl,
         map: `https://www.paginegialle.it/mappa/farmacie-turno/${municipalitySlug}?rk=`,

@@ -101,17 +101,22 @@ function todayRome(): string {
   return new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" });
 }
 
-function renderStaleDataNotice(referenceDate: string | undefined, consultUrl: string): string {
-  if (!referenceDate || referenceDate === todayRome()) return "";
-  const label = new Date(`${referenceDate}T12:00:00`).toLocaleDateString("it-IT", {
+function formatDutyDateLabel(isoDate: string): string {
+  return new Date(`${isoDate}T12:00:00`).toLocaleDateString("it-IT", {
     weekday: "long",
     day: "numeric",
     month: "long",
   });
+}
+
+function renderStaleDataNotice(referenceDate: string | undefined, consultUrl: string): string {
+  if (!referenceDate || referenceDate === todayRome()) return "";
+  const label = formatDutyDateLabel(referenceDate);
   return `
     <p class="utility-stale-notice" role="alert">
-      ⚠️ Turni del <strong>${escapeHtml(label)}</strong>, non ancora aggiornati a oggi.
-      Verifica su <a href="${escapeHtml(consultUrl)}" target="_blank" rel="noopener noreferrer">Pagine Gialle ↗</a>
+      ⚠️ <strong>Turno non di oggi</strong> — stai vedendo il <strong>${escapeHtml(label)}</strong>.
+      Il notturno e le farmacie in elenco possono essere sbagliati finché Pagine Gialle non risponde al sync da PC.
+      <a href="${escapeHtml(consultUrl)}" target="_blank" rel="noopener noreferrer">Controlla il turno reale su Pagine Gialle ↗</a>
     </p>
   `;
 }
@@ -122,16 +127,16 @@ function renderPharmacyPanelContent(
   state: { shift: PharmacyShiftFilter; query: string },
   consult: { all: string; map?: string },
 ): string {
-  const updated = formatUtilitySyncDate(snapshot.syncedAt);
   const dutyDate = snapshot.pharmacies.dutyDate;
-  const dutyLabel = dutyDate
-    ? new Date(`${dutyDate}T12:00:00`).toLocaleDateString("it-IT", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-      })
-    : "oggi";
+  const dutyLabel = dutyDate ? formatDutyDateLabel(dutyDate) : "oggi";
+  const dutyIsToday = !dutyDate || dutyDate === todayRome();
   const staleNotice = renderStaleDataNotice(dutyDate, consult.all);
+  const pharmacyFetched = snapshot.pharmacies.fetchedAt;
+  const updatedLine = dutyIsToday
+    ? pharmacyFetched
+      ? `aggiornato ${escapeHtml(formatUtilitySyncDate(pharmacyFetched))}`
+      : `aggiornato ${escapeHtml(formatUtilitySyncDate(snapshot.syncedAt))}`
+    : "serve nuovo sync da PC (Pagine Gialle)";
 
   const shiftButtons = (["all", "day", "night", "h24"] as const)
     .map((shift) => {
@@ -175,9 +180,9 @@ function renderPharmacyPanelContent(
     <div class="utility-services-list" data-utility-panel="pharmacy">
       <div class="utility-panel-sticky">
         ${staleNotice}
-        <p class="utility-services-lead">
+        <p class="utility-services-lead" data-pharmacy-lead>
           Turno del <strong>${escapeHtml(dutyLabel)}</strong> · ${items.length} risultati
-          · aggiornato ${escapeHtml(updated)}
+          · ${updatedLine}
         </p>
         <div class="utility-panel-toolbar">
           <div class="utility-chip-row" role="group" aria-label="Fascia oraria">${shiftButtons}</div>
@@ -264,6 +269,18 @@ function renderCinemaPanelContent(
   `;
 }
 
+function restoreSearchInputFocus(
+  container: HTMLElement,
+  selector: string,
+  cursorPosition: number,
+): void {
+  const input = container.querySelector<HTMLInputElement>(selector);
+  if (!input) return;
+  input.focus();
+  const pos = Math.min(cursorPosition, input.value.length);
+  input.setSelectionRange(pos, pos);
+}
+
 function bindPharmacyPanel(
   container: HTMLElement,
   state: { shift: PharmacyShiftFilter; query: string },
@@ -278,8 +295,10 @@ function bindPharmacyPanel(
 
   const search = container.querySelector<HTMLInputElement>("[data-pharmacy-search]");
   search?.addEventListener("input", () => {
+    const cursor = search.selectionStart ?? search.value.length;
     state.query = search.value;
     render();
+    restoreSearchInputFocus(container, "[data-pharmacy-search]", cursor);
   });
 }
 
@@ -298,10 +317,11 @@ function bindCinemaPanel(
 
   const search = container.querySelector<HTMLInputElement>("[data-cinema-search]");
   search?.addEventListener("input", () => {
+    const cursor = search.selectionStart ?? search.value.length;
     state.query = search.value;
     render();
+    restoreSearchInputFocus(container, "[data-cinema-search]", cursor);
   });
-
 }
 
 function renderExternalFallback(service: AtlasUtilityServiceLink, message: string): string {
