@@ -83,6 +83,20 @@ export const ATLAS_UTILITY_SERVICE_CATALOG: AtlasUtilityServiceDefinition[] = [
     },
   },
   {
+    id: "cinema-listings-comingsoon-province",
+    kind: "cinema_listings",
+    label: "Programmazione cinema (seconda fonte)",
+    description: "Palinsesto provinciale ComingSoon — integrazione nel sync Atlas.",
+    provider: "ComingSoon",
+    resolution: "province",
+    urlTemplate: "https://www.comingsoon.it/cinema/{municipality_slug}/",
+    icon: "🎬",
+    mode: "atlas_sync_planned",
+    territoryUrlOverrides: {
+      "IT-VT": "https://www.comingsoon.it/cinema/viterbo/",
+    },
+  },
+  {
     id: "cinema-booking-thespace",
     kind: "cinema_booking",
     label: "Prenota al cinema",

@@ -85,6 +85,7 @@ export {
 
 export {
   buildCinemaVenues,
+  mergeCinemaFilms,
   classifyPharmacyShifts,
   filterCinemaFilms,
   filterCinemaVenues,

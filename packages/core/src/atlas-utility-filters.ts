@@ -99,6 +99,50 @@ export function filterPharmacies(
   });
 }
 
+function normalizeCinemaFilmTitle(title: string): string {
+  return title
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function showingKey(showing: UtilityCinemaFilm["showings"][number]): string {
+  return `${showing.cinema}|${showing.town ?? ""}|${showing.times.join(",")}`;
+}
+
+/** Unisce palinsesti da più fonti (MYmovies, ComingSoon, …) senza duplicare sale/orari. */
+export function mergeCinemaFilms(sources: UtilityCinemaFilm[][]): UtilityCinemaFilm[] {
+  const byTitle = new Map<string, UtilityCinemaFilm>();
+
+  for (const films of sources) {
+    for (const film of films) {
+      const key = normalizeCinemaFilmTitle(film.title);
+      if (!key) continue;
+      const existing = byTitle.get(key);
+      if (!existing) {
+        byTitle.set(key, {
+          title: film.title,
+          url: film.url,
+          showings: film.showings.map((s) => ({ ...s, times: [...s.times] })),
+        });
+        continue;
+      }
+      if (!existing.url && film.url) existing.url = film.url;
+      const seen = new Set(existing.showings.map(showingKey));
+      for (const showing of film.showings) {
+        const sk = showingKey(showing);
+        if (seen.has(sk)) continue;
+        seen.add(sk);
+        existing.showings.push({ ...showing, times: [...showing.times] });
+      }
+    }
+  }
+
+  return [...byTitle.values()];
+}
+
 export function buildCinemaVenues(films: UtilityCinemaFilm[]): UtilityCinemaVenue[] {
   const venues = new Map<string, UtilityCinemaVenue>();
 

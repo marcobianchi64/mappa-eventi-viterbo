@@ -1,7 +1,7 @@
 {
   "editionId": "viterbo",
   "territoryId": "IT-VT",
-  "syncedAt": "2026-12-31T13:24:33.325Z",
+  "syncedAt": "2026-12-31T15:07:44.872Z",
   "pharmacies": {
     "sourceUrl": "https://www.paginegialle.it/farmacie-turno/viterbo",
     "sourceLabel": "Pagine Gialle",
@@ -227,7 +227,7 @@
   },
   "cinema": {
     "sourceUrl": "https://www.mymovies.it/cinema/viterbo/provincia/",
-    "sourceLabel": "MYmovies",
+    "sourceLabel": "MYmovies · ComingSoon",
     "items": [
       {
         "title": "BENTORNATI AL SUD",
@@ -260,7 +260,22 @@
     ],
     "venues": [
       {
-        "cinema": "Multisala Moderno",
+        "cinema": "Olimpya",
+        "town": "Acquapendente",
+        "films": [],
+        "placeId": "place-cinema-olimpya-acquapendente",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Arena Marconi",
+        "town": "Bolsena",
+        "url": "https://www.mymovies.it/cinema/viterbo/bolsena/23914/",
+        "films": [],
+        "placeId": "place-cinema-arena-marconi-bolsena",
+        "placeStatus": "seasonal"
+      },
+      {
+        "cinema": "Moderna",
         "town": "Bolsena",
         "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/",
         "films": [
@@ -278,7 +293,107 @@
               "16:00"
             ]
           }
-        ]
+        ],
+        "placeId": "place-cinema-moderno-bolsena",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Tevere",
+        "town": "Castiglione in Teverina",
+        "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/",
+        "films": [],
+        "placeId": "place-cinema-tevere-castiglione",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Florida",
+        "town": "Civita Castellana",
+        "films": [],
+        "placeId": "place-cinema-florida-civita-castellana",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Excelsior",
+        "town": "Cura di Vetralla",
+        "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/",
+        "films": [],
+        "placeId": "place-cinema-excelsior-vetralla",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Cinema Multisala Gallery",
+        "town": "Montefiascone",
+        "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
+        "films": [],
+        "placeId": "place-cinema-gallery-montefiascone",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Multisala Flavia",
+        "town": "Montefiascone",
+        "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/4986/",
+        "films": [],
+        "placeId": "place-cinema-multisala-flavia-montefiascone",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Florida",
+        "town": "Soriano nel Cimino",
+        "films": [],
+        "placeId": "place-cinema-florida-soriano-cimino",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Arena Etrusco Lido",
+        "town": "Tarquinia",
+        "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/20275/",
+        "films": [],
+        "placeId": "place-cinema-arena-etrusco-tarquinia",
+        "placeStatus": "seasonal"
+      },
+      {
+        "cinema": "Etrusco",
+        "town": "Tarquinia",
+        "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/",
+        "films": [],
+        "placeId": "place-cinema-etrusco-tarquinia",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Colombo",
+        "town": "Valentano",
+        "films": [],
+        "placeId": "place-cinema-colombo-valentano",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Albertone Nazionale",
+        "town": "Vasanello",
+        "films": [],
+        "placeId": "place-cinema-albertone-nazionale-vasanello",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Lux",
+        "town": "Viterbo",
+        "films": [],
+        "placeId": "place-cinema-lux-viterbo",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Trento",
+        "town": "Viterbo",
+        "films": [],
+        "placeId": "place-cinema-trento-viterbo",
+        "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Cine Tuscia Village",
+        "town": "Vitorchiano",
+        "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/",
+        "films": [],
+        "placeId": "place-cinema-tuscia-village-vitorchiano",
+        "placeStatus": "unknown"
       }
     ]
   },
@@ -286,313 +401,12 @@
     "cinema": {
       "domain": "cinema",
       "expected": 16,
-      "found": 1,
-      "missing": [
-        {
-          "placeId": "place-cinema-olimpya-acquapendente",
-          "placeName": "Olimpya",
-          "municipality": "Acquapendente",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-arena-marconi-bolsena",
-          "placeName": "Arena Marconi",
-          "municipality": "Bolsena",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "info"
-        },
-        {
-          "placeId": "place-cinema-tevere-castiglione",
-          "placeName": "Tevere",
-          "municipality": "Castiglione in Teverina",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-florida-civita-castellana",
-          "placeName": "Florida",
-          "municipality": "Civita Castellana",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-excelsior-vetralla",
-          "placeName": "Excelsior",
-          "municipality": "Cura di Vetralla",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-multisala-flavia-montefiascone",
-          "placeName": "Multisala Flavia",
-          "municipality": "Montefiascone",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-gallery-montefiascone",
-          "placeName": "Cinema Multisala Gallery",
-          "municipality": "Montefiascone",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-florida-soriano-cimino",
-          "placeName": "Florida",
-          "municipality": "Soriano nel Cimino",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-etrusco-tarquinia",
-          "placeName": "Etrusco",
-          "municipality": "Tarquinia",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-colombo-valentano",
-          "placeName": "Colombo",
-          "municipality": "Valentano",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-albertone-nazionale-vasanello",
-          "placeName": "Albertone Nazionale",
-          "municipality": "Vasanello",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-lux-viterbo",
-          "placeName": "Lux",
-          "municipality": "Viterbo",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-trento-viterbo",
-          "placeName": "Trento",
-          "municipality": "Viterbo",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-tuscia-village-vitorchiano",
-          "placeName": "Cine Tuscia Village",
-          "municipality": "Vitorchiano",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "warning"
-        },
-        {
-          "placeId": "place-cinema-arena-etrusco-tarquinia",
-          "placeName": "Arena Etrusco Lido",
-          "municipality": "Tarquinia",
-          "reason": "Sala censita senza programmazione nel sync odierno",
-          "severity": "info"
-        }
-      ],
-      "checkedAt": "2026-12-31T13:24:33.324Z"
+      "found": 16,
+      "missing": [],
+      "checkedAt": "2026-12-31T15:07:44.872Z"
     }
   },
   "operationalAlerts": [
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-olimpya-acquapendente",
-      "title": "Cinema senza dati: Olimpya",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Acquapendente",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "info",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-arena-marconi-bolsena",
-      "title": "Cinema senza dati: Arena Marconi",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Bolsena",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-tevere-castiglione",
-      "title": "Cinema senza dati: Tevere",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Castiglione in Teverina",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-florida-civita-castellana",
-      "title": "Cinema senza dati: Florida",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Civita Castellana",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-excelsior-vetralla",
-      "title": "Cinema senza dati: Excelsior",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Cura di Vetralla",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-multisala-flavia-montefiascone",
-      "title": "Cinema senza dati: Multisala Flavia",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Montefiascone",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-gallery-montefiascone",
-      "title": "Cinema senza dati: Cinema Multisala Gallery",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Montefiascone",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-florida-soriano-cimino",
-      "title": "Cinema senza dati: Florida",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Soriano nel Cimino",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-etrusco-tarquinia",
-      "title": "Cinema senza dati: Etrusco",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Tarquinia",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-colombo-valentano",
-      "title": "Cinema senza dati: Colombo",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Valentano",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-albertone-nazionale-vasanello",
-      "title": "Cinema senza dati: Albertone Nazionale",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Vasanello",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-lux-viterbo",
-      "title": "Cinema senza dati: Lux",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Viterbo",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-trento-viterbo",
-      "title": "Cinema senza dati: Trento",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Viterbo",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "warning",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-tuscia-village-vitorchiano",
-      "title": "Cinema senza dati: Cine Tuscia Village",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Vitorchiano",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
-    {
-      "alertType": "place_silent",
-      "severity": "info",
-      "territoryId": "IT-VT",
-      "placeId": "place-cinema-arena-etrusco-tarquinia",
-      "title": "Cinema senza dati: Arena Etrusco Lido",
-      "message": "Sala censita senza programmazione nel sync odierno",
-      "details": {
-        "domain": "cinema",
-        "municipality": "Tarquinia",
-        "checkedAt": "2026-12-31T13:24:33.324Z"
-      }
-    },
     {
       "alertType": "stale_data",
       "severity": "warning",

@@ -6,6 +6,7 @@ import {
   buildCinemaVenues,
   checkCinemaCoverage,
   coverageToAlerts,
+  mergeCinemaVenuesWithRegistry,
   resolveUtilityServiceUrl,
   type AtlasEdition,
   type AtlasUtilityServiceKind,
@@ -16,7 +17,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchHtml } from "../connectors/fetch-html.js";
 import { getUtilityDutyDate, parsePharmaciesFromPagineGialle } from "./parse-pharmacies.js";
-import { parseCinemaFromMyMovies } from "./parse.js";
+import { fetchMergedCinemaListings } from "./fetch-cinema-listings.js";
 import { UtilitySyncWriter } from "./persist.js";
 import { publishPublicUtilitySnapshot } from "./publish-public-snapshot.js";
 
@@ -66,6 +67,12 @@ function resolveEditionServiceUrl(
   return null;
 }
 
+function resolveEditionServiceUrlById(edition: AtlasEdition, serviceId: string): string | null {
+  const definition = ATLAS_UTILITY_SERVICE_CATALOG.find((service) => service.id === serviceId);
+  if (!definition) return null;
+  return resolveUtilityServiceUrl(definition, edition);
+}
+
 function defaultOutputPath(editionId: string): string {
   return resolve(__dirname, `../../../../apps/web/public/data/utilities/${editionId}.json`);
 }
@@ -74,6 +81,10 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
   const edition = options.edition ?? ATLAS_EDITION;
   const pharmacyUrl = resolveEditionServiceUrl(edition, "pharmacy_duty");
   const cinemaUrl = resolveEditionServiceUrl(edition, "cinema_listings");
+  const comingSoonCinemaUrl = resolveEditionServiceUrlById(
+    edition,
+    "cinema-listings-comingsoon-province",
+  );
 
   if (!pharmacyUrl) {
     throw new Error(`URL farmacie non configurato per edizione ${edition.id}`);
@@ -126,22 +137,38 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     }
   }
 
-  console.log(`→ Cinema (${edition.id}): ${cinemaUrl}`);
+  console.log(
+    `→ Cinema (${edition.id}): ${cinemaUrl}${comingSoonCinemaUrl ? ` + ${comingSoonCinemaUrl}` : ""}`,
+  );
   let cinema = existing?.cinema.items ?? [];
-  let venues = existing?.cinema.venues ?? buildCinemaVenues(cinema);
+  let venues =
+    existing?.cinema.venues ??
+    mergeCinemaVenuesWithRegistry(buildCinemaVenues(cinema));
+  let cinemaSourceLabel = existing?.cinema.sourceLabel ?? "MYmovies";
   let cinemaStale = false;
   let cinemaLiveFetch = false;
   try {
-    const cinemaHtml = await fetchHtml(cinemaUrl, { retries: 2 });
-    cinema = parseCinemaFromMyMovies(cinemaHtml);
-    console.log(`  ${cinema.length} film in programmazione`);
-    venues = buildCinemaVenues(cinema);
+    const merged = await fetchMergedCinemaListings({
+      mymoviesUrl: cinemaUrl,
+      comingSoonProvinceUrl: comingSoonCinemaUrl ?? undefined,
+    });
+    cinema = merged.films;
+    cinemaSourceLabel = merged.sourceLabels.length ? merged.sourceLabels.join(" · ") : "MYmovies";
+    const rawVenues = buildCinemaVenues(cinema);
+    venues = mergeCinemaVenuesWithRegistry(rawVenues);
     cinemaLiveFetch = cinema.length > 0;
+    const withShowtimes = venues.filter((venue) => venue.films.length > 0).length;
+    console.log(
+      `  ${cinema.length} film · ${withShowtimes} sale con orari (fonti: ${cinemaSourceLabel || "—"})`,
+    );
   } catch (error) {
     if (allowCinemaStale && existing?.cinema?.items?.length) {
       cinemaStale = true;
       cinema = existing.cinema.items;
-      venues = existing.cinema.venues ?? buildCinemaVenues(cinema);
+      venues =
+        existing.cinema.venues ??
+        mergeCinemaVenuesWithRegistry(buildCinemaVenues(cinema));
+      cinemaSourceLabel = existing.cinema.sourceLabel ?? cinemaSourceLabel;
       console.warn(
         `  ⚠ Cinema: fetch fallito (${(error as Error).message}); uso snapshot del ${existing.syncedAt}`,
       );
@@ -208,7 +235,7 @@ export async function syncUtilities(options: SyncUtilitiesOptions = {}): Promise
     },
     cinema: {
       sourceUrl: cinemaUrl,
-      sourceLabel: "MYmovies",
+      sourceLabel: cinemaSourceLabel,
       items: cinema,
       venues,
     },
