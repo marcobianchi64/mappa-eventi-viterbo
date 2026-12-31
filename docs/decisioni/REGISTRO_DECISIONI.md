@@ -217,3 +217,13 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Ridurre rischio diritto d’autore / concorrenza con testate; allineamento al valore per organizzatori.
 
 **Conseguenze:** `enrichCollectedEventCanonical` in collector; `packages/core/src/event-canonical.ts`; doc `POLITICA_CONTENUTI_E_FONTI.md`.
+
+---
+
+## 2026-12-31 — Nessun testo copiato da aggregatori (caso Eventi della Tuscia)
+
+**Decisione:** In tutta l’app (scheda, Info, Migliora, DB) **non** mostrare link né corpo redazionale di aggregatori concorrenti. Se non c’è origine organizzatore: **scheda essenziale Atlas**; se c’è origine: link, foto e testo solo da lì. Locandine intermediarie mai ripubblicate.
+
+**Motivazione:** Caso Vitorchiano (articolo Eventi della Tuscia in Info + descrizione clonata); rischio plagio/concorrenza.
+
+**Conseguenze:** `eventidellatuscia.it` in lista intermediari; `buildMinimalEventDescription` / `isEditorialProseDescription`; RSS senza excerpt; `fix:editorial-public` esteso.

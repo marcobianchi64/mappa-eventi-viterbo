@@ -1,3 +1,4 @@
+import { buildMinimalEventDescription } from "@atlas/core";
 import { XMLParser } from "fast-xml-parser";
 import type { CollectedEvent } from "../types.js";
 import {
@@ -64,7 +65,6 @@ export async function collectTusciaEventiRss(feedUrl: string): Promise<Collected
     out.push({
       external_id: link,
       title,
-      description: stripHtml(String(item.description ?? "")).slice(0, 500) || undefined,
       start_date: start.toISOString(),
       end_date: end?.toISOString() ?? null,
       venue: parsed.venue,
@@ -100,7 +100,13 @@ export async function collectEventiTusciaRss(feedUrl: string): Promise<Collected
     out.push({
       external_id: link,
       title,
-      description: stripHtml(String(item.description ?? "")).slice(0, 500) || undefined,
+      description: buildMinimalEventDescription({
+        title,
+        start_date: startDate.toISOString(),
+        end_date: end?.toISOString() ?? null,
+        venue: city,
+        city,
+      }),
       start_date: startDate.toISOString(),
       end_date: end?.toISOString() ?? null,
       venue: city,

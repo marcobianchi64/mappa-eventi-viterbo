@@ -210,6 +210,11 @@ export async function importDiscoveryText(options: ImportDiscoveryOptions): Prom
 
     const { applyPublicationStorageFields } = await import("@atlas/core");
     const publication = applyPublicationStorageFields({
+      title: row.titolo.trim(),
+      start_date: start.toISOString(),
+      end_date: end?.toISOString() ?? null,
+      venue: row.luogo?.trim() || null,
+      city: comune,
       event_url: pageUrl || null,
       image_url: imageUrl,
       description: descriptionParts.join("\n") || null,

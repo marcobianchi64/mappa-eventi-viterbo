@@ -1,9 +1,32 @@
 import { isHttpUrl } from "./safe-url.js";
 import { resolvePageAssetUrl } from "./event-page-image.js";
+import { formatEventSchedule } from "./event-schedule.js";
+import { getEventDisplayTitle } from "./title-format.js";
+import type { AtlasEvent } from "./types/event.js";
 
 /** Domini editoriali / aggregatori: non citare né ripubblicare contenuti; cercare origine organizzatore. */
 const INTERMEDIARY_HOST_RE =
-  /(^|\.)viterbotoday\.it$|(^|\.)tusciaup\.it$|(^|\.)tusciaeventi\.it$|(^|\.)tusciaweb\.it$|(^|\.)today\.it$/i;
+  /(^|\.)viterbotoday\.it$|(^|\.)tusciaup\.it$|(^|\.)tusciaeventi\.it$|(^|\.)tusciaweb\.it$|(^|\.)eventidellatuscia\.it$|(^|\.)today\.it$/i;
+
+const EDITORIAL_PROSE_MARKER_RE =
+  /l['\u2019]?articolo\s*\||promosso dall|amministrazione comunale|prosegue con|fine settimana,?\s+l['\u2019]?ultimo|\[\s*\.\.\.\s*\]/i;
+
+export type EventPublicationFields = Pick<
+  AtlasEvent,
+  "title" | "start_date" | "end_date" | "venue" | "city" | "event_url" | "image_url" | "description"
+>;
+
+function decodeBasicHtmlEntities(text: string): string {
+  return text
+    .replace(/&#(\d+);/g, (_, code) => {
+      const n = Number(code);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : _;
+    })
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'");
+}
 
 const INTERMEDIARY_PROVENANCE_LINE_RE = /^(Segnalazione editoriale|Fonte:)/i;
 
@@ -29,7 +52,12 @@ export function isIntermediaryImageUrl(url: string | null | undefined): boolean 
   try {
     const host = new URL(url.trim()).hostname.toLowerCase();
     if (INTERMEDIARY_HOST_RE.test(host)) return true;
-    return host.includes("citynews") || host.includes("viterbotoday") || host.includes("tusciaeventi");
+    return (
+      host.includes("citynews") ||
+      host.includes("viterbotoday") ||
+      host.includes("tusciaeventi") ||
+      host.includes("eventidellatuscia")
+    );
   } catch {
     return false;
   }
@@ -112,6 +140,33 @@ export function pickOfficialOutboundUrl(html: string, articleUrl: string): strin
   return best?.url ?? null;
 }
 
+/** Testo copiato da articoli di aggregatori/editori (da non mostrare né salvare). */
+export function isEditorialProseDescription(description: string | null | undefined): boolean {
+  if (!description?.trim()) return false;
+  const plain = decodeBasicHtmlEntities(description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).trim();
+  if (EDITORIAL_PROSE_MARKER_RE.test(plain)) return true;
+  if (plain.length < 120) return false;
+  const sentenceHints = (plain.match(/[.!?]/g) ?? []).length;
+  return plain.length >= 220 && sentenceHints >= 2;
+}
+
+/**
+ * Scheda essenziale Atlas (titolo, luogo, date) senza riprendere formulazioni di terzi.
+ */
+export function buildMinimalEventDescription(event: Pick<AtlasEvent, "title" | "start_date" | "end_date" | "venue" | "city">): string {
+  const title = getEventDisplayTitle(event as AtlasEvent);
+  const place =
+    [event.venue, event.city]
+      .map((v) => v?.trim())
+      .filter(Boolean)
+      .join(", ") || "provincia di Viterbo";
+  const when = formatEventSchedule(event);
+  const chunks: string[] = [`Appuntamento a ${place}.`];
+  if (title) chunks.push(title.endsWith(".") ? title : `${title}.`);
+  if (when) chunks.push(`Date: ${when}.`);
+  return chunks.join(" ").replace(/\s+/g, " ").trim();
+}
+
 /** Rimuove citazioni interne a testate/aggregatori (non per utenti finali). */
 export function stripIntermediaryProvenanceText(description: string | null | undefined): string | null {
   if (!description?.trim()) return null;
@@ -142,15 +197,13 @@ export function getPublicEventImageUrl(
 }
 
 /** Vista pubblica: dati essenziali senza citazione/foto intermediari. */
-export function sanitizeEventForPublicDisplay<T extends { event_url?: string | null; image_url?: string | null; description?: string | null }>(
-  event: T,
-): T {
-  const publicEventUrl = getPublicEventPageUrl(event.event_url);
-  const publicImageUrl = getPublicEventImageUrl(event.image_url, event.event_url);
-  let description = stripIntermediaryProvenanceText(event.description);
-  if (!publicEventUrl) {
-    description = null;
-  }
+export function sanitizeEventForPublicDisplay<T extends EventPublicationFields>(event: T): T {
+  const stored = applyPublicationStorageFields(event);
+  const publicEventUrl = getPublicEventPageUrl(stored.event_url);
+  const publicImageUrl = getPublicEventImageUrl(stored.image_url, stored.event_url);
+  const description =
+    stored.description?.trim() ||
+    buildMinimalEventDescription(event);
   return {
     ...event,
     event_url: publicEventUrl,
@@ -160,11 +213,7 @@ export function sanitizeEventForPublicDisplay<T extends { event_url?: string | n
 }
 
 /** Scrittura DB dopo collect: niente testo/foto/link intermediario in pubblicazione. */
-export function applyPublicationStorageFields<T extends {
-  event_url?: string | null;
-  image_url?: string | null;
-  description?: string | null;
-}>(event: T): T {
+export function applyPublicationStorageFields<T extends EventPublicationFields>(event: T): T {
   let description = stripIntermediaryProvenanceText(event.description);
   let imageUrl = event.image_url;
   let eventUrl = event.event_url;
@@ -175,7 +224,9 @@ export function applyPublicationStorageFields<T extends {
   if (isIntermediaryEventUrl(eventUrl)) {
     eventUrl = null;
     imageUrl = null;
-    description = null;
+    description = buildMinimalEventDescription(event);
+  } else if (isEditorialProseDescription(description)) {
+    description = buildMinimalEventDescription(event);
   }
 
   return {

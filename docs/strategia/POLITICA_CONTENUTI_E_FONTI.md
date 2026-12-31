@@ -10,17 +10,17 @@ Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
 |-------|----------------|
 | **Organizzatore** | Pin, dati essenziali, link alla **pagina ufficiale**; contenuto ricco (testo/locandina) dalla **origine** quando possibile. |
 | **Intermediario / editore** (es. sezione eventi di un giornale locale) | Solo **segnalazione**: metadati minimi + link verso l’**organizzatore**; **non** riusiamo articolo, foto del portale come contenuto principale. |
-| **Mancanza origine** | **Non scartiamo** l’evento: pin **minimale** (titolo, data, luogo, link alla segnalazione editoriale), **senza** descrizione/foto copiate dal giornale. In seguito: testo breve **nostro** (AI se serve) e immagine **illustrativa** opzionale. |
-| **Locandina** | **Sì** se è sulla **pagina ufficiale** (Open Graph / immagine organizzatore): la usiamo. **No** al riuso del file sul CDN del giornale. **Leggere** la locandina (OCR/vision) per estrarre orario e dettagli è ammesso **solo** su immagine dell’organizzatore, non per clonare la grafica della testata — roadmap tecnica opzionale. |
+| **Mancanza origine** | **Non scartiamo** l’evento: pin con titolo, data, luogo e **scheda essenziale Atlas** (`buildMinimalEventDescription`, formulazione propria). **Niente** link alla testata/aggregatore (es. Eventi della Tuscia, Tuscia Eventi), **niente** testo lungo copiato dal feed, **niente** locandine dagli intermediari. Pulsante **Info** solo se esiste URL **organizzatore**. |
+| **Locandina** | **Sì** solo dalla **pagina ufficiale**. Locandina su aggregatore: **non** mostriamo né salviamo il file; estrazione dati da grafica (OCR) solo su immagine organizzatore — roadmap; nel frattempo **cover di categoria** Atlas. |
 
 ## Automatismi in codice
 
 1. **Collect** da fonti editoriali (`html-viterbotoday`, `html-tusciaup`, …): se `event_url` è sul dominio editoriale, `enrichCollectedEventCanonical` cerca un **link esterno ufficiale** nell’articolo:
-   - **Se trovato:** `event_url` organizzatore; descrizione/immagine dalla **pagina ufficiale** + nota segnalazione editoriale.
-   - **Se non trovato:** evento **minimale** in mappa (titolo, data, luogo): **niente** link alla testata, **niente** foto, **niente** citazione in descrizione (né nel form «Migliora»).
+   - **Se trovato:** `event_url` organizzatore; descrizione/immagine dalla **pagina ufficiale**.
+   - **Se non trovato:** **niente** link intermediario, **niente** foto intermediaria, descrizione = **scheda essenziale Atlas** (mai il corpo dell’articolo RSS).
 2. **Scoperta / import** con `url_evento` su dominio editoriale: stessa risoluzione prima di salvare.
 3. **Perplexity Search** (Radar): solo **URL candidati** in archivio; eventi strutturati dopo **probe/collect**, non tabelle LLM in auto-pubblicazione.
-4. **App pubblica:** niente link citazione né locandine da domini intermediari (ViterboToday, TusciaUp, TusciaEventi, …); form «Migliora evento» usa la stessa vista. Senza immagine approvata → **cover di categoria** Atlas. Ripulitura eventi già in DB: `npm run fix:editorial-public`.
+4. **App pubblica:** domini intermediari includono anche `eventidellatuscia.it`; `isEditorialProseDescription` sostituisce testi lunghi copiati; form «Migliora evento» usa la stessa vista. Senza immagine approvata → **cover di categoria** Atlas. Ripulitura eventi già in DB: `npm run fix:editorial-public`.
 
 ## Ricerca ibrida (costo / beneficio — dic 2026)
 

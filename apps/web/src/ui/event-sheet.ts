@@ -195,7 +195,7 @@ export function openFestivalEventSheet(
     });
   });
   content.querySelector('[data-action="festival-info"]')?.addEventListener("click", () => {
-    const url = group.events.find((e) => isHttpUrl(e.event_url))?.event_url;
+    const url = group.events.map((e) => getPublicEventPageUrl(e.event_url)).find((u) => isHttpUrl(u));
     if (!openHttpUrl(url)) onToast("Nessuna pagina ufficiale indicata per questa manifestazione.");
   });
 
