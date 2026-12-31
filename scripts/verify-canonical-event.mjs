@@ -4,6 +4,7 @@ import {
   pickOfficialOutboundUrl,
   extractEventDescriptionFromHtml,
   sanitizeEventForPublicDisplay,
+  inferCategoryFromTitle,
 } from "@atlas/core";
 
 const ARTICLE = "https://www.viterbotoday.it/eventi/eventi-viterbo-2026-programma.html";
@@ -36,5 +37,10 @@ const pub = sanitizeEventForPublicDisplay(raw);
 assert.equal(pub.event_url, null);
 assert.equal(pub.image_url, null);
 assert.equal(pub.description, null);
+
+assert.equal(
+  inferCategoryFromTitle("8ª Manifestazione Tradizioni Popolari Centrostoriche di Calvi"),
+  "culture",
+);
 
 console.log("verify-canonical-event: ok");

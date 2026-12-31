@@ -20,6 +20,7 @@ Atlas è un’**agenda con pin affidabili**, non un clone di testate o portali.
    - **Se non trovato:** evento **minimale** in mappa (titolo, data, luogo): **niente** link alla testata, **niente** foto, **niente** citazione in descrizione (né nel form «Migliora»).
 2. **Scoperta / import** con `url_evento` su dominio editoriale: stessa risoluzione prima di salvare.
 3. **Perplexity Search** (Radar): solo **URL candidati** in archivio; eventi strutturati dopo **probe/collect**, non tabelle LLM in auto-pubblicazione.
+4. **App pubblica:** niente link citazione né locandine da domini intermediari (ViterboToday, TusciaUp, TusciaEventi, …); form «Migliora evento» usa la stessa vista. Senza immagine approvata → **cover di categoria** Atlas. Ripulitura eventi già in DB: `npm run fix:editorial-public`.
 
 ## Ricerca ibrida (costo / beneficio — dic 2026)
 

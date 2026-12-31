@@ -208,6 +208,13 @@ export async function importDiscoveryText(options: ImportDiscoveryOptions): Prom
       }
     }
 
+    const { applyPublicationStorageFields } = await import("@atlas/core");
+    const publication = applyPublicationStorageFields({
+      event_url: pageUrl || null,
+      image_url: imageUrl,
+      description: descriptionParts.join("\n") || null,
+    });
+
     const { error } = await client.from("events").insert({
       title: row.titolo.trim(),
       category: resolveEventCategory(row.categoria, row.titolo, [row.note ?? "", row.luogo ?? ""]),
@@ -217,9 +224,9 @@ export async function importDiscoveryText(options: ImportDiscoveryOptions): Prom
       city: comune,
       comune,
       province: "Viterbo",
-      event_url: pageUrl || null,
-      image_url: imageUrl,
-      description: descriptionParts.join("\n"),
+      event_url: publication.event_url,
+      image_url: publication.image_url,
+      description: publication.description,
       lat: place.lat,
       lng: place.lng,
       source_id: MANUAL_DISCOVERY_SOURCE_ID,

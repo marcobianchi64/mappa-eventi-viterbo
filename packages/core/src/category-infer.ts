@@ -100,8 +100,8 @@ export function inferCategoryFromTitle(title: string): EventCategory | null {
   if (!blob) return null;
   if (matchesKeyword(blob, FAMILIES_TITLE_KEYWORDS)) return "families";
   if (matchesKeyword(blob, SPORT_TITLE_KEYWORDS)) return "sport";
-  if (matchesKeyword(blob, FOOD_TITLE_KEYWORDS)) return "food";
   if (matchesKeyword(blob, CULTURE_TITLE_KEYWORDS)) return "culture";
+  if (matchesKeyword(blob, FOOD_TITLE_KEYWORDS)) return "food";
   if (/\b(dj|jazz|live music)\b/.test(blob)) return "music";
   return null;
 }
@@ -112,11 +112,11 @@ function inferFromBlob(blob: string): EventCategory {
   }
   if (/\b(bambin|famigl|kids|ragazzi)\b/.test(blob)) return "families";
 
+  if (matchesKeyword(blob, CULTURE_TITLE_KEYWORDS)) return "culture";
+
   if (matchesKeyword(blob, FOOD_TITLE_KEYWORDS)) return "food";
 
   if (/\b(musica|concerto|dj|jazz|live music)\b/.test(blob)) return "music";
-
-  if (matchesKeyword(blob, CULTURE_TITLE_KEYWORDS)) return "culture";
 
   return "other";
 }
