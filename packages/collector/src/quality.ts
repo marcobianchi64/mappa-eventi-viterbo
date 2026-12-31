@@ -1,3 +1,4 @@
+import { isHttpUrl } from "@atlas/core";
 import type { CollectedEvent } from "./types.js";
 import { isPastEvent } from "./normalize.js";
 
@@ -11,7 +12,7 @@ export function validateCollectedEvent(event: CollectedEvent): QualityResult {
 
   if (!event.title?.trim()) reasons.push("titolo mancante");
   if (!event.start_date) reasons.push("data inizio mancante");
-  if (!event.event_url) reasons.push("link mancante");
+  if (!event.event_url?.trim() && !isHttpUrl(event.external_id)) reasons.push("link mancante");
   if (!event.external_id) reasons.push("external_id mancante");
   if (isPastEvent(event.end_date, event.start_date)) reasons.push("evento passato");
 

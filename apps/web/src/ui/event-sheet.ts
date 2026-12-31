@@ -9,6 +9,7 @@ import {
   getFestivalPinTitle,
   getCategoryMeta,
   isFestivalAppointmentPast,
+  getPublicEventPageUrl,
   isHttpUrl,
   linkifyPlainText,
   openHttpUrl,
@@ -59,7 +60,8 @@ export function openEventSheet(
     : `<button class="stable-event-action" data-action="no-directions" type="button" title="Posizione non verificata con sufficiente certezza"><span>📍</span>Guidami</button>`;
 
   const shareUrl = createEventShareUrl(event, window.location.origin + window.location.pathname);
-  const hasOfficialUrl = isHttpUrl(event.event_url);
+  const officialPageUrl = getPublicEventPageUrl(event.event_url);
+  const hasOfficialUrl = Boolean(officialPageUrl);
   const officialAction = hasOfficialUrl
     ? `<button class="stable-event-action" data-action="official" type="button"><span>ℹ️</span>Info</button>`
     : `<button class="stable-event-action" data-action="no-official" type="button"><span>ℹ️</span>Info</button>`;
@@ -110,7 +112,7 @@ export function openEventSheet(
     );
   });
   content.querySelector('[data-action="official"]')?.addEventListener("click", () => {
-    if (!openHttpUrl(event.event_url)) {
+    if (!openHttpUrl(officialPageUrl)) {
       onToast("Link ufficiale non valido o assente.");
     }
   });

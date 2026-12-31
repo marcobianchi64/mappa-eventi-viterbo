@@ -10,6 +10,7 @@ import {
   type ReviewStatus,
   type SourceInput,
   type UtilitySyncSnapshot,
+  sanitizeEventForPublicDisplay,
 } from "@atlas/core";
 
 export interface SupabaseConfig {
@@ -60,7 +61,7 @@ export async function fetchVerifiedEvents(): Promise<AtlasEvent[]> {
     offset += pageSize;
   }
 
-  return all;
+  return all.map((event) => sanitizeEventForPublicDisplay(event));
 }
 
 export async function fetchEventById(id: string): Promise<AtlasEvent | null> {
@@ -75,7 +76,7 @@ export async function fetchEventById(id: string): Promise<AtlasEvent | null> {
   if (error) throw new Error(error.message);
   const event = (data as AtlasEvent | null) ?? null;
   if (event?.archived === true) return null;
-  return event;
+  return event ? sanitizeEventForPublicDisplay(event) : null;
 }
 
 // ---------------------------------------------------------------------------

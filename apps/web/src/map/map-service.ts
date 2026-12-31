@@ -16,7 +16,7 @@ import {
   getFestivalPinTitle,
   FESTIVAL_MAP_TOOLTIP_PREVIEW_MAX,
   isFestivalAppointmentPast,
-  isHttpUrl,
+  getPublicEventImageUrl,
   ATLAS_MAP_TOOLTIP_CLASS,
   createAtlasDraftMarkerIcon,
   createAtlasExperienceMarkerIcon,
@@ -111,10 +111,10 @@ export class MapService {
     const title = escapeHtml(getEventDisplayTitle(event));
     const venue = escapeHtml(location.placeLabel);
     const categoryCover = renderMapTooltipCategoryCover(event);
-    const image =
-      isHttpUrl(event.image_url)
-        ? `<img src="${escapeHtml(event.image_url)}" alt="${title}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`
-        : categoryCover;
+    const mediaUrl = getPublicEventImageUrl(event.image_url, event.event_url);
+    const image = mediaUrl
+      ? `<img src="${escapeHtml(mediaUrl)}" alt="${title}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`
+      : categoryCover;
 
     return `
       <div class="event-preview">
