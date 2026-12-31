@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import {
   isIntermediaryEventUrl,
+  isEditorialProseDescription,
   pickOfficialOutboundUrl,
   extractEventDescriptionFromHtml,
   sanitizeEventForPublicDisplay,
+  buildMinimalEventDescription,
   inferCategoryFromTitle,
 } from "@atlas/core";
 
@@ -36,7 +38,37 @@ const raw = {
 const pub = sanitizeEventForPublicDisplay(raw);
 assert.equal(pub.event_url, null);
 assert.equal(pub.image_url, null);
-assert.equal(pub.description, null);
+assert.equal(isEditorialProseDescription(pub.description), false);
+
+assert.equal(isIntermediaryEventUrl("https://www.eventidellatuscia.it/natale-vitorchiano/"), true);
+
+const vitorchianoProse =
+  "2026-2027, promosso dall'amministrazione comunale di Vitorchiano in stretta collaborazione con associazioni [...]";
+assert.equal(isEditorialProseDescription(vitorchianoProse), true);
+
+const minimal = buildMinimalEventDescription({
+  title: "Natale Vitorchianese",
+  start_date: "2026-12-06T00:00:00.000Z",
+  end_date: "2027-01-06T00:00:00.000Z",
+  venue: "Vitorchiano",
+  city: "Vitorchiano",
+});
+assert.match(minimal, /Vitorchiano/);
+assert.doesNotMatch(minimal, /promosso dall/i);
+
+const competitor = {
+  title: "Natale Vitorchianese",
+  start_date: "2026-12-06T00:00:00.000Z",
+  end_date: "2027-01-06T00:00:00.000Z",
+  venue: "Vitorchiano",
+  city: "Vitorchiano",
+  event_url: "https://www.eventidellatuscia.it/foo",
+  image_url: null,
+  description: vitorchianoProse,
+};
+const cleaned = sanitizeEventForPublicDisplay(competitor);
+assert.equal(cleaned.event_url, null);
+assert.equal(isEditorialProseDescription(cleaned.description), false);
 
 assert.equal(
   inferCategoryFromTitle("8ª Manifestazione Tradizioni Popolari Centrostoriche di Calvi"),

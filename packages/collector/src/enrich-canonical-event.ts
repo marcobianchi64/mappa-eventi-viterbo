@@ -1,5 +1,6 @@
 import {
   applyPublicationStorageFields,
+  buildMinimalEventDescription,
   extractEventDescriptionFromHtml,
   isIntermediaryEventUrl,
   isIntermediaryImageUrl,
@@ -15,7 +16,7 @@ function toMinimalEditorialEvent(item: CollectedEvent, articleUrl: string): Coll
   return {
     ...item,
     event_url: articleUrl,
-    description: undefined,
+    description: buildMinimalEventDescription(item),
     image_url: undefined,
   };
 }

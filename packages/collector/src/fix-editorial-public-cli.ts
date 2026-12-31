@@ -5,6 +5,7 @@ import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import {
   applyPublicationStorageFields,
+  isEditorialProseDescription,
   isIntermediaryEventUrl,
   isIntermediaryImageUrl,
   type AtlasEvent,
@@ -35,7 +36,8 @@ runCli(async () => {
     const needsFix =
       isIntermediaryEventUrl(row.event_url) ||
       isIntermediaryImageUrl(row.image_url) ||
-      (row.description?.includes("Segnalazione editoriale") ?? false);
+      (row.description?.includes("Segnalazione editoriale") ?? false) ||
+      isEditorialProseDescription(row.description);
 
     if (!needsFix) continue;
 

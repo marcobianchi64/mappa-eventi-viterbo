@@ -305,15 +305,18 @@ export {
 
 export {
   applyPublicationStorageFields,
+  buildMinimalEventDescription,
   extractArticleOutboundUrls,
   extractEventDescriptionFromHtml,
   getPublicEventImageUrl,
   getPublicEventPageUrl,
+  isEditorialProseDescription,
   isIntermediaryEventUrl,
   isIntermediaryImageUrl,
   pickOfficialOutboundUrl,
   sanitizeEventForPublicDisplay,
   stripIntermediaryProvenanceText,
+  type EventPublicationFields,
 } from "./event-canonical.js";
 
 export {
