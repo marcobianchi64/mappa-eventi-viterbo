@@ -227,3 +227,13 @@ Decisioni consolidate. Formato: data | decisione | motivazione | conseguenze.
 **Motivazione:** Caso Vitorchiano (articolo Eventi della Tuscia in Info + descrizione clonata); rischio plagio/concorrenza.
 
 **Conseguenze:** `eventidellatuscia.it` in lista intermediari; `buildMinimalEventDescription` / `isEditorialProseDescription`; RSS senza excerpt; `fix:editorial-public` esteso.
+
+---
+
+## 2026-12-31 — Cinema provincia: doppia fonte MYmovies + ComingSoon
+
+**Decisione:** Il sync utilità (`sync:utilities`) unisce il palinsesto provinciale **MYmovies** con le pagine «trova cinema» **ComingSoon** (`?idf=…`), poi salva sale **censite** anche senza orari oggi (`mergeCinemaVenuesWithRegistry`).
+
+**Motivazione:** La pagina provincia MYmovies spesso elenca una sola sala con orari; ComingSoon ripete o integra i palinsesti e resta raggiungibile anche da CI quando serve ridondanza.
+
+**Conseguenze:** `fetchMergedCinemaListings`, `parse-comingsoon.ts`, servizio `cinema-listings-comingsoon-province`; etichetta fonte `MYmovies · ComingSoon` in mappa.
