@@ -21,11 +21,15 @@ Aggiornata man mano che Atlas evoluzione. Segui solo le voci **“Da fare ora”
 - [ ] Control Center → Dashboard: controllare i numeri **Motore raccolta** (fonti auto, pin mappa 60g).
 - [ ] Opzionale da terminale progetto: `npm run report:funnel` (stesso report in testo).
 
-## Anagrafica Pro Loco Lazio (quando apriamo PR dedicata)
+✅ **Anagrafica Pro Loco Lazio** — migration `016` + seed su Supabase (tabella `organizers`, ~343 righe). Dettagli: `docs/operativo/ANAGRAFICA_ORGANIZZATORI.md`.
 
-1. Supabase SQL Editor → incolla ed esegui `supabase/migrations/016_organizer_registry.sql`.
-2. Poi esegui `supabase/seed_organizers_proloco_lazio.sql` (elenco ~343 Pro Loco; ~59 in provincia VT).
-3. Dettagli: `docs/operativo/ANAGRAFICA_ORGANIZZATORI.md`.
+## Da fare ora (dopo anagrafica)
+
+- [ ] **Verifica veloce Supabase** (SQL Editor, opzionale):  
+  `SELECT COUNT(*) FROM organizers;` (~343) e  
+  `SELECT COUNT(*) FROM organizers WHERE territory_id = 'IT-VT';` (~59).
+- [ ] **Chiave Perplexity** — vedi voce sopra (serve quando attiviamo ricerca/radar automatico).
+- [ ] **Quotidiano**: promemoria sync + Control Center → Dashboard (motore raccolta).
 
 ## Taccuino — adempimenti futuri (dic 2026)
 
