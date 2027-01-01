@@ -230,16 +230,341 @@
     "sourceLabel": "MYmovies · ComingSoon",
     "items": [
       {
-        "title": "BENTORNATI AL SUD",
-        "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+        "title": "SALUTE!",
+        "url": "https://www.mymovies.it/film/2026/salute/",
         "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Cura",
+            "times": [
+              "17:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
+          },
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "16:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
           {
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "16:00"
+              "17:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "16:10"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/multisala-moderno-bolsena/415/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Teverina",
+            "times": [
+              "16:10",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/tevere-castiglione-in-teverina/419/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:00",
+              "17:45"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/etrusco-tarquinia/565/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Vetralla",
+            "times": [
+              "17:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/excelsior-vetralla/426/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "ROCKY SONO IO",
+        "url": "https://www.mymovies.it/film/2026/rocky-sono-io/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30",
+              "19:00",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "WERWULF",
+        "url": "https://www.mymovies.it/film/2026/werwulf/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "22:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+        "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Cura",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
+          },
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
+          {
+            "cinema": "Cinema Multisala Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "16:30",
+              "18:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cinema-multisala-gallery-montefiascone/3941/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Vetralla",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/excelsior-vetralla/426/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "BENTORNATI AL SUD",
+        "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:15"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Cura",
+            "times": [
+              "19:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
+          },
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "18:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "18:10"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "15:30",
+              "20:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/multisala-moderno-bolsena/415/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Teverina",
+            "times": [
+              "18:10",
+              "20:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/tevere-castiglione-in-teverina/419/"
+          },
+          {
+            "cinema": "Cinema Multisala Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cinema-multisala-gallery-montefiascone/3941/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:15",
+              "18:00",
+              "19:45",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/etrusco-tarquinia/565/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Vetralla",
+            "times": [
+              "19:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/excelsior-vetralla/426/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
           }
         ]
       },
@@ -248,12 +573,252 @@
         "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
         "showings": [
           {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "17:45"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
             "cinema": "Multisala Moderno",
             "town": "Bolsena",
             "times": [
-              "16:00"
+              "17:30"
             ],
             "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "16:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/multisala-moderno-bolsena/415/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Teverina",
+            "times": [
+              "16:00",
+              "22:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/tevere-castiglione-in-teverina/419/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "17:45",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/etrusco-tarquinia/565/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30",
+              "19:00",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "DUNE - PARTE TRE",
+        "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Castiglione in Teverina",
+            "times": [
+              "18:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/"
+          },
+          {
+            "cinema": "Multisala Moderno",
+            "town": "Bolsena",
+            "times": [
+              "17:30",
+              "21:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/multisala-moderno-bolsena/415/"
+          },
+          {
+            "cinema": "Tevere",
+            "town": "Teverina",
+            "times": [
+              "18:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/tevere-castiglione-in-teverina/419/"
+          }
+        ]
+      },
+      {
+        "title": "AVENGERS - DOOMSDAY",
+        "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "19:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "21:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/"
+          },
+          {
+            "cinema": "Cinema Multisala Gallery",
+            "town": "Montefiascone",
+            "times": [
+              "21:00"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cinema-multisala-gallery-montefiascone/3941/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "15:30",
+              "18:30",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "NELLA GIOIA E NEL DOLORE",
+        "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:10"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Cura",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/"
+          },
+          {
+            "cinema": "Etrusco",
+            "town": "Tarquinia",
+            "times": [
+              "16:10",
+              "18:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/etrusco-tarquinia/565/"
+          },
+          {
+            "cinema": "Excelsior",
+            "town": "Vetralla",
+            "times": [
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/excelsior-vetralla/426/"
+          },
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "19:00",
+              "21:30"
+            ],
+            "url": "https://www.comingsoon.it/cinema/viterbo/cine-tuscia-village-vitorchiano/5260/"
+          }
+        ]
+      },
+      {
+        "title": "HEXE - IL REGNO DELLE STREGHE",
+        "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
+          }
+        ]
+      },
+      {
+        "title": "SCROOGE E GLI SPIRITI DEL NATALE",
+        "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
+        "showings": [
+          {
+            "cinema": "Cine Tuscia Village",
+            "town": "Vitorchiano",
+            "times": [
+              "16:30"
+            ],
+            "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/"
           }
         ]
       }
@@ -280,17 +845,35 @@
         "url": "https://www.mymovies.it/cinema/viterbo/bolsena/6566/",
         "films": [
           {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "17:30",
+              "21:30"
+            ]
+          },
+          {
             "title": "BENTORNATI AL SUD",
             "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
             "times": [
-              "16:00"
+              "15:30",
+              "20:00"
             ]
           },
           {
             "title": "JUMANJI - OPEN WORLD",
             "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
             "times": [
-              "16:00"
+              "17:30",
+              "21:30"
+            ]
+          },
+          {
+            "title": "DUNE - PARTE TRE",
+            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+            "times": [
+              "17:30",
+              "21:00"
             ]
           }
         ],
@@ -301,7 +884,36 @@
         "cinema": "Tevere",
         "town": "Castiglione in Teverina",
         "url": "https://www.mymovies.it/cinema/viterbo/castiglioneinteverina/6102/",
-        "films": [],
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "16:10"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "18:10"
+            ]
+          },
+          {
+            "title": "JUMANJI - OPEN WORLD",
+            "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+            "times": [
+              "16:00"
+            ]
+          },
+          {
+            "title": "DUNE - PARTE TRE",
+            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+            "times": [
+              "18:00"
+            ]
+          }
+        ],
         "placeId": "place-cinema-tevere-castiglione",
         "placeStatus": "unknown"
       },
@@ -316,17 +928,104 @@
         "cinema": "Excelsior",
         "town": "Cura di Vetralla",
         "url": "https://www.mymovies.it/cinema/viterbo/cura/6173/",
-        "films": [],
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "17:30"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "15:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "19:30"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "21:30"
+            ]
+          }
+        ],
         "placeId": "place-cinema-excelsior-vetralla",
         "placeStatus": "unknown"
       },
       {
         "cinema": "Cinema Multisala Gallery",
         "town": "Montefiascone",
-        "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
-        "films": [],
+        "url": "https://www.comingsoon.it/cinema/viterbo/cinema-multisala-gallery-montefiascone/3941/",
+        "films": [
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "16:30",
+              "18:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "21:00"
+            ]
+          }
+        ],
         "placeId": "place-cinema-gallery-montefiascone",
         "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Gallery",
+        "town": "Montefiascone",
+        "url": "https://www.mymovies.it/cinema/viterbo/montefiascone/5883/",
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "16:00"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "16:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "18:00"
+            ]
+          },
+          {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "21:00"
+            ]
+          }
+        ]
       },
       {
         "cinema": "Multisala Flavia",
@@ -346,8 +1045,71 @@
       {
         "cinema": "Arena Etrusco Lido",
         "town": "Tarquinia",
-        "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/20275/",
-        "films": [],
+        "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/",
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "16:00",
+              "17:45"
+            ]
+          },
+          {
+            "title": "ROCKY SONO IO",
+            "url": "https://www.mymovies.it/film/2026/rocky-sono-io/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "WERWULF",
+            "url": "https://www.mymovies.it/film/2026/werwulf/",
+            "times": [
+              "22:00"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "16:00"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "16:15",
+              "18:00",
+              "19:45",
+              "21:30"
+            ]
+          },
+          {
+            "title": "JUMANJI - OPEN WORLD",
+            "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+            "times": [
+              "17:45",
+              "21:30"
+            ]
+          },
+          {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "19:30"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "16:10",
+              "18:30"
+            ]
+          }
+        ],
         "placeId": "place-cinema-arena-etrusco-tarquinia",
         "placeStatus": "seasonal"
       },
@@ -355,9 +1117,110 @@
         "cinema": "Etrusco",
         "town": "Tarquinia",
         "url": "https://www.mymovies.it/cinema/viterbo/tarquinia/4985/",
-        "films": [],
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "16:00",
+              "17:45"
+            ]
+          },
+          {
+            "title": "ROCKY SONO IO",
+            "url": "https://www.mymovies.it/film/2026/rocky-sono-io/",
+            "times": [
+              "21:30"
+            ]
+          },
+          {
+            "title": "WERWULF",
+            "url": "https://www.mymovies.it/film/2026/werwulf/",
+            "times": [
+              "22:00"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "16:00"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "16:15",
+              "18:00",
+              "19:45",
+              "21:30"
+            ]
+          },
+          {
+            "title": "JUMANJI - OPEN WORLD",
+            "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+            "times": [
+              "17:45",
+              "21:30"
+            ]
+          },
+          {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "19:30"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "16:10",
+              "18:30"
+            ]
+          }
+        ],
         "placeId": "place-cinema-etrusco-tarquinia",
         "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Tevere",
+        "town": "Teverina",
+        "url": "https://www.comingsoon.it/cinema/viterbo/tevere-castiglione-in-teverina/419/",
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "16:10",
+              "21:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "18:10",
+              "20:00"
+            ]
+          },
+          {
+            "title": "JUMANJI - OPEN WORLD",
+            "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+            "times": [
+              "16:00",
+              "22:00"
+            ]
+          },
+          {
+            "title": "DUNE - PARTE TRE",
+            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+            "times": [
+              "18:00"
+            ]
+          }
+        ]
       },
       {
         "cinema": "Colombo",
@@ -372,6 +1235,41 @@
         "films": [],
         "placeId": "place-cinema-albertone-nazionale-vasanello",
         "placeStatus": "unknown"
+      },
+      {
+        "cinema": "Excelsior",
+        "town": "Vetralla",
+        "url": "https://www.comingsoon.it/cinema/viterbo/excelsior-vetralla/426/",
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "17:30"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "15:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "19:30"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "21:30"
+            ]
+          }
+        ]
       },
       {
         "cinema": "Lux",
@@ -391,7 +1289,102 @@
         "cinema": "Cine Tuscia Village",
         "town": "Vitorchiano",
         "url": "https://www.mymovies.it/cinema/viterbo/vitorchiano/21249/",
-        "films": [],
+        "films": [
+          {
+            "title": "SALUTE!",
+            "url": "https://www.mymovies.it/film/2026/salute/",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ]
+          },
+          {
+            "title": "ROCKY SONO IO",
+            "url": "https://www.mymovies.it/film/2026/rocky-sono-io/",
+            "times": [
+              "16:30",
+              "19:00",
+              "21:30"
+            ]
+          },
+          {
+            "title": "WERWULF",
+            "url": "https://www.mymovies.it/film/2026/werwulf/",
+            "times": [
+              "19:00",
+              "21:30"
+            ]
+          },
+          {
+            "title": "ANGRY BIRDS 3 - TERREMOTO IN FAMIGLIA",
+            "url": "https://www.mymovies.it/film/2026/angry-birds-3-terremoto-in-famiglia/",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ]
+          },
+          {
+            "title": "BENTORNATI AL SUD",
+            "url": "https://www.mymovies.it/film/2026/bentornati-al-sud/",
+            "times": [
+              "15:30",
+              "17:30",
+              "19:30",
+              "21:30"
+            ]
+          },
+          {
+            "title": "JUMANJI - OPEN WORLD",
+            "url": "https://www.mymovies.it/film/2026/jumanji-open-world/",
+            "times": [
+              "16:30",
+              "19:00",
+              "21:30"
+            ]
+          },
+          {
+            "title": "DUNE - PARTE TRE",
+            "url": "https://www.mymovies.it/film/2026/dune-parte-tre/",
+            "times": [
+              "15:30"
+            ]
+          },
+          {
+            "title": "AVENGERS - DOOMSDAY",
+            "url": "https://www.mymovies.it/film/2026/avengers-doomsday/",
+            "times": [
+              "15:30",
+              "18:30",
+              "21:30"
+            ]
+          },
+          {
+            "title": "NELLA GIOIA E NEL DOLORE",
+            "url": "https://www.mymovies.it/film/2026/nella-gioia-e-nel-dolore/",
+            "times": [
+              "19:00",
+              "21:30"
+            ]
+          },
+          {
+            "title": "HEXE - IL REGNO DELLE STREGHE",
+            "url": "https://www.mymovies.it/film/2026/hexe-il-regno-delle-streghe/",
+            "times": [
+              "16:30"
+            ]
+          },
+          {
+            "title": "SCROOGE E GLI SPIRITI DEL NATALE",
+            "url": "https://www.mymovies.it/film/2026/scrooge-e-gli-spiriti-del-natale/",
+            "times": [
+              "16:30"
+            ]
+          }
+        ],
         "placeId": "place-cinema-tuscia-village-vitorchiano",
         "placeStatus": "unknown"
       }
@@ -403,7 +1396,7 @@
       "expected": 16,
       "found": 16,
       "missing": [],
-      "checkedAt": "2026-12-31T15:07:44.872Z"
+      "checkedAt": "2027-01-01T13:54:01.344Z"
     }
   },
   "operationalAlerts": [
