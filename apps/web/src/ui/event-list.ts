@@ -14,6 +14,7 @@ import {
   type DateRangeKey,
   type EventCategory,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 import { bindEventMediaImages, renderListCardMedia } from "./event-media.js";
 
 export type EventListCategoryFilter = EventCategory | "all";
@@ -128,9 +129,9 @@ export function renderEventListPageHtml(
   return `
     <div class="list-page-layout">
       <header class="list-page-hero">
-        <p class="list-page-kicker">${escapeHtml(getEditionTerritoryLabel())}</p>
+        <p class="list-page-kicker">${escapeHtml(getEditionTerritoryLabel(ACTIVE_ATLAS_EDITION))}</p>
         <div class="list-page-title-row">
-          <h1>${escapeHtml(getEditionListTitle())}</h1>
+          <h1>${escapeHtml(getEditionListTitle(ACTIVE_ATLAS_EDITION))}</h1>
         </div>
         <p class="list-page-stat" aria-live="polite"><strong>${events.length}</strong> eventi trovati</p>
         <p class="list-page-lead">${summary} · aggiornato ogni giorno da più fonti locali</p>

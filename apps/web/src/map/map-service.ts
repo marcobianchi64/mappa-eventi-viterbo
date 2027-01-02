@@ -1,8 +1,6 @@
 import L from "leaflet";
 import "leaflet.markercluster";
 import {
-  DEFAULT_MAP_CENTER,
-  DEFAULT_MAP_ZOOM,
   MAP_TILE_ATTRIBUTION,
   MAP_TILE_SUBDOMAINS,
   MAP_TILE_URL,
@@ -26,6 +24,7 @@ import {
   type AtlasExperience,
   type FestivalMapGroup,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 import { createAtlasMarkerClusterGroup } from "./marker-cluster.js";
 import { renderMapTooltipCategoryCover } from "../ui/event-media.js";
 
@@ -40,7 +39,7 @@ export class MapService {
     private onDraftPosition: (lat: number, lng: number) => void,
     private onOpenEvent: (event: AtlasEvent, festivalGroup?: FestivalMapGroup) => void,
   ) {
-    this.map = L.map("map").setView(DEFAULT_MAP_CENTER, DEFAULT_MAP_ZOOM);
+    this.map = L.map("map").setView(ACTIVE_ATLAS_EDITION.mapCenter, ACTIVE_ATLAS_EDITION.mapZoom);
     L.tileLayer(MAP_TILE_URL, {
       attribution: MAP_TILE_ATTRIBUTION,
       subdomains: [...MAP_TILE_SUBDOMAINS],

@@ -55,6 +55,7 @@ export const ATLAS_UTILITY_SERVICE_CATALOG: AtlasUtilityServiceDefinition[] = [
     mode: "atlas_sync_planned",
     territoryUrlOverrides: {
       "IT-VT": "https://www.paginegialle.it/farmacie-turno/viterbo",
+      "IT-TR": "https://www.paginegialle.it/farmacie-turno/terni",
     },
   },
   {
@@ -80,6 +81,7 @@ export const ATLAS_UTILITY_SERVICE_CATALOG: AtlasUtilityServiceDefinition[] = [
     mode: "atlas_sync_planned",
     territoryUrlOverrides: {
       "IT-VT": "https://www.mymovies.it/cinema/viterbo/provincia/",
+      "IT-TR": "https://www.mymovies.it/cinema/terni/provincia/",
     },
   },
   {
@@ -94,6 +96,7 @@ export const ATLAS_UTILITY_SERVICE_CATALOG: AtlasUtilityServiceDefinition[] = [
     mode: "atlas_sync_planned",
     territoryUrlOverrides: {
       "IT-VT": "https://www.comingsoon.it/cinema/viterbo/",
+      "IT-TR": "https://www.comingsoon.it/cinema/terni/",
     },
   },
   {
@@ -127,6 +130,12 @@ export const ATLAS_EDITION_UTILITY_SERVICE_IDS: Record<string, string[]> = {
     "cinema-listings-mymovies-province",
     "cinema-booking-thespace",
   ],
+  terni: [
+    "pharmacy-duty-pg-region",
+    "cinema-listings-mymovies-province",
+    "cinema-booking-thespace",
+  ],
+  italia: ["pharmacy-duty-pg-national", "cinema-listings-mymovies-province", "cinema-booking-thespace"],
   default: ["pharmacy-duty-pg-national", "cinema-listings-mymovies-province", "cinema-booking-thespace"],
 };
 

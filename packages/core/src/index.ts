@@ -43,10 +43,18 @@ export {
 
 export {
   ATLAS_EDITION,
+  ATLAS_EDITION_CATALOG,
+  DEFAULT_ATLAS_EDITION_ID,
+  VITERBO_EDITION,
+  TERNI_EDITION,
+  ITALIA_EDITION,
+  getAtlasEdition,
   getEditionListTitle,
   getEditionTerritoryLabel,
   type AtlasEdition,
 } from "./atlas-edition.js";
+
+export { resolveAtlasEditionId, resolveAtlasEdition } from "./atlas-runtime.js";
 
 export type { AtlasGeoContext } from "./atlas-geo.js";
 export { slugifyTerritoryName } from "./atlas-geo.js";
@@ -202,6 +210,18 @@ export {
 
 export type { TerritoryResolver } from "./territory/resolver.js";
 export { viterboTerritoryResolver } from "./territory/viterbo-resolver.js";
+export { terniTerritoryResolver } from "./territory/terni-resolver.js";
+export { getTerritoryResolver } from "./territory/registry.js";
+export {
+  resolveTerritoryRootFromEvent,
+  geocodeEventForTerritory,
+} from "./territory/geocode.js";
+
+export {
+  TERNI_PROVINCE_CENTER,
+  geocodeEventPlace as geocodeTerniEventPlace,
+  listTerniComuni,
+} from "./terni-geocode.js";
 
 export {
   VITERBO_PROVINCE_CENTER,

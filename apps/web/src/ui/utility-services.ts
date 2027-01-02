@@ -13,8 +13,13 @@ import {
   type UtilityCinemaVenue,
   type UtilitySyncSnapshot,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 
 export { loadUtilitySyncSnapshot } from "./utility-services-data.js";
+
+function editionUtilityServices() {
+  return getUtilityServicesForEdition(ACTIVE_ATLAS_EDITION);
+}
 
 export function renderUtilityPanelLoadingHtml(): string {
   return `<p class="utility-services-empty">Caricamento…</p>`;
@@ -25,7 +30,7 @@ export function mountPharmacyPanel(
   snapshot: UtilitySyncSnapshot | null,
 ): void {
   if (!snapshot?.pharmacies.items.length) {
-    const service = getUtilityServicesForEdition().find((s) => s.kind === "pharmacy_duty");
+    const service = editionUtilityServices().find((s) => s.kind === "pharmacy_duty");
     container.innerHTML = service
       ? renderExternalFallback(service, "Farmacie di turno non ancora sincronizzate per questa area.")
       : `<p class="utility-services-empty">Farmacie non disponibili per questa area.</p>`;
@@ -33,7 +38,7 @@ export function mountPharmacyPanel(
   }
 
   const state = { shift: "all" as PharmacyShiftFilter, query: "" };
-  const service = getUtilityServicesForEdition().find((s) => s.kind === "pharmacy_duty");
+  const service = editionUtilityServices().find((s) => s.kind === "pharmacy_duty");
   const consult = snapshot.pharmacies.consult ?? {
     all: service?.url ?? snapshot.pharmacies.sourceUrl,
   };
@@ -43,21 +48,37 @@ export function mountPharmacyPanel(
     if (input) state.query = input.value;
   };
 
-  const updatePharmacyResults = (): void => {
+  const updatePharmacyResults = (fromSearch = false): void => {
+    const input = container.querySelector<HTMLInputElement>("[data-pharmacy-search]");
+    const refocusSearch = fromSearch && input !== null;
+
     syncQueryFromInput();
     const filtered = filterPharmacies(snapshot.pharmacies.items, state);
-    const lead = container.querySelector("[data-pharmacy-lead]");
-    if (lead) {
-      lead.outerHTML = renderPharmacyLeadHtml(snapshot, filtered.length);
+
+    if (fromSearch) {
+      updatePharmacyResultCount(container, filtered.length);
+    } else {
+      const lead = container.querySelector("[data-pharmacy-lead]");
+      if (lead) {
+        lead.outerHTML = renderPharmacyLeadHtml(snapshot, filtered.length);
+      }
+      container.querySelectorAll("[data-pharmacy-shift]").forEach((button) => {
+        const shift = (button as HTMLButtonElement).dataset.pharmacyShift;
+        button.classList.toggle("active", shift === state.shift);
+      });
     }
+
     const results = container.querySelector("[data-pharmacy-results]");
     if (results) {
       results.innerHTML = renderPharmacyResultsHtml(filtered);
     }
-    container.querySelectorAll("[data-pharmacy-shift]").forEach((button) => {
-      const shift = (button as HTMLButtonElement).dataset.pharmacyShift;
-      button.classList.toggle("active", shift === state.shift);
-    });
+
+    if (refocusSearch && input) {
+      const cursor = input.selectionStart ?? input.value.length;
+      input.focus();
+      const pos = Math.min(cursor, input.value.length);
+      input.setSelectionRange(pos, pos);
+    }
   };
 
   const renderFull = (): void => {
@@ -72,7 +93,7 @@ export function mountPharmacyPanel(
 
 export function mountCinemaPanel(container: HTMLElement, snapshot: UtilitySyncSnapshot | null): void {
   if (!snapshot) {
-    const service = getUtilityServicesForEdition().find((s) => s.kind === "cinema_listings");
+    const service = editionUtilityServices().find((s) => s.kind === "cinema_listings");
     container.innerHTML = service
       ? renderExternalFallback(
           service,
@@ -91,11 +112,21 @@ export function mountCinemaPanel(container: HTMLElement, snapshot: UtilitySyncSn
     if (input) state.query = input.value;
   };
 
-  const updateCinemaResults = (): void => {
+  const updateCinemaResults = (fromSearch = false): void => {
+    const input = container.querySelector<HTMLInputElement>("[data-cinema-search]");
+    const refocusSearch = fromSearch && input && document.activeElement === input;
+
     syncQueryFromInput();
     const body = container.querySelector("[data-cinema-results]");
     if (body) {
       body.innerHTML = renderCinemaResultsBody(snapshot, venues, state);
+    }
+
+    if (refocusSearch && input) {
+      const cursor = input.selectionStart ?? input.value.length;
+      input.focus();
+      const pos = Math.min(cursor, input.value.length);
+      input.setSelectionRange(pos, pos);
     }
   };
 
@@ -174,9 +205,14 @@ function renderPharmacyLeadHtml(snapshot: UtilitySyncSnapshot, resultCount: numb
   const dutyDate = snapshot.pharmacies.dutyDate;
   const dutyLabel = dutyDate ? formatDutyDateLabel(dutyDate) : "oggi";
   return `<p class="utility-services-lead" data-pharmacy-lead>
-          Turno del <strong>${escapeHtml(dutyLabel)}</strong> · ${resultCount} risultati
+          Turno del <strong>${escapeHtml(dutyLabel)}</strong> · <span data-pharmacy-result-count>${resultCount}</span> risultati
           · ${pharmacyUpdatedLine(snapshot)}
         </p>`;
+}
+
+function updatePharmacyResultCount(container: HTMLElement, count: number): void {
+  const counter = container.querySelector("[data-pharmacy-result-count]");
+  if (counter) counter.textContent = String(count);
 }
 
 function renderPharmacyResultsHtml(items: ReturnType<typeof filterPharmacies>): string {
@@ -251,7 +287,7 @@ function renderPharmacyPanelContent(
           </label>
         </div>
       </div>
-      <div class="utility-panel-scroll-body" tabindex="0" aria-label="Elenco farmacie">
+      <div class="utility-panel-scroll-body" aria-label="Elenco farmacie">
         <div data-pharmacy-results>${renderPharmacyResultsHtml(items)}</div>
         <div class="utility-consult-links">${consultLinks}</div>
       </div>
@@ -301,7 +337,7 @@ function renderCinemaPanelContent(
   state: { mode: CinemaViewMode; query: string },
 ): string {
   const updated = formatUtilitySyncDate(snapshot.syncedAt);
-  const service = getUtilityServicesForEdition().find((s) => s.kind === "cinema_listings");
+  const service = editionUtilityServices().find((s) => s.kind === "cinema_listings");
   const sourceUrl = service?.url ?? snapshot.cinema.sourceUrl;
   const modeButtons = `
     <button type="button" class="utility-chip${state.mode === "cinemas" ? " active" : ""}" data-cinema-mode="cinemas">Per cinema</button>
@@ -338,7 +374,7 @@ function renderCinemaPanelContent(
           </label>
         </div>
       </div>
-      <div class="utility-panel-scroll-body" tabindex="0" aria-label="Elenco cinema">
+      <div class="utility-panel-scroll-body" aria-label="Elenco cinema">
         <div data-cinema-results>${renderCinemaResultsBody(snapshot, venues, state)}</div>
         <a class="utility-sync-source" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">
           Programmazione completa su ${escapeHtml(snapshot.cinema.sourceLabel)} ↗
@@ -361,7 +397,7 @@ function replaceUtilityPanelListeners(container: HTMLElement): AbortController {
 function bindPharmacyPanel(
   container: HTMLElement,
   state: { shift: PharmacyShiftFilter; query: string },
-  updateResults: () => void,
+  updateResults: (fromSearch?: boolean) => void,
 ): void {
   const signal = replaceUtilityPanelListeners(container).signal;
 
@@ -382,7 +418,7 @@ function bindPharmacyPanel(
       const target = event.target as HTMLElement;
       if (!target.matches("[data-pharmacy-search]")) return;
       state.query = (target as HTMLInputElement).value;
-      updateResults();
+      updateResults(true);
     },
     { signal },
   );
@@ -391,7 +427,7 @@ function bindPharmacyPanel(
 function bindCinemaPanel(
   container: HTMLElement,
   state: { mode: CinemaViewMode; query: string },
-  updateResults: () => void,
+  updateResults: (fromSearch?: boolean) => void,
   renderFull: () => void,
 ): void {
   const signal = replaceUtilityPanelListeners(container).signal;
@@ -414,7 +450,7 @@ function bindCinemaPanel(
       const target = event.target as HTMLElement;
       if (!target.matches("[data-cinema-search]")) return;
       state.query = (target as HTMLInputElement).value;
-      updateResults();
+      updateResults(true);
     },
     { signal },
   );

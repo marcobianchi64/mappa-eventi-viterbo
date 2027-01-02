@@ -36,6 +36,7 @@ import {
   sanitizeEventForPublicDisplay,
 } from "@atlas/core";
 import { fetchVerifiedEvents, fetchVerifiedExperiences, submitUserReport } from "@atlas/supabase-client";
+import { ACTIVE_ATLAS_EDITION } from "./runtime/edition.js";
 import { MapService } from "./map/map-service";
 import { InterestsService } from "./services/interests";
 import { closeEventSheet, openEventSheet, openFestivalEventSheet, setEventSheetOnClose, shareEvent } from "./ui/event-sheet";
@@ -425,12 +426,25 @@ export class AtlasApp {
     history.replaceState(null, "", next);
   }
 
+  private filterEventsForEdition(events: AtlasEvent[]): AtlasEvent[] {
+    const edition = ACTIVE_ATLAS_EDITION;
+    if (edition.eventTerritoryFilter === "none" || edition.territoryId === "IT") {
+      return events;
+    }
+    const root = edition.territoryId;
+    return events.filter((event) => {
+      const tid = (event.territory_id ?? "").trim();
+      return tid === root || tid.startsWith(`${root}-`);
+    });
+  }
+
   private async loadEvents(): Promise<void> {
     try {
-      this.allEvents = (await fetchVerifiedEvents()).map((event) => {
+      const fetched = (await fetchVerifiedEvents()).map((event) => {
         const a = assessEventLocation(event);
         return { ...event, lat: a.lat, lng: a.lng };
       });
+      this.allEvents = this.filterEventsForEdition(fetched);
       if (this.viewMode === "list") this.renderEventList();
       else this.renderMapEvents();
     } catch (error) {
@@ -817,7 +831,7 @@ export class AtlasApp {
         ? "tutti gli eventi"
         : getCategoryMeta(this.listCategory).label.toLowerCase();
     const time = DATE_RANGE_LABELS[this.currentRange] ?? "15 giorni";
-    const territory = getEditionTerritoryLabel();
+    const territory = getEditionTerritoryLabel(ACTIVE_ATLAS_EDITION);
     const count = this.getFilteredEvents().length;
     el.innerHTML = `<span class="active-filters-main">${escapeHtml(`${count} eventi · ${territory} · ${category} · ${time}`)}</span> <span class="active-filters-hint">(clic Filtra per cambiare)</span>`;
     this.syncHeaderLayout();
@@ -981,7 +995,7 @@ export class AtlasApp {
       lng: coords.lng,
       contact: contactCheck.normalized,
       contact_type: contactCheck.contact_type,
-      territory_id: "IT-VT",
+      territory_id: ACTIVE_ATLAS_EDITION.territoryId,
       submission_kind: submissionKind,
       related_event_id: relatedEventId,
     };
