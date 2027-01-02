@@ -10,12 +10,13 @@ import {
   type DateRangeKey,
   type EventCategory,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 
 export function renderShell(): string {
   const nearRadius = loadNearRadiusPreset();
   const nearRadiusChips = renderNearRadiusChips(nearRadius);
-  const territory = getEditionTerritoryLabel();
-  const listTitle = getEditionListTitle();
+  const territory = getEditionTerritoryLabel(ACTIVE_ATLAS_EDITION);
+  const listTitle = getEditionListTitle(ACTIVE_ATLAS_EDITION);
 
   return `
     <div class="atlas-version-check">v${ATLAS_VERSION}</div>

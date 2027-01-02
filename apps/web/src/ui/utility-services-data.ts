@@ -1,9 +1,9 @@
 import {
-  ATLAS_EDITION,
   mergeUtilitySnapshots,
   utilitySyncDataUrl,
   type UtilitySyncSnapshot,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 import { fetchUtilityEditionSnapshot } from "@atlas/supabase-client";
 
 async function loadStaticUtilitySnapshot(
@@ -19,7 +19,7 @@ async function loadStaticUtilitySnapshot(
 }
 
 export async function loadUtilitySyncSnapshot(
-  editionId: string = ATLAS_EDITION.id,
+  editionId: string = ACTIVE_ATLAS_EDITION.id,
 ): Promise<UtilitySyncSnapshot | null> {
   const [staticSnap, remoteSnap] = await Promise.all([
     loadStaticUtilitySnapshot(editionId),

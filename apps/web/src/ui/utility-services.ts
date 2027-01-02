@@ -13,8 +13,13 @@ import {
   type UtilityCinemaVenue,
   type UtilitySyncSnapshot,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 
 export { loadUtilitySyncSnapshot } from "./utility-services-data.js";
+
+function editionUtilityServices() {
+  return getUtilityServicesForEdition(ACTIVE_ATLAS_EDITION);
+}
 
 export function renderUtilityPanelLoadingHtml(): string {
   return `<p class="utility-services-empty">Caricamento…</p>`;
@@ -25,7 +30,7 @@ export function mountPharmacyPanel(
   snapshot: UtilitySyncSnapshot | null,
 ): void {
   if (!snapshot?.pharmacies.items.length) {
-    const service = getUtilityServicesForEdition().find((s) => s.kind === "pharmacy_duty");
+    const service = editionUtilityServices().find((s) => s.kind === "pharmacy_duty");
     container.innerHTML = service
       ? renderExternalFallback(service, "Farmacie di turno non ancora sincronizzate per questa area.")
       : `<p class="utility-services-empty">Farmacie non disponibili per questa area.</p>`;
@@ -33,7 +38,7 @@ export function mountPharmacyPanel(
   }
 
   const state = { shift: "all" as PharmacyShiftFilter, query: "" };
-  const service = getUtilityServicesForEdition().find((s) => s.kind === "pharmacy_duty");
+  const service = editionUtilityServices().find((s) => s.kind === "pharmacy_duty");
   const consult = snapshot.pharmacies.consult ?? {
     all: service?.url ?? snapshot.pharmacies.sourceUrl,
   };
@@ -88,7 +93,7 @@ export function mountPharmacyPanel(
 
 export function mountCinemaPanel(container: HTMLElement, snapshot: UtilitySyncSnapshot | null): void {
   if (!snapshot) {
-    const service = getUtilityServicesForEdition().find((s) => s.kind === "cinema_listings");
+    const service = editionUtilityServices().find((s) => s.kind === "cinema_listings");
     container.innerHTML = service
       ? renderExternalFallback(
           service,
@@ -332,7 +337,7 @@ function renderCinemaPanelContent(
   state: { mode: CinemaViewMode; query: string },
 ): string {
   const updated = formatUtilitySyncDate(snapshot.syncedAt);
-  const service = getUtilityServicesForEdition().find((s) => s.kind === "cinema_listings");
+  const service = editionUtilityServices().find((s) => s.kind === "cinema_listings");
   const sourceUrl = service?.url ?? snapshot.cinema.sourceUrl;
   const modeButtons = `
     <button type="button" class="utility-chip${state.mode === "cinemas" ? " active" : ""}" data-cinema-mode="cinemas">Per cinema</button>

@@ -11,6 +11,7 @@ import {
   type AtlasExperience,
   type DateRangeKey,
 } from "@atlas/core";
+import { ACTIVE_ATLAS_EDITION } from "../runtime/edition.js";
 import { renderListCardMedia } from "./event-media.js";
 
 export type MapDiscoverSheetState = "collapsed" | "peek" | "expanded";
@@ -24,7 +25,7 @@ export function renderMapDiscoverSheetHtml(
   experiences: AtlasExperience[] = [],
 ): string {
   const period = escapeHtml(DATE_RANGE_LABELS[activeRange] ?? activeRange);
-  const territory = escapeHtml(getEditionTerritoryLabel());
+  const territory = escapeHtml(getEditionTerritoryLabel(ACTIVE_ATLAS_EDITION));
   const preview = events.slice(0, 12);
 
   const cards =
